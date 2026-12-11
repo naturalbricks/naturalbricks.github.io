@@ -373,32 +373,33 @@
       color: var(--muted);
     }
 
-    /* Bold Company Rules Cards */
+    /* Bold Buyer Guide / Purchase Info Cards */
     .rules-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 11px;
     }
 
     .rule-box {
       background: #fcf7f2;
       border: 1.5px solid var(--accent);
       border-radius: 14px;
-      padding: 13px 14px;
+      padding: 14px 15px;
     }
 
     .rule-box h4 {
-      font-size: 1.02rem;
+      font-size: 1.04rem;
       font-weight: 900;
       color: var(--accent-dark);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
 
     .rule-box p {
-      font-size: 0.98rem;
-      font-weight: 800; /* Bold rules for customers */
+      font-size: 1rem;
+      font-weight: 800;
       color: #1f1410;
       white-space: pre-line;
+      line-height: 1.5;
     }
 
     /* Role Contact Cards */
@@ -579,42 +580,60 @@
       min-height: 18px;
     }
 
-    /* 6-Tab Bottom Navigation Bar (Admin at the end) */
+    /* HORIZONTAL SCROLLABLE BOTTOM NAVIGATION BAR */
     .bottom-nav {
       background: #ffffff;
       border-top: 1.5px solid var(--line);
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      padding: 5px 2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 7px 10px;
       box-shadow: 0 -6px 18px rgba(34, 23, 19, 0.08);
       z-index: 40;
       flex-shrink: 0;
     }
 
+    .bottom-nav::-webkit-scrollbar {
+      display: none;
+    }
+
     .nav-item {
-      border: none;
+      border: 1px solid transparent;
       background: transparent;
-      display: flex;
+      display: inline-flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2px;
-      padding: 6px 1px;
-      border-radius: 11px;
+      gap: 3px;
+      min-width: 78px;
+      flex-shrink: 0;
+      padding: 7px 10px;
+      border-radius: 13px;
       color: var(--muted);
-      font-size: 0.7rem;
+      font-size: 0.76rem;
       font-weight: 800;
+      white-space: nowrap;
       cursor: pointer;
     }
 
     .nav-item .nav-ico {
-      font-size: 1.15rem;
+      font-size: 1.2rem;
       line-height: 1;
     }
 
     .nav-item.active {
       background: rgba(154, 59, 36, 0.12);
+      border-color: rgba(154, 59, 36, 0.25);
       color: var(--accent);
+    }
+
+    @media (min-width: 781px) {
+      .bottom-nav {
+        justify-content: center;
+      }
     }
 
     @media (max-width: 780px) {
@@ -671,8 +690,8 @@
       <!-- 2. PROJECTS & GALLERY SCREEN -->
       <section id="scr-gallery" class="tab-screen">
         <div class="card">
-          <h2 class="sec-title" id="galHeading">Our Projects &amp; Gallery</h2>
-          <p class="sec-sub" id="galSub">Completed structures and natural mud brick photos.</p>
+          <h2 class="sec-title">Our Projects &amp; Gallery</h2>
+          <p class="sec-sub">Completed structures and natural mud brick photos.</p>
 
           <div class="filter-bar">
             <button type="button" class="chip active" onclick="setFilter('all', this)">All</button>
@@ -684,11 +703,11 @@
         </div>
       </section>
 
-      <!-- 3. ENQUIRY SCREEN (RENAMED FROM ORDER) -->
+      <!-- 3. ENQUIRY SCREEN -->
       <section id="scr-enquiry" class="tab-screen">
         <div class="card">
-          <h2 class="sec-title" id="enqHeading">Enquiry Form</h2>
-          <p class="sec-sub" id="enqSub">Enter PIN code &amp; send your current GPS location like WhatsApp.</p>
+          <h2 class="sec-title">Enquiry Form</h2>
+          <p class="sec-sub">Enter PIN code &amp; send your current GPS location like WhatsApp.</p>
 
           <form id="enquiryForm" onsubmit="saveEnquiry(event)">
             <div class="grid-2">
@@ -755,16 +774,20 @@
         </div>
       </section>
 
-      <!-- 4. COMPANY SCREEN (RENAMED FROM CONTACT + BOLD COMPANY RULES IN EN & KN) -->
-      <section id="scr-company" class="tab-screen">
+      <!-- 4. SEPARATE BUYER GUIDE / PURCHASE INFO SCREEN (REPLACES "TERMS & CONDITIONS") -->
+      <section id="scr-guide" class="tab-screen">
         <div class="card">
-          <h2 class="sec-title" id="compRulesTitle">Company Rules (Transportation, Construction, Loading / Unloading)</h2>
-          <p class="sec-sub" id="compRulesSub">Important rules shown in bold for customers.</p>
+          <h2 class="sec-title" id="guideTitle">Brick Purchase Guide (ಖರೀದಿ ಮಾಹಿತಿ)</h2>
+          <p class="sec-sub" id="guideSub">Important information to know before purchasing bricks — Transportation, Loading/Unloading &amp; Construction.</p>
           <div class="rules-list" id="customerRulesList"></div>
         </div>
+      </section>
 
+      <!-- 5. SEPARATE COMPANY PROFILE SCREEN -->
+      <section id="scr-company" class="tab-screen">
         <div class="card">
           <h2 class="sec-title">Company Profile, GST &amp; Bank Details</h2>
+          <p class="sec-sub">Official company registration, banking and social media details.</p>
           <ul class="detail-list">
             <li><strong>Company:</strong> <span id="dispCompName">Natural Mud Bricks</span></li>
             <li><strong>Phone / WhatsApp:</strong> <a href="tel:+919999999999" id="dispPhone">+91 99999 99999</a></li>
@@ -784,20 +807,20 @@
         </div>
       </section>
 
-      <!-- 5. CONTACT PAGE SCREEN (ROLE-BASED CONTACTS: CEO, ENGINEER, CONTRACTOR, ETC.) -->
+      <!-- 6. CONTACT PAGE SCREEN (ROLE-BASED CONTACTS: CEO, ENGINEER, CONTRACTOR, ETC.) -->
       <section id="scr-contact" class="tab-screen">
         <div class="card">
-          <h2 class="sec-title" id="contactPageTitle">Contact Team &amp; Direct Support</h2>
-          <p class="sec-sub" id="contactPageSub">Call or WhatsApp our team directly by role.</p>
+          <h2 class="sec-title">Contact Team &amp; Direct Support</h2>
+          <p class="sec-sub">Call or WhatsApp our team directly by role.</p>
           <div id="roleContactsList"></div>
         </div>
       </section>
 
-      <!-- 6. ADMIN DASHBOARD (AT THE END) -->
+      <!-- 7. ADMIN DASHBOARD (AT THE END) -->
       <section id="scr-admin" class="tab-screen">
         <div class="card" id="adminLockCard">
           <h2 class="sec-title">Admin Dashboard Login</h2>
-          <p class="sec-sub">Enter Admin PIN to customize Company, Roles &amp; Numbers, Company Rules, AI Q&amp;A, Gallery &amp; Enquiries.</p>
+          <p class="sec-sub">Enter Admin PIN to customize Company, Roles &amp; Numbers, Buyer Guide Info, AI Q&amp;A, Gallery &amp; Enquiries.</p>
           <div class="field">
             <label for="adminPinInput">Admin PIN (Default: 1234)</label>
             <input type="password" id="adminPinInput" placeholder="Enter PIN" onkeydown="if(event.key==='Enter') unlockAdmin()" />
@@ -816,7 +839,7 @@
             <div class="admin-tabs">
               <button type="button" class="chip active" onclick="switchAdminTab('adm-company', this)">Company &amp; Logo</button>
               <button type="button" class="chip" onclick="switchAdminTab('adm-roles', this)">Role Contacts</button>
-              <button type="button" class="chip" onclick="switchAdminTab('adm-rules', this)">Company Rules</button>
+              <button type="button" class="chip" onclick="switchAdminTab('adm-rules', this)">Buyer Guide Info</button>
               <button type="button" class="chip" onclick="switchAdminTab('adm-ai', this)">AI Customizer</button>
               <button type="button" class="chip" onclick="switchAdminTab('adm-gallery', this)">Gallery</button>
               <button type="button" class="chip" onclick="switchAdminTab('adm-orders', this)">Enquiries</button>
@@ -908,7 +931,7 @@
               <div class="feedback" id="admSaveMsg"></div>
             </div>
 
-            <!-- Sub-tab 2: Role Contacts (CEO, Engineer, Contractor, Custom Roles) -->
+            <!-- Sub-tab 2: Role Contacts -->
             <div id="adm-roles" class="adm-pane" style="display:none;">
               <p class="sec-sub">Add or edit roles (e.g., CEO, Engineer, Contractor) and their contact numbers.</p>
               <div id="roleRowsContainer"></div>
@@ -919,13 +942,13 @@
               <div class="feedback" id="admRoleMsg"></div>
             </div>
 
-            <!-- Sub-tab 3: Company Rules (Transportation, Construction, Loading/Unloading + Add More in EN & KN) -->
+            <!-- Sub-tab 3: Buyer Guide / Purchase Info (EN & KN) -->
             <div id="adm-rules" class="adm-pane" style="display:none;">
-              <p class="sec-sub">Customize rules in English and ಕನ್ನಡ. Shown in bold on the Company screen.</p>
+              <p class="sec-sub">Add or edit purchase details (Transportation, Loading/Unloading, Construction) in English and ಕನ್ನಡ. Shown in bold on the Buyer Guide screen.</p>
               <div id="ruleRowsContainer"></div>
               <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:8px;">
-                <button type="button" class="btn btn-dark" style="flex:1;" onclick="addRuleRow()">+ Add Rule</button>
-                <button type="button" class="btn btn-accent" style="flex:1;" onclick="saveRuleRows()">Save Company Rules</button>
+                <button type="button" class="btn btn-dark" style="flex:1;" onclick="addRuleRow()">+ Add Purchase Info</button>
+                <button type="button" class="btn btn-accent" style="flex:1;" onclick="saveRuleRows()">Save Buyer Guide</button>
               </div>
               <div class="feedback" id="admRuleMsg"></div>
             </div>
@@ -988,8 +1011,8 @@
     </div>
   </main>
 
-  <!-- 6-TAB BOTTOM NAVIGATION (AI Chat, Projects, Enquiry, Company, Contact, Admin at end) -->
-  <nav class="bottom-nav">
+  <!-- LEFT-RIGHT SCROLLABLE BOTTOM NAVIGATION BAR -->
+  <nav class="bottom-nav" id="bottomNavBar">
     <button type="button" class="nav-item active" data-tab="scr-ai" onclick="openTab('scr-ai', this)">
       <span class="nav-ico">💬</span>
       <span id="bnAi">AI Chat</span>
@@ -1001,6 +1024,10 @@
     <button type="button" class="nav-item" data-tab="scr-enquiry" onclick="openTab('scr-enquiry', this)">
       <span class="nav-ico">📝</span>
       <span id="bnEnq">Enquiry</span>
+    </button>
+    <button type="button" class="nav-item" data-tab="scr-guide" onclick="openTab('scr-guide', this)">
+      <span class="nav-ico">📋</span>
+      <span id="bnGuide">Buyer Guide</span>
     </button>
     <button type="button" class="nav-item" data-tab="scr-company" onclick="openTab('scr-company', this)">
       <span class="nav-ico">🏢</span>
@@ -1056,7 +1083,7 @@
         {
           id: "rule_construction",
           titleEn: "Construction Guidelines",
-          titleKn: "ಕಟ್ಟಡ ನಿಯಮಗಳು (Construction Rules)",
+          titleKn: "ಕಟ್ಟಡ ಮಾಹಿತಿ (Construction Guidelines)",
           textEn: "Wall alignment, lintel deductions, and door/window openings are planned as per site drawings before stacking.",
           textKn: "ಗೋಡೆ ಕಟ್ಟುವ ಮುನ್ನ ಸೈಟ್ ಅಳತೆ, ಲಿಂಟೆಲ್ ಕಡಿತ ಮತ್ತು ಕಿಟಕಿ-ಬಾಗಿಲು ಜಾಗಗಳನ್ನು ಸ್ಪಷ್ಟವಾಗಿ ನಿಗದಿಪಡಿಸಲಾಗುತ್ತದೆ."
         },
@@ -1125,19 +1152,20 @@
       ]
     };
 
-    let APP_STATE = JSON.parse(localStorage.getItem("nmb_app_state_v3")) || structuredClone(DEFAULT_STATE);
+    let APP_STATE = JSON.parse(localStorage.getItem("nmb_app_state_v4")) || structuredClone(DEFAULT_STATE);
     let currentLang = "en";
     let currentFilter = "all";
 
     function openTab(screenId, btnEl) {
       document.querySelectorAll(".tab-screen").forEach((s) => s.classList.remove("active"));
-      const targetScreen = document.getElementById(screenId);
-      targetScreen.classList.add("active");
+      document.getElementById(screenId).classList.add("active");
 
       document.querySelectorAll(".nav-item").forEach((b) => b.classList.remove("active"));
-      if (btnEl) btnEl.classList.add("active");
+      if (btnEl) {
+        btnEl.classList.add("active");
+        btnEl.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      }
 
-      // Smoothly scroll viewport to top/section
       document.getElementById("mainViewport").scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -1149,6 +1177,7 @@
       document.getElementById("bnAi").textContent = lang === "kn" ? "AI ಚಾಟ್" : "AI Chat";
       document.getElementById("bnProj").textContent = lang === "kn" ? "ಪ್ರಾಜೆಕ್ಟ್" : "Projects";
       document.getElementById("bnEnq").textContent = lang === "kn" ? "ವಿಚಾರಣೆ" : "Enquiry";
+      document.getElementById("bnGuide").textContent = lang === "kn" ? "ಖರೀದಿ ಮಾಹಿತಿ" : "Buyer Guide";
       document.getElementById("bnComp").textContent = lang === "kn" ? "ಕಂಪನಿ" : "Company";
       document.getElementById("bnCont").textContent = lang === "kn" ? "ಸಂಪರ್ಕ" : "Contact";
       document.getElementById("bnAdm").textContent = lang === "kn" ? "ಅಡ್ಮಿನ್" : "Admin";
@@ -1159,15 +1188,15 @@
       document.getElementById("chatIn").placeholder =
         lang === "kn" ? "ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಇಲ್ಲಿ ಟೈಪ್ ಮಾಡಿ..." : "Type your question...";
 
-      document.getElementById("compRulesTitle").textContent =
+      document.getElementById("guideTitle").textContent =
         lang === "kn"
-          ? "ಕಂಪನಿ ನಿಯಮಗಳು (ಸಾರಿಗೆ, ಕಟ್ಟಡ, ಲೋಡಿಂಗ್ / ಅನ್‌ಲೋಡಿಂಗ್)"
-          : "Company Rules (Transportation, Construction, Loading / Unloading)";
+          ? "ಇಟ್ಟಿಗೆ ಖರೀದಿ ಮಾಹಿತಿ (ಸಾರಿಗೆ, ಲೋಡಿಂಗ್, ಕಟ್ಟಡ)"
+          : "Brick Purchase Guide (Transportation, Loading & Construction)";
 
-      document.getElementById("compRulesSub").textContent =
+      document.getElementById("guideSub").textContent =
         lang === "kn"
-          ? "ಗ್ರಾಹಕರಿಗಾಗಿ ಪ್ರಮುಖ ನಿಯಮಗಳು (ಬೋಲ್ಡ್ ಅಕ್ಷರಗಳಲ್ಲಿ)"
-          : "Important rules shown in bold for customers";
+          ? "ಇಟ್ಟಿಗೆ ಖರೀದಿಸುವ ಮುನ್ನ ಗ್ರಾಹಕರು ತಿಳಿಯಬೇಕಾದ ಪ್ರಮುಖ ಮಾಹಿತಿ (ಬೋಲ್ಡ್ ಅಕ್ಷರಗಳಲ್ಲಿ)"
+          : "Important details to know before purchasing bricks (shown in bold)";
 
       renderPromptChips();
       renderCustomerRules();
@@ -1339,16 +1368,16 @@
             <div class="grid-2">
               <div class="field">
                 <label>Role (e.g. CEO, Engineer, Contractor)</label>
-                <input type="text" class="rc-role" value="${(rc.role || "").replace(/"/g, "&quot;")}" placeholder="CEO / Engineer / Contractor" />
+                <input type="text" class="rc-role" value="${(rc.role || "").replace(/"/g, "&quot;")}" />
               </div>
               <div class="field">
                 <label>Contact Number</label>
-                <input type="text" class="rc-phone" value="${(rc.phone || "").replace(/"/g, "&quot;")}" placeholder="919876543210" />
+                <input type="text" class="rc-phone" value="${(rc.phone || "").replace(/"/g, "&quot;")}" />
               </div>
             </div>
             <div class="field" style="margin-bottom:0;">
               <label>Person / Desk Name (Optional)</label>
-              <input type="text" class="rc-name" value="${(rc.name || "").replace(/"/g, "&quot;")}" placeholder="Name or department" />
+              <input type="text" class="rc-name" value="${(rc.name || "").replace(/"/g, "&quot;")}" />
             </div>
           </div>
         `
@@ -1380,7 +1409,7 @@
       saveAllState("admRoleMsg");
     }
 
-    // Admin Company Rules CRUD (English + Kannada)
+    // Admin Buyer Guide / Purchase Info CRUD
     function renderRuleAdminRows() {
       const box = document.getElementById("ruleRowsContainer");
       box.innerHTML = (APP_STATE.companyRules || [])
@@ -1388,12 +1417,12 @@
           (rl, idx) => `
           <div class="kb-row-card" data-rule-id="${rl.id}">
             <div class="kb-row-head">
-              <strong>Rule #${idx + 1}</strong>
+              <strong>Purchase Info #${idx + 1}</strong>
               <button type="button" class="btn btn-danger btn-sm" onclick="deleteRuleRow(${idx})">Remove</button>
             </div>
             <div class="grid-2">
               <div class="field">
-                <label>Title (English)</label>
+                <label>Heading (English)</label>
                 <input type="text" class="rl-ten" value="${(rl.titleEn || "").replace(/"/g, "&quot;")}" />
               </div>
               <div class="field">
@@ -1402,11 +1431,11 @@
               </div>
             </div>
             <div class="field">
-              <label>Rule Details (English — shown in Bold)</label>
+              <label>Details (English — Bold)</label>
               <textarea class="rl-ben" rows="2">${rl.textEn || ""}</textarea>
             </div>
             <div class="field" style="margin-bottom:0;">
-              <label>ನಿಯಮ ವಿವರ (ಕನ್ನಡ — ಬೋಲ್ಡ್ ಅಕ್ಷರಗಳಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ)</label>
+              <label>ವಿವರಗಳು (ಕನ್ನಡ — ಬೋಲ್ಡ್ ಅಕ್ಷರಗಳಲ್ಲಿ)</label>
               <textarea class="rl-bkn" rows="2">${rl.textKn || ""}</textarea>
             </div>
           </div>
@@ -1418,8 +1447,8 @@
     function addRuleRow() {
       APP_STATE.companyRules.push({
         id: "rl_" + Date.now(),
-        titleEn: "Additional Rule",
-        titleKn: "ಹೆಚ್ಚುವರಿ ನಿಯಮ",
+        titleEn: "Purchase Info",
+        titleKn: "ಖರೀದಿ ಮಾಹಿತಿ",
         textEn: "",
         textKn: ""
       });
@@ -1531,7 +1560,7 @@
           const rows = await res.json();
           if (rows.length && rows[0].data) {
             APP_STATE = { ...DEFAULT_STATE, ...rows[0].data };
-            localStorage.setItem("nmb_app_state_v3", JSON.stringify(APP_STATE));
+            localStorage.setItem("nmb_app_state_v4", JSON.stringify(APP_STATE));
             renderAllUI();
           }
         }
@@ -1555,7 +1584,7 @@
         APP_STATE.adminPin = document.getElementById("setNewPin").value.trim() || APP_STATE.adminPin;
       }
 
-      localStorage.setItem("nmb_app_state_v3", JSON.stringify(APP_STATE));
+      localStorage.setItem("nmb_app_state_v4", JSON.stringify(APP_STATE));
       renderAllUI();
 
       const msgEl = document.getElementById(msgElementId);
