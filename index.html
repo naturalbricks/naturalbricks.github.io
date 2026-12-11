@@ -7,8 +7,6 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Natural Mud Bricks App</title>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
     :root {
       --bg: #f6f1eb;
@@ -42,11 +40,11 @@
       overflow: hidden;
     }
 
-    /* App Bar (Flutter Scaffold AppBar style) */
+    /* Top AppBar */
     .appbar {
       background: linear-gradient(135deg, var(--accent-dark), var(--accent));
       color: #fff;
-      padding: 12px 16px;
+      padding: 11px 15px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -63,17 +61,25 @@
     }
 
     .app-logo {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.2);
       display: grid;
       place-items: center;
-      font-size: 1.2rem;
+      font-size: 1.25rem;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .app-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .appbar h1 {
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       font-weight: 900;
       line-height: 1.2;
     }
@@ -81,26 +87,39 @@
     .appbar small {
       display: block;
       font-size: 0.74rem;
-      opacity: 0.9;
+      opacity: 0.92;
       font-weight: 600;
     }
 
-    .lang-pill {
-      border: 1.5px solid rgba(255, 255, 255, 0.75);
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1.5px solid rgba(255, 255, 255, 0.6);
       border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.8rem;
+      padding: 2px;
+    }
+
+    .lang-opt {
+      border: none;
+      background: transparent;
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
       font-weight: 800;
       cursor: pointer;
     }
 
-    /* Main Scrollable Screen Body */
+    .lang-opt.active {
+      background: #fff;
+      color: var(--accent-dark);
+    }
+
+    /* Main Viewport */
     .screen-viewport {
       flex: 1;
       overflow-y: auto;
-      padding: 14px 14px 24px;
+      padding: 13px 13px 24px;
     }
 
     .container {
@@ -110,7 +129,7 @@
 
     .tab-screen {
       display: none;
-      animation: fadeSlide 0.18s ease;
+      animation: fadeSlide 0.16s ease;
     }
 
     .tab-screen.active {
@@ -118,11 +137,10 @@
     }
 
     @keyframes fadeSlide {
-      from { opacity: 0.4; transform: translateY(6px); }
+      from { opacity: 0.4; transform: translateY(5px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Cards & Typography */
     .card {
       background: var(--surface);
       border: 1.5px solid var(--line);
@@ -133,14 +151,14 @@
     }
 
     .sec-title {
-      font-size: 1.28rem;
+      font-size: 1.26rem;
       font-weight: 900;
       color: var(--accent-dark);
       margin-bottom: 4px;
     }
 
     .sec-sub {
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       color: var(--muted);
       margin-bottom: 14px;
     }
@@ -160,6 +178,13 @@
       padding: 12px 14px;
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .wa-top-left {
+      display: flex;
+      align-items: center;
       gap: 10px;
     }
 
@@ -173,6 +198,13 @@
       display: grid;
       place-items: center;
       font-size: 1.15rem;
+      overflow: hidden;
+    }
+
+    .wa-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .wa-chips {
@@ -198,8 +230,8 @@
 
     .wa-chat-body {
       height: calc(100dvh - 335px);
-      min-height: 250px;
-      max-height: 420px;
+      min-height: 255px;
+      max-height: 430px;
       overflow-y: auto;
       padding: 14px 12px;
       display: flex;
@@ -214,7 +246,7 @@
       max-width: 88%;
       padding: 11px 14px;
       border-radius: 16px;
-      font-size: 1.04rem;
+      font-size: 1.05rem;
       line-height: 1.48;
       box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
       white-space: pre-line;
@@ -347,11 +379,11 @@
       color: var(--muted);
     }
 
-    /* Forms & Inputs */
+    /* Forms & Lists */
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      gap: 12px;
     }
 
     .field {
@@ -424,6 +456,7 @@
       border-radius: 11px;
       padding: 10px 12px;
       font-weight: 600;
+      word-break: break-word;
     }
 
     .detail-list a {
@@ -449,33 +482,42 @@
       background: var(--accent-dark);
     }
 
-    .map-box {
-      border: 1.5px solid var(--line);
+    /* Location Box without Map Image */
+    .loc-share-card {
+      background: #f2fbf5;
+      border: 1.5px solid #bce6cb;
       border-radius: 14px;
-      overflow: hidden;
+      padding: 12px;
     }
 
-    #siteMap {
-      height: 195px;
-      width: 100%;
-      z-index: 1;
-    }
-
-    .map-toolbar {
+    .loc-actions {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      padding: 8px;
-      background: #fcf8f4;
-      border-top: 1px solid var(--line);
+      margin-top: 8px;
     }
 
-    /* Admin Dashboard Sub-Tabs & Enquiries */
+    /* Admin Rows */
     .admin-tabs {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
       margin-bottom: 14px;
+    }
+
+    .kb-row-card {
+      background: #fcf8f4;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 13px;
+      margin-bottom: 12px;
+    }
+
+    .kb-row-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
     }
 
     .enq-item {
@@ -495,7 +537,6 @@
 
     .enq-item p {
       font-size: 0.86rem;
-      color: var(--ink);
       margin-bottom: 4px;
     }
 
@@ -506,7 +547,7 @@
       min-height: 18px;
     }
 
-    /* Flutter BottomNavigationBar */
+    /* Bottom Navigation */
     .bottom-nav {
       background: #ffffff;
       border-top: 1.5px solid var(--line);
@@ -556,43 +597,40 @@
   <!-- TOP APP BAR -->
   <header class="appbar">
     <div class="appbar-title">
-      <div class="app-logo">🧱</div>
+      <div class="app-logo" id="topLogoBox">🧱</div>
       <div>
         <h1 id="topCompanyName">Natural Mud Bricks</h1>
         <small id="topTagline">Interlock &amp; Natural Building Materials</small>
       </div>
     </div>
-    <button type="button" class="lang-pill" id="langBtn" onclick="switchLang()">EN / ಕನ್ನಡ</button>
+
+    <div class="lang-switch" role="group" aria-label="Language Switch">
+      <button type="button" class="lang-opt active" id="btnLangEn" onclick="setAppLanguage('en')">EN</button>
+      <button type="button" class="lang-opt" id="btnLangKn" onclick="setAppLanguage('kn')">ಕನ್ನಡ</button>
+    </div>
   </header>
 
   <!-- MAIN APP SCREENS -->
   <main class="screen-viewport">
     <div class="container">
 
-      <!-- SCREEN 1: AI ASSISTANT (WHATSAPP CHAT STYLE) -->
+      <!-- SCREEN 1: WHATSAPP STYLE AI ASSISTANT -->
       <section id="scr-ai" class="tab-screen active">
         <div class="wa-shell">
           <div class="wa-top">
-            <div class="wa-avatar">🧱</div>
-            <div>
-              <div style="font-size:1.06rem; font-weight:900;" id="chatHeaderTitle">Natural Mud Bricks AI</div>
-              <div style="font-size:0.78rem; color:#b9f6ca; font-weight:700;">● Online • Brick Size, Benefits, Labour &amp; History</div>
+            <div class="wa-top-left">
+              <div class="wa-avatar" id="chatAvatarBox">🧱</div>
+              <div>
+                <div style="font-size:1.05rem; font-weight:900;" id="chatHeaderTitle">Natural Mud Bricks AI</div>
+                <div style="font-size:0.78rem; color:#b9f6ca; font-weight:700;" id="chatOnlineSub">● Online • Ask in English or ಕನ್ನಡ</div>
+              </div>
             </div>
           </div>
 
-          <div class="wa-chips">
-            <button type="button" class="q-chip" onclick="useSampleQuestion('What are your brick sizes and dimensions?')">📏 Brick Size</button>
-            <button type="button" class="q-chip" onclick="useSampleQuestion('What are the benefits of your mud bricks?')">🌿 Benefits</button>
-            <button type="button" class="q-chip" onclick="useSampleQuestion('How does labour and lintel work?')">👷 Labour</button>
-            <button type="button" class="q-chip" onclick="useSampleQuestion('Share your construction history.')">🏠 History</button>
-          </div>
+          <!-- Dynamic Question Chips from Admin AI Customizer -->
+          <div class="wa-chips" id="dynamicPromptChips"></div>
 
-          <div class="wa-chat-body" id="chatLog">
-            <div class="wa-msg bot">
-              Namaskara! Ask me about our brick sizes, benefits, labour details, or construction history.
-              <span class="wa-time">Now</span>
-            </div>
-          </div>
+          <div class="wa-chat-body" id="chatLog"></div>
 
           <div class="wa-footer">
             <input type="text" id="chatIn" placeholder="Ask a question..." onkeydown="if(event.key==='Enter') askBot()" />
@@ -604,8 +642,8 @@
       <!-- SCREEN 2: OUR PROJECTS & GALLERY -->
       <section id="scr-gallery" class="tab-screen">
         <div class="card">
-          <h2 class="sec-title">Our Projects &amp; Gallery</h2>
-          <p class="sec-sub">Completed structures and natural mud brick photos.</p>
+          <h2 class="sec-title" data-t="galTitle">Our Projects &amp; Gallery</h2>
+          <p class="sec-sub" data-t="galSub">Completed structures and natural mud brick photos.</p>
 
           <div class="filter-bar">
             <button type="button" class="chip active" onclick="setFilter('all', this)">All</button>
@@ -617,16 +655,18 @@
         </div>
       </section>
 
-      <!-- SCREEN 3: CONTACT, COMPANY DETAILS & ORDER ENQUIRY -->
+      <!-- SCREEN 3: CONTACT, COMPANY DETAILS (WITH GST & BANK ACCOUNT) & ORDER FORM -->
       <section id="scr-contact" class="tab-screen">
         <div class="card">
-          <h2 class="sec-title">Company Contact &amp; Socials</h2>
+          <h2 class="sec-title" data-t="compDetailsTitle">Company Details &amp; Bank Info</h2>
           <ul class="detail-list">
             <li><strong>Company:</strong> <span id="dispCompName">Natural Mud Bricks</span></li>
             <li><strong>Phone / WhatsApp:</strong> <a href="tel:+919999999999" id="dispPhone">+91 99999 99999</a></li>
             <li><strong>Email ID:</strong> <a href="mailto:admin@naturalbrick.site.je" id="dispEmail">admin@naturalbrick.site.je</a></li>
             <li><strong>Website:</strong> <a href="https://naturalbricks.github.io/" target="_blank" id="dispWeb">https://naturalbricks.github.io/</a></li>
             <li><strong>Address:</strong> <span id="dispAddr">Natural Mud Bricks Unit, Karnataka, India</span></li>
+            <li><strong>GST Number:</strong> <span id="dispGst">-</span></li>
+            <li><strong>Bank Account Details:</strong> <span id="dispBank" style="white-space:pre-line;">-</span></li>
           </ul>
 
           <div class="social-row">
@@ -638,8 +678,8 @@
         </div>
 
         <div class="card">
-          <h2 class="sec-title">Order &amp; Enquiry Form</h2>
-          <p class="sec-sub">Enter PIN code &amp; pick delivery location on the map.</p>
+          <h2 class="sec-title" data-t="orderFormTitle">Order &amp; Enquiry Form</h2>
+          <p class="sec-sub" data-t="orderFormSub">Enter PIN code &amp; send your current GPS location like WhatsApp.</p>
 
           <form id="contactForm" onsubmit="saveEnquiry(event)">
             <div class="grid-2">
@@ -673,19 +713,23 @@
               <input type="text" id="cPlace" placeholder="Village, Taluk, District" />
             </div>
 
+            <!-- Simple WhatsApp-Style Current Location Sender (No Map Image) -->
             <div class="field">
-              <label>Pin Delivery Location on Map</label>
-              <div class="map-box">
-                <div id="siteMap"></div>
-                <div class="map-toolbar">
-                  <button type="button" class="btn btn-dark btn-sm" onclick="useCurrentGPS()">📍 My Current Location</button>
-                  <button type="button" class="btn btn-wa btn-sm" onclick="sharePickedMapOnWhatsApp()">Share Map on WhatsApp</button>
+              <label>Delivery Location (GPS)</label>
+              <div class="loc-share-card">
+                <div id="locStatusText" style="font-size:0.86rem; font-weight:800; color:#075e54;">
+                  📍 Tap below to attach or share your live current location
+                </div>
+                <input type="hidden" id="cMapLink" value="" />
+                <div class="loc-actions">
+                  <button type="button" class="btn btn-dark btn-sm" onclick="captureCurrentLocation(false)">
+                    📍 Attach My Current Location
+                  </button>
+                  <button type="button" class="btn btn-wa btn-sm" onclick="captureCurrentLocation(true)">
+                    Send My Current Location on WhatsApp
+                  </button>
                 </div>
               </div>
-              <input type="hidden" id="cMapLink" value="" />
-              <small id="mapCoordLabel" style="display:block; margin-top:4px; color:var(--muted); font-weight:700;">
-                Tap map to select delivery spot.
-              </small>
             </div>
 
             <div class="field">
@@ -705,19 +749,17 @@
 
       <!-- SCREEN 4: ADMIN DASHBOARD -->
       <section id="scr-admin" class="tab-screen">
-        <!-- Admin PIN Lock -->
         <div class="card" id="adminLockCard">
           <h2 class="sec-title">Admin Dashboard Login</h2>
-          <p class="sec-sub">Enter Admin PIN to customize company details, contact numbers, social links, AI info &amp; view orders.</p>
+          <p class="sec-sub">Enter Admin PIN to customize Logo, Company &amp; GST/Bank info, AI Q&amp;A rows, Gallery &amp; Orders.</p>
           <div class="field">
-            <label for="adminPinInput">Admin PIN (Default: 1234 — change inside Admin Settings)</label>
+            <label for="adminPinInput">Admin PIN (Default: 1234)</label>
             <input type="password" id="adminPinInput" placeholder="Enter PIN" onkeydown="if(event.key==='Enter') unlockAdmin()" />
           </div>
           <button type="button" class="btn btn-dark" style="width:100%;" onclick="unlockAdmin()">Unlock Admin Panel</button>
           <div class="feedback" id="adminLockMsg"></div>
         </div>
 
-        <!-- Unlocked Admin Panel -->
         <div id="adminPanel" style="display:none;">
           <div class="card">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
@@ -726,14 +768,22 @@
             </div>
 
             <div class="admin-tabs">
-              <button type="button" class="chip active" onclick="switchAdminTab('adm-company', this)">Company &amp; Socials</button>
-              <button type="button" class="chip" onclick="switchAdminTab('adm-ai', this)">AI Knowledge</button>
+              <button type="button" class="chip active" onclick="switchAdminTab('adm-company', this)">Company, GST &amp; Logo</button>
+              <button type="button" class="chip" onclick="switchAdminTab('adm-ai', this)">AI Customizer (+ Add Row)</button>
               <button type="button" class="chip" onclick="switchAdminTab('adm-gallery', this)">Gallery Items</button>
               <button type="button" class="chip" onclick="switchAdminTab('adm-orders', this)">Orders / Enquiries</button>
             </div>
 
-            <!-- Sub-tab 1: Company Details & Social Media -->
+            <!-- Sub-tab 1: Company, Logo, GST, Bank Account & Socials -->
             <div id="adm-company" class="adm-pane">
+              <div class="field">
+                <label>Upload Company Logo (Square image recommended)</label>
+                <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                  <input type="file" id="logoFileInput" accept="image/*" onchange="handleLogoUpload(event)" style="flex:1;" />
+                  <button type="button" class="btn btn-danger btn-sm" onclick="removeLogo()">Remove Logo</button>
+                </div>
+              </div>
+
               <div class="grid-2">
                 <div class="field">
                   <label>Company Name</label>
@@ -747,7 +797,7 @@
 
               <div class="grid-2">
                 <div class="field">
-                  <label>WhatsApp Number (91 + 10 digits, no +)</label>
+                  <label>WhatsApp Number (91 + 10 digits)</label>
                   <input type="text" id="setWaNum" />
                 </div>
                 <div class="field">
@@ -767,6 +817,22 @@
                 </div>
               </div>
 
+              <div class="grid-2">
+                <div class="field">
+                  <label>GST Number</label>
+                  <input type="text" id="setGst" placeholder="e.g. 29ABCDE1234F1Z5" />
+                </div>
+                <div class="field">
+                  <label>Change Admin PIN</label>
+                  <input type="text" id="setNewPin" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label>Bank Account Number &amp; IFSC Details</label>
+                <textarea id="setBank" rows="2" placeholder="Account Name, Bank, A/C No, IFSC..."></textarea>
+              </div>
+
               <div class="field">
                 <label>Factory / Office Address</label>
                 <input type="text" id="setAddr" />
@@ -783,44 +849,30 @@
                 </div>
               </div>
 
-              <div class="grid-2">
-                <div class="field">
-                  <label>YouTube Link</label>
-                  <input type="text" id="setYt" />
-                </div>
-                <div class="field">
-                  <label>Change Admin PIN</label>
-                  <input type="text" id="setNewPin" />
-                </div>
+              <div class="field">
+                <label>YouTube Link</label>
+                <input type="text" id="setYt" />
               </div>
 
               <button type="button" class="btn btn-accent" style="width:100%;" onclick="saveAdminSettings()">
-                Save Company &amp; Social Settings
+                Save All Company &amp; Bank Settings
               </button>
               <div class="feedback" id="admSaveMsg"></div>
             </div>
 
-            <!-- Sub-tab 2: AI Knowledge Editor -->
+            <!-- Sub-tab 2: Dynamic AI Customizer (+ Add Row with Custom Title, Question & Answer) -->
             <div id="adm-ai" class="adm-pane" style="display:none;">
-              <div class="field">
-                <label>Brick Sizes &amp; Wall Calculation Rules</label>
-                <textarea id="setKbSize" rows="3"></textarea>
+              <p class="sec-sub">Add custom rows with your own Button Title, Question, and Answer (in English or ಕನ್ನಡ).</p>
+              <div id="aiRowsContainer"></div>
+
+              <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:8px;">
+                <button type="button" class="btn btn-dark" style="flex:1;" onclick="addAiRow()">
+                  + Add Row
+                </button>
+                <button type="button" class="btn btn-accent" style="flex:1;" onclick="saveAiRows()">
+                  Save AI Customizer
+                </button>
               </div>
-              <div class="field">
-                <label>Benefits of Natural &amp; Interlock Mud Bricks</label>
-                <textarea id="setKbBenefits" rows="3"></textarea>
-              </div>
-              <div class="field">
-                <label>Labour &amp; Lintel Details</label>
-                <textarea id="setKbLabour" rows="3"></textarea>
-              </div>
-              <div class="field">
-                <label>Construction History &amp; Experience</label>
-                <textarea id="setKbHistory" rows="3"></textarea>
-              </div>
-              <button type="button" class="btn btn-accent" style="width:100%;" onclick="saveAdminSettings()">
-                Save AI Knowledge
-              </button>
               <div class="feedback" id="admAiMsg"></div>
             </div>
 
@@ -871,31 +923,27 @@
     </div>
   </main>
 
-  <!-- FLUTTER-STYLE BOTTOM NAVIGATION BAR -->
+  <!-- BOTTOM NAVIGATION -->
   <nav class="bottom-nav">
     <button type="button" class="nav-item active" onclick="openTab('scr-ai', this)">
       <span class="nav-ico">💬</span>
-      <span>AI Chat</span>
+      <span data-t="navAi">AI Chat</span>
     </button>
     <button type="button" class="nav-item" onclick="openTab('scr-gallery', this)">
       <span class="nav-ico">🏗️</span>
-      <span>Projects</span>
+      <span data-t="navProj">Projects</span>
     </button>
     <button type="button" class="nav-item" onclick="openTab('scr-contact', this)">
       <span class="nav-ico">📞</span>
-      <span>Order</span>
+      <span data-t="navOrd">Order</span>
     </button>
     <button type="button" class="nav-item" onclick="openTab('scr-admin', this)">
       <span class="nav-ico">⚙️</span>
-      <span>Admin</span>
+      <span data-t="navAdm">Admin</span>
     </button>
   </nav>
 
   <script>
-    // =========================================================
-    // SUPABASE & GEMINI KEYS (Only keys go here; everything else
-    // can be customized live inside the Admin tab!)
-    // =========================================================
     const KEYS = {
       SUPABASE_URL: "",
       SUPABASE_ANON_KEY: "",
@@ -906,6 +954,7 @@
 
     const DEFAULT_STATE = {
       adminPin: "1234",
+      logoDataUrl: "",
       companyName: "Natural Mud Bricks",
       tagline: "Interlock & Natural Building Materials",
       whatsappPhone: "919999999999",
@@ -913,19 +962,61 @@
       email: "admin@naturalbrick.site.je",
       website: "https://naturalbricks.github.io/",
       address: "Natural Mud Bricks Unit, Karnataka, India",
+      gstNumber: "29XXXXX0000X1Z5",
+      bankDetails: "A/C Name: Natural Mud Bricks | Bank: SBI | A/C No: 00000000000 | IFSC: SBIN0000000",
       instagram: "https://instagram.com/",
       facebook: "https://facebook.com/",
       youtube: "https://youtube.com/",
-      knowledge: {
-        brickSizes:
-          "Interlock Mud Brick size is 11\" length x 6\" height x 8\" width. For 10 ft (120\") wall length: 120\" / 11\" ≈ 11 bricks per row. For 10 ft (120\") height: 120\" / 6\" = 20 rows (19 rows if 6\" lintel is deducted).",
-        benefits:
-          "Eco-friendly natural & interlock mud bricks keep indoor rooms cooler, align neatly, reduce mortar usage, and deliver strong walls.",
-        labour:
-          "Interlocking blocks speed up mason alignment and simplify wall construction. Lintel deductions (6\") and window/door openings adjust total brick count.",
-        constructionHistory:
-          "Supplied and executed eco-friendly homes, courtyard walls, and compound boundaries using natural compressed mud bricks."
-      },
+      aiRows: [
+        {
+          id: "row1",
+          lang: "en",
+          title: "📏 Brick Size",
+          question: "What are your brick sizes and wall calculation?",
+          answer:
+            "Our Interlock Mud Brick size is 11\" length × 6\" height × 8\" width. For a 10 ft (120\") wall length: 120\" / 11\" ≈ 11 bricks per row. For 10 ft (120\") height: 120\" / 6\" = 20 rows (19 rows if 6\" lintel is deducted)."
+        },
+        {
+          id: "row2",
+          lang: "en",
+          title: "🌿 Benefits",
+          question: "What are the benefits of your mud bricks?",
+          answer:
+            "Natural & Interlock Mud Bricks keep rooms noticeably cooler, align neatly with interlocking joints, reduce mortar/plastering usage, and provide durable eco-friendly walls."
+        },
+        {
+          id: "row3",
+          lang: "en",
+          title: "👷 Labour",
+          question: "How does labour and lintel work?",
+          answer:
+            "Interlocking design speeds up mason alignment and reduces mortar work. Wall calculations account for 6\" lintel deductions as well as door and window openings."
+        },
+        {
+          id: "row4",
+          lang: "kn",
+          title: "📏 ಇಟ್ಟಿಗೆ ಅಳತೆ",
+          question: "ನಿಮ್ಮ ಇಟ್ಟಿಗೆ ಅಳತೆ ಮತ್ತು ಗೋಡೆಯ ಲೆಕ್ಕಾಚಾರ ಹೇಗೆ?",
+          answer:
+            "ನಮ್ಮ ಇಂಟರ್‌ಲಾಕ್ ಮಣ್ಣಿನ ಇಟ್ಟಿಗೆ ಅಳತೆ 11\" ಉದ್ದ × 6\" ಎತ್ತರ × 8\" ಅಗಲ. 10 ಅಡಿ (120\") ಉದ್ದದ ಗೋಡೆಗೆ 120\"/11\" ≈ 11 ಇಟ್ಟಿಗೆಗಳು ಮತ್ತು 10 ಅಡಿ (120\") ಎತ್ತರಕ್ಕೆ 120\"/6\" = 20 ಸಾಲುಗಳು ಬೇಕಾಗುತ್ತವೆ (6\" ಲಿಂಟೆಲ್ ಕಳೆದರೆ 19 ಸಾಲುಗಳು)."
+        },
+        {
+          id: "row5",
+          lang: "kn",
+          title: "🌿 ಪ್ರಯೋಜನಗಳು",
+          question: "ಮಣ್ಣಿನ ಇಟ್ಟಿಗೆಯ ಪ್ರಯೋಜನಗಳೇನು?",
+          answer:
+            "ನೈಸರ್ಗಿಕ ಇಂಟರ್‌ಲಾಕ್ ಮಣ್ಣಿನ ಇಟ್ಟಿಗೆಗಳು ಮನೆಯನ್ನು ತಂಪಾಗಿರಿಸುತ್ತವೆ, ಸಿಮೆಂಟ್ ಮತ್ತು ಪ್ಲಾಸ್ಟರಿಂಗ್ ಖರ್ಚನ್ನು ಕಡಿಮೆ ಮಾಡುತ್ತವೆ ಮತ್ತು ಪರಿಸರ ಸ್ನೇಹಿಯಾಗಿವೆ."
+        },
+        {
+          id: "row6",
+          lang: "kn",
+          title: "👷 ಲೇಬರ್ ಕೆಲಸ",
+          question: "ಲೇಬರ್ ಮತ್ತು ಕಟ್ಟಡ ಕೆಲಸ ಹೇಗೆ ನಡೆಯುತ್ತದೆ?",
+          answer:
+            "ಇಂಟರ್‌ಲಾಕ್ ವಿನ್ಯಾಸದಿಂದ ಮೇಸ್ತ್ರಿ ಕೆಲಸ ವೇಗವಾಗಿ ಮತ್ತು ನೇರವಾಗಿ ಆಗುತ್ತದೆ. 6\" ಲಿಂಟೆಲ್ ಹಾಗೂ ಕಿಟಕಿ-ಬಾಗಿಲು ಅಳತೆಗಳನ್ನು ಕಳೆದು ನಿಖರ ಇಟ್ಟಿಗೆ ಸಂಖ್ಯೆ ಲೆಕ್ಕ ಹಾಕಲಾಗುತ್ತದೆ."
+        }
+      ],
       media: [
         { type: "projects", title: "Project 01 — Courtyard Residence", sub: "Completed mud brick residential wall", src: "assets/images/image_b33e7a.jpg" },
         { type: "gallery", title: "Gallery 01 — Interlock Bricks", sub: "Uniform compressed mud interlock blocks", src: "assets/images/image_b345da.jpg" },
@@ -933,12 +1024,10 @@
       ]
     };
 
-    let APP_STATE = JSON.parse(localStorage.getItem("nmb_app_state")) || structuredClone(DEFAULT_STATE);
+    let APP_STATE = JSON.parse(localStorage.getItem("nmb_app_state_v2")) || structuredClone(DEFAULT_STATE);
+    let currentLang = "en";
     let currentFilter = "all";
-    let mapInstance = null;
-    let mapMarker = null;
 
-    // Generate PWA Manifest dynamically so "Add to Home Screen" opens full-screen like a Flutter app
     function setupDynamicPWA() {
       const manifest = {
         name: APP_STATE.companyName,
@@ -955,23 +1044,53 @@
       document.head.appendChild(link);
     }
 
-    // Bottom Navigation Switcher
     function openTab(screenId, btnEl) {
       document.querySelectorAll(".tab-screen").forEach((s) => s.classList.remove("active"));
       document.getElementById(screenId).classList.add("active");
-
       document.querySelectorAll(".nav-item").forEach((b) => b.classList.remove("active"));
       if (btnEl) btnEl.classList.add("active");
+    }
 
-      if (screenId === "scr-contact") {
-        setTimeout(() => {
-          if (!mapInstance) initMapPicker();
-          else mapInstance.invalidateSize();
-        }, 120);
+    function setAppLanguage(lang) {
+      currentLang = lang;
+      document.getElementById("btnLangEn").classList.toggle("active", lang === "en");
+      document.getElementById("btnLangKn").classList.toggle("active", lang === "kn");
+
+      document.getElementById("chatOnlineSub").textContent =
+        lang === "kn"
+          ? "● ಆನ್‌ಲೈನ್ • ಕನ್ನಡದಲ್ಲಿ ಪ್ರಶ್ನೆ ಕೇಳಿ"
+          : "● Online • Ask in English or ಕನ್ನಡ";
+
+      document.getElementById("chatIn").placeholder =
+        lang === "kn" ? "ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಇಲ್ಲಿ ಟೈಪ್ ಮಾಡಿ..." : "Type your question...";
+
+      renderPromptChips();
+      resetWelcomeMessage();
+    }
+
+    function resetWelcomeMessage() {
+      const log = document.getElementById("chatLog");
+      const welcome =
+        currentLang === "kn"
+          ? "ನಮಸ್ಕಾರ! ನಮ್ಮ ಇಟ್ಟಿಗೆ ಅಳತೆ, ಪ್ರಯೋಜನಗಳು ಅಥವಾ ಲೇಬರ್ ಕೆಲಸದ ಬಗ್ಗೆ ಕೇಳಿ."
+          : "Namaskara! Ask me about our brick sizes, benefits, or labour details.";
+      log.innerHTML = `<div class="wa-msg bot">${welcome}<span class="wa-time">${getTimeNow()}</span></div>`;
+    }
+
+    function renderLogos() {
+      const topBox = document.getElementById("topLogoBox");
+      const chatBox = document.getElementById("chatAvatarBox");
+      if (APP_STATE.logoDataUrl) {
+        topBox.innerHTML = `<img src="${APP_STATE.logoDataUrl}" alt="Logo" />`;
+        chatBox.innerHTML = `<img src="${APP_STATE.logoDataUrl}" alt="Logo" />`;
+      } else {
+        topBox.textContent = "🧱";
+        chatBox.textContent = "🧱";
       }
     }
 
     function renderAllUI() {
+      renderLogos();
       document.getElementById("topCompanyName").textContent = APP_STATE.companyName;
       document.getElementById("topTagline").textContent = APP_STATE.tagline;
       document.getElementById("chatHeaderTitle").textContent = `${APP_STATE.companyName} AI`;
@@ -990,13 +1109,29 @@
       wb.href = APP_STATE.website;
 
       document.getElementById("dispAddr").textContent = APP_STATE.address;
+      document.getElementById("dispGst").textContent = APP_STATE.gstNumber || "-";
+      document.getElementById("dispBank").textContent = APP_STATE.bankDetails || "-";
+
       document.getElementById("socWa").href = `https://wa.me/${APP_STATE.whatsappPhone}`;
       document.getElementById("socIg").href = APP_STATE.instagram;
       document.getElementById("socFb").href = APP_STATE.facebook;
       document.getElementById("socYt").href = APP_STATE.youtube;
 
+      renderPromptChips();
       drawGallery(currentFilter);
       fillAdminInputs();
+    }
+
+    function renderPromptChips() {
+      const wrap = document.getElementById("dynamicPromptChips");
+      const rows = (APP_STATE.aiRows || []).filter((r) => !r.lang || r.lang === currentLang || r.lang === "both");
+      const listToShow = rows.length ? rows : APP_STATE.aiRows || [];
+      wrap.innerHTML = listToShow
+        .map(
+          (r) =>
+            `<button type="button" class="q-chip" onclick="askByRowId('${r.id}')">${r.title || r.question}</button>`
+        )
+        .join("");
     }
 
     function fillAdminInputs() {
@@ -1006,21 +1141,117 @@
       document.getElementById("setDispPhone").value = APP_STATE.displayPhone;
       document.getElementById("setEmail").value = APP_STATE.email;
       document.getElementById("setWeb").value = APP_STATE.website;
+      document.getElementById("setGst").value = APP_STATE.gstNumber || "";
+      document.getElementById("setBank").value = APP_STATE.bankDetails || "";
       document.getElementById("setAddr").value = APP_STATE.address;
       document.getElementById("setIg").value = APP_STATE.instagram;
       document.getElementById("setFb").value = APP_STATE.facebook;
       document.getElementById("setYt").value = APP_STATE.youtube;
       document.getElementById("setNewPin").value = APP_STATE.adminPin;
 
-      document.getElementById("setKbSize").value = APP_STATE.knowledge.brickSizes;
-      document.getElementById("setKbBenefits").value = APP_STATE.knowledge.benefits;
-      document.getElementById("setKbLabour").value = APP_STATE.knowledge.labour;
-      document.getElementById("setKbHistory").value = APP_STATE.knowledge.constructionHistory;
-
+      renderAiAdminRows();
       renderAdminGalleryList();
     }
 
-    // Load live settings from Supabase if configured
+    // Logo Upload Handler
+    function handleLogoUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement("canvas");
+          const size = 160;
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, size, size);
+          APP_STATE.logoDataUrl = canvas.toDataURL("image/png", 0.9);
+          renderLogos();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeLogo() {
+      APP_STATE.logoDataUrl = "";
+      renderLogos();
+    }
+
+    // Dynamic AI Rows in Admin
+    function renderAiAdminRows() {
+      const container = document.getElementById("aiRowsContainer");
+      container.innerHTML = (APP_STATE.aiRows || [])
+        .map(
+          (row, idx) => `
+          <div class="kb-row-card" data-row-id="${row.id}">
+            <div class="kb-row-head">
+              <strong style="color:var(--accent-dark);">Row #${idx + 1}</strong>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteAiRow(${idx})">Remove</button>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label>Button Title (Short label)</label>
+                <input type="text" class="ai-in-title" value="${(row.title || "").replace(/"/g, "&quot;")}" placeholder="e.g. 📏 Brick Size" />
+              </div>
+              <div class="field">
+                <label>Language</label>
+                <select class="ai-in-lang">
+                  <option value="en" ${row.lang === "en" ? "selected" : ""}>English</option>
+                  <option value="kn" ${row.lang === "kn" ? "selected" : ""}>ಕನ್ನಡ (Kannada)</option>
+                  <option value="both" ${row.lang === "both" ? "selected" : ""}>Both</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label>Question (Custom Question)</label>
+              <input type="text" class="ai-in-q" value="${(row.question || "").replace(/"/g, "&quot;")}" placeholder="Enter question..." />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label>Answer (Shown in Bold in AI Chat)</label>
+              <textarea class="ai-in-a" rows="3" placeholder="Enter exact answer...">${row.answer || ""}</textarea>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function addAiRow() {
+      APP_STATE.aiRows.push({
+        id: "row_" + Date.now(),
+        lang: currentLang,
+        title: currentLang === "kn" ? "🆕 ಹೊಸ ಮಾಹಿತಿ" : "🆕 New Info",
+        question: "",
+        answer: ""
+      });
+      renderAiAdminRows();
+    }
+
+    function deleteAiRow(idx) {
+      APP_STATE.aiRows.splice(idx, 1);
+      renderAiAdminRows();
+    }
+
+    function saveAiRows() {
+      const cards = document.querySelectorAll("#aiRowsContainer .kb-row-card");
+      const updated = [];
+      cards.forEach((c, i) => {
+        const id = c.getAttribute("data-row-id") || "row_" + i;
+        const title = c.querySelector(".ai-in-title").value.trim();
+        const lang = c.querySelector(".ai-in-lang").value;
+        const question = c.querySelector(".ai-in-q").value.trim();
+        const answer = c.querySelector(".ai-in-a").value.trim();
+        if (title || question || answer) {
+          updated.push({ id, lang, title: title || question, question, answer });
+        }
+      });
+      APP_STATE.aiRows = updated;
+      saveAdminSettings(true);
+    }
+
     async function syncSettingsFromCloud() {
       if (!KEYS.SUPABASE_URL || !KEYS.SUPABASE_ANON_KEY) return;
       try {
@@ -1034,40 +1265,36 @@
           const rows = await res.json();
           if (rows.length && rows[0].data) {
             APP_STATE = { ...DEFAULT_STATE, ...rows[0].data };
-            localStorage.setItem("nmb_app_state", JSON.stringify(APP_STATE));
+            localStorage.setItem("nmb_app_state_v2", JSON.stringify(APP_STATE));
             renderAllUI();
           }
         }
       } catch {}
     }
 
-    async function saveAdminSettings() {
-      APP_STATE.companyName = document.getElementById("setCompName").value.trim() || APP_STATE.companyName;
-      APP_STATE.tagline = document.getElementById("setTagline").value.trim();
-      APP_STATE.whatsappPhone = document.getElementById("setWaNum").value.trim().replace(/\D/g, "") || APP_STATE.whatsappPhone;
-      APP_STATE.displayPhone = document.getElementById("setDispPhone").value.trim();
-      APP_STATE.email = document.getElementById("setEmail").value.trim();
-      APP_STATE.website = document.getElementById("setWeb").value.trim();
-      APP_STATE.address = document.getElementById("setAddr").value.trim();
-      APP_STATE.instagram = document.getElementById("setIg").value.trim();
-      APP_STATE.facebook = document.getElementById("setFb").value.trim();
-      APP_STATE.youtube = document.getElementById("setYt").value.trim();
-      APP_STATE.adminPin = document.getElementById("setNewPin").value.trim() || APP_STATE.adminPin;
+    async function saveAdminSettings(fromAi = false) {
+      if (!fromAi) {
+        APP_STATE.companyName = document.getElementById("setCompName").value.trim() || APP_STATE.companyName;
+        APP_STATE.tagline = document.getElementById("setTagline").value.trim();
+        APP_STATE.whatsappPhone = document.getElementById("setWaNum").value.trim().replace(/\D/g, "") || APP_STATE.whatsappPhone;
+        APP_STATE.displayPhone = document.getElementById("setDispPhone").value.trim();
+        APP_STATE.email = document.getElementById("setEmail").value.trim();
+        APP_STATE.website = document.getElementById("setWeb").value.trim();
+        APP_STATE.gstNumber = document.getElementById("setGst").value.trim();
+        APP_STATE.bankDetails = document.getElementById("setBank").value.trim();
+        APP_STATE.address = document.getElementById("setAddr").value.trim();
+        APP_STATE.instagram = document.getElementById("setIg").value.trim();
+        APP_STATE.facebook = document.getElementById("setFb").value.trim();
+        APP_STATE.youtube = document.getElementById("setYt").value.trim();
+        APP_STATE.adminPin = document.getElementById("setNewPin").value.trim() || APP_STATE.adminPin;
+      }
 
-      APP_STATE.knowledge.brickSizes = document.getElementById("setKbSize").value.trim();
-      APP_STATE.knowledge.benefits = document.getElementById("setKbBenefits").value.trim();
-      APP_STATE.knowledge.labour = document.getElementById("setKbLabour").value.trim();
-      APP_STATE.knowledge.constructionHistory = document.getElementById("setKbHistory").value.trim();
-
-      localStorage.setItem("nmb_app_state", JSON.stringify(APP_STATE));
+      localStorage.setItem("nmb_app_state_v2", JSON.stringify(APP_STATE));
       renderAllUI();
 
-      const msg1 = document.getElementById("admSaveMsg");
-      const msg2 = document.getElementById("admAiMsg");
-      msg1.style.color = "#1ea952";
-      msg2.style.color = "#1ea952";
-      msg1.textContent = "Saved locally!";
-      msg2.textContent = "AI Knowledge updated!";
+      const targetMsg = document.getElementById(fromAi ? "admAiMsg" : "admSaveMsg");
+      targetMsg.style.color = "#1ea952";
+      targetMsg.textContent = "Saved locally!";
 
       if (KEYS.SUPABASE_URL && KEYS.SUPABASE_ANON_KEY) {
         try {
@@ -1081,15 +1308,108 @@
             },
             body: JSON.stringify({ id: "main", data: APP_STATE })
           });
-          if (res.ok) {
-            msg1.textContent = "Saved & Synced to Supabase for all users!";
-            msg2.textContent = "AI Knowledge Synced to Supabase!";
-          }
+          if (res.ok) targetMsg.textContent = "Saved & Synced to Supabase!";
         } catch {}
       }
     }
 
-    // Gallery Functions
+    // AI Chat Logic (Auto-detects Kannada script or selected language)
+    function getTimeNow() {
+      return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function addBubble(text, who) {
+      const log = document.getElementById("chatLog");
+      const d = document.createElement("div");
+      d.className = `wa-msg ${who}`;
+      d.innerHTML = `${text.replace(/</g, "&lt;")}<span class="wa-time">${getTimeNow()}</span>`;
+      log.appendChild(d);
+      log.scrollTop = log.scrollHeight;
+      return d;
+    }
+
+    function hasKannadaScript(str) {
+      return /[\u0C80-\u0CFF]/.test(str);
+    }
+
+    function askByRowId(id) {
+      const row = (APP_STATE.aiRows || []).find((r) => r.id === id);
+      if (!row) return;
+      addBubble(row.question || row.title, "user");
+      addBubble(row.answer, "bot");
+    }
+
+    function matchBestSavedRow(query) {
+      const isKn = hasKannadaScript(query) || currentLang === "kn";
+      const qLower = query.toLowerCase();
+      const rows = APP_STATE.aiRows || [];
+
+      // Prefer matching language rows first
+      const langRows = rows.filter((r) => (isKn ? r.lang === "kn" : r.lang === "en") || r.lang === "both");
+      const pool = langRows.length ? langRows : rows;
+
+      for (const r of pool) {
+        const hay = `${r.title} ${r.question} ${r.answer}`.toLowerCase();
+        const words = qLower.split(/\s+/).filter((w) => w.length > 2);
+        if (words.some((w) => hay.includes(w))) {
+          return r.answer;
+        }
+      }
+      return pool[0]?.answer || (isKn ? "ದಯವಿಟ್ಟು ಕೆಳಗಿನ ಬಟನ್‌ಗಳನ್ನು ಒತ್ತಿ ಮಾಹಿತಿ ಪಡೆಯಿರಿ." : "Please tap one of the quick topic buttons above.");
+    }
+
+    async function askBot() {
+      const inp = document.getElementById("chatIn");
+      const q = inp.value.trim();
+      if (!q) return;
+      addBubble(q, "user");
+      inp.value = "";
+
+      const isKn = hasKannadaScript(q) || currentLang === "kn";
+
+      if (!KEYS.GEMINI_API_KEY) {
+        addBubble(matchBestSavedRow(q), "bot");
+        return;
+      }
+
+      const thinking = addBubble(isKn ? "ಉತ್ತರ ಸಿದ್ಧವಾಗುತ್ತಿದೆ..." : "Typing...", "bot");
+      const context = (APP_STATE.aiRows || [])
+        .map((r) => `Topic: ${r.title}\nQuestion: ${r.question}\nAnswer: ${r.answer}`)
+        .join("\n\n");
+
+      const langRule = isKn
+        ? "Reply ONLY in Kannada script."
+        : "Reply ONLY in English.";
+
+      try {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(KEYS.GEMINI_API_KEY)}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [
+                {
+                  parts: [
+                    {
+                      text: `Answer strictly using the saved company info below. ${langRule}\n\nSAVED INFO:\n${context}\n\nQUESTION:\n${q}`
+                    }
+                  ]
+                }
+              ]
+            })
+          }
+        );
+        const data = await res.json();
+        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || matchBestSavedRow(q);
+        thinking.innerHTML = `${reply.replace(/</g, "&lt;")}<span class="wa-time">${getTimeNow()}</span>`;
+      } catch {
+        const fb = matchBestSavedRow(q);
+        thinking.innerHTML = `${fb.replace(/</g, "&lt;")}<span class="wa-time">${getTimeNow()}</span>`;
+      }
+    }
+
+    // Gallery
     function drawGallery(filter) {
       currentFilter = filter;
       const box = document.getElementById("galleryList");
@@ -1147,15 +1467,15 @@
       document.getElementById("newGalTitle").value = "";
       document.getElementById("newGalSrc").value = "";
       document.getElementById("newGalSub").value = "";
-      saveAdminSettings();
+      saveAdminSettings(false);
     }
 
     function removeGalleryItem(index) {
       APP_STATE.media.splice(index, 1);
-      saveAdminSettings();
+      saveAdminSettings(false);
     }
 
-    // Admin Lock / Unlock & Sub-tabs
+    // Admin Auth & Tabs
     function unlockAdmin() {
       const entered = document.getElementById("adminPinInput").value.trim();
       const msg = document.getElementById("adminLockMsg");
@@ -1183,108 +1503,38 @@
       if (paneId === "adm-orders") loadSupabaseEnquiries();
     }
 
-    // AI Chatbot Logic
-    function getTimeNow() {
-      return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-    }
-
-    function addBubble(text, who) {
-      const log = document.getElementById("chatLog");
-      const d = document.createElement("div");
-      d.className = `wa-msg ${who}`;
-      d.innerHTML = `${text.replace(/</g, "&lt;")}<span class="wa-time">${getTimeNow()}</span>`;
-      log.appendChild(d);
-      log.scrollTop = log.scrollHeight;
-      return d;
-    }
-
-    function useSampleQuestion(q) {
-      document.getElementById("chatIn").value = q;
-      askBot();
-    }
-
-    function answerFromKnowledge(q) {
-      const s = q.toLowerCase();
-      const kb = APP_STATE.knowledge;
-      if (s.includes("size") || s.includes("dimension") || s.includes("inch") || s.includes("ಅಳತೆ")) return kb.brickSizes;
-      if (s.includes("benefit") || s.includes("cool") || s.includes("ಲಾಭ") || s.includes("ತಂಪು")) return kb.benefits;
-      if (s.includes("labour") || s.includes("labor") || s.includes("lintel") || s.includes("ಲೇಬರ್")) return kb.labour;
-      if (s.includes("history") || s.includes("project") || s.includes("ಹಿಸ್ಟರಿ")) return kb.constructionHistory;
-      return `${kb.brickSizes}\n\n${kb.benefits}`;
-    }
-
-    async function askBot() {
-      const inp = document.getElementById("chatIn");
-      const q = inp.value.trim();
-      if (!q) return;
-      addBubble(q, "user");
-      inp.value = "";
-
-      if (!KEYS.GEMINI_API_KEY) {
-        addBubble(answerFromKnowledge(q), "bot");
+    // WhatsApp-style Current GPS Location (No Map Image)
+    function captureCurrentLocation(openWhatsAppAfter) {
+      const statusEl = document.getElementById("locStatusText");
+      if (!navigator.geolocation) {
+        statusEl.textContent = "GPS is not supported on this browser.";
         return;
       }
+      statusEl.textContent = "Fetching current GPS location...";
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = pos.coords.latitude.toFixed(6);
+          const lng = pos.coords.longitude.toFixed(6);
+          const mapsUrl = `https://maps.google.com/?q=${lat},${lng}`;
+          document.getElementById("cMapLink").value = mapsUrl;
+          statusEl.textContent = `✅ Location Attached: ${lat}, ${lng}`;
 
-      const thinking = addBubble("Typing...", "bot");
-      const kb = APP_STATE.knowledge;
-      const context = `Brick Sizes: ${kb.brickSizes}\nBenefits: ${kb.benefits}\nLabour: ${kb.labour}\nHistory: ${kb.constructionHistory}`;
-
-      try {
-        const res = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(KEYS.GEMINI_API_KEY)}`,
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: `Answer strictly using this company info:\n${context}\n\nQuestion: ${q}` }] }]
-            })
+          if (openWhatsAppAfter) {
+            const name = document.getElementById("cName").value.trim() || "Customer";
+            const pin = document.getElementById("cPin").value.trim() || "-";
+            const txt = encodeURIComponent(
+              `📍 *My Current Delivery Location*\nCompany: ${APP_STATE.companyName}\nName: ${name}\nPIN Code: ${pin}\nGoogle Maps: ${mapsUrl}`
+            );
+            window.open(`https://wa.me/${APP_STATE.whatsappPhone}?text=${txt}`, "_blank");
           }
-        );
-        const data = await res.json();
-        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || answerFromKnowledge(q);
-        thinking.innerHTML = `${reply.replace(/</g, "&lt;")}<span class="wa-time">${getTimeNow()}</span>`;
-      } catch {
-        thinking.innerHTML = `${answerFromKnowledge(q).replace(/</g, "&lt;")}<span class="wa-time">${getTimeNow()}</span>`;
-      }
+        },
+        () => {
+          statusEl.textContent = "Location permission denied. Please enable GPS in browser settings.";
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
     }
 
-    // Map Picker Functions
-    function initMapPicker() {
-      if (typeof L === "undefined") return;
-      mapInstance = L.map("siteMap").setView([12.7686, 75.2071], 10);
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 }).addTo(mapInstance);
-      mapInstance.on("click", (e) => setPickedLocation(e.latlng.lat, e.latlng.lng));
-    }
-
-    function setPickedLocation(lat, lng) {
-      const fLat = Number(lat).toFixed(6);
-      const fLng = Number(lng).toFixed(6);
-      const url = `https://maps.google.com/?q=${fLat},${fLng}`;
-      if (mapMarker) mapMarker.setLatLng([fLat, fLng]);
-      else if (mapInstance) mapMarker = L.marker([fLat, fLng]).addTo(mapInstance);
-      if (mapInstance) mapInstance.setView([fLat, fLng], 15);
-      document.getElementById("cMapLink").value = url;
-      document.getElementById("mapCoordLabel").textContent = `Pinned: ${fLat}, ${fLng}`;
-    }
-
-    function useCurrentGPS() {
-      if (!navigator.geolocation) return;
-      navigator.geolocation.getCurrentPosition((pos) => setPickedLocation(pos.coords.latitude, pos.coords.longitude));
-    }
-
-    function sharePickedMapOnWhatsApp() {
-      const mapUrl = document.getElementById("cMapLink").value;
-      const pin = document.getElementById("cPin").value.trim() || "-";
-      const name = document.getElementById("cName").value.trim() || "Customer";
-      if (!mapUrl) {
-        alert("Tap on map or click 'My Current Location' first.");
-        return;
-      }
-      const txt = encodeURIComponent(`Delivery Location (${APP_STATE.companyName})\nName: ${name}\nPIN: ${pin}\nMap: ${mapUrl}`);
-      window.open(`https://wa.me/${APP_STATE.whatsappPhone}?text=${txt}`, "_blank");
-    }
-
-    // Save Customer Enquiry & Load in Admin
     async function saveEnquiry(e) {
       e.preventDefault();
       const st = document.getElementById("cStatus");
@@ -1296,7 +1546,7 @@
       const mapUrl = document.getElementById("cMapLink").value.trim();
       const notes = document.getElementById("cMsg").value.trim();
 
-      const fullLocation = `${place}${pin ? " (PIN: " + pin + ")" : ""}${mapUrl ? " | Map: " + mapUrl : ""}`.trim();
+      const fullLocation = `${place}${pin ? " (PIN: " + pin + ")" : ""}${mapUrl ? " | GPS: " + mapUrl : ""}`.trim();
       const fullMessage = `[${type}] ${notes}`.trim();
 
       if (!KEYS.SUPABASE_URL || !KEYS.SUPABASE_ANON_KEY) {
@@ -1324,6 +1574,7 @@
         st.textContent = "Enquiry submitted successfully!";
         document.getElementById("contactForm").reset();
         document.getElementById("cMapLink").value = "";
+        document.getElementById("locStatusText").textContent = "📍 Tap below to attach or share your live current location";
       } catch {
         st.style.color = "#c0392b";
         st.textContent = "Save failed. Check Supabase configuration or use Send WhatsApp.";
@@ -1376,17 +1627,14 @@
       const msg = document.getElementById("cMsg").value.trim() || "-";
 
       const txt = encodeURIComponent(
-        `*${APP_STATE.companyName} — Order / Enquiry*\nType: ${type}\nName: ${name}\nPhone: ${phone}\nPIN: ${pin}\nLocation: ${place}\nMap: ${mapUrl}\nDetails: ${msg}`
+        `*${APP_STATE.companyName} — Order / Enquiry*\nType: ${type}\nName: ${name}\nPhone: ${phone}\nPIN: ${pin}\nLocation: ${place}\nGPS Location: ${mapUrl}\nDetails: ${msg}`
       );
       window.open(`https://wa.me/${APP_STATE.whatsappPhone}?text=${txt}`, "_blank");
     }
 
-    function switchLang() {
-      alert("Use Admin → Company & Socials or AI Knowledge to enter text in Kannada or English!");
-    }
-
     setupDynamicPWA();
     renderAllUI();
+    setAppLanguage("en");
     syncSettingsFromCloud();
   </script>
 </body>
