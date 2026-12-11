@@ -1334,14 +1334,14 @@
     const ENQUIRY_TABLE = "whatsapp_enquiries";
     const SETTINGS_TABLE = "app_settings";
 
-    let APP_STATE = JSON.parse(localStorage.getItem("nmb_app_state_v11")) || structuredClone(DEFAULT_STATE);
-    let currentLang = localStorage.getItem("nmb_lang_v11") || "en";
+    let APP_STATE = JSON.parse(localStorage.getItem("nmb_app_state_v12")) || structuredClone(DEFAULT_STATE);
+    let currentLang = localStorage.getItem("nmb_lang_v12") || "en";
     let currentFilter = "all";
 
-    let ACTIVE_LEAD = JSON.parse(localStorage.getItem("nmb_lead_v11")) || null;
-    let CHAT_HISTORY = JSON.parse(localStorage.getItem("nmb_chat_hist_v11")) || [];
-    let humanModeActive = JSON.parse(localStorage.getItem("nmb_human_mode_v11")) || false;
-    let lastRenderedMsgId = Number(localStorage.getItem("nmb_last_msg_id_v11") || 0);
+    let ACTIVE_LEAD = JSON.parse(localStorage.getItem("nmb_lead_v12")) || null;
+    let CHAT_HISTORY = JSON.parse(localStorage.getItem("nmb_chat_hist_v12")) || [];
+    let humanModeActive = JSON.parse(localStorage.getItem("nmb_human_mode_v12")) || false;
+    let lastRenderedMsgId = Number(localStorage.getItem("nmb_last_msg_id_v12") || 0);
     let selectedAdminSessionId = null;
     let lastKnownUnreadCount = 0;
     let isAdminUnlocked = false;
@@ -1369,7 +1369,7 @@
     }
 
     function saveChatHistoryLocal() {
-      localStorage.setItem("nmb_chat_hist_v11", JSON.stringify(CHAT_HISTORY.slice(-80)));
+      localStorage.setItem("nmb_chat_hist_v12", JSON.stringify(CHAT_HISTORY.slice(-80)));
     }
 
     function scrollChatToBottom() {
@@ -1433,7 +1433,7 @@
 
     function setAppLanguage(lang) {
       currentLang = lang;
-      localStorage.setItem("nmb_lang_v11", lang);
+      localStorage.setItem("nmb_lang_v12", lang);
 
       document.getElementById("btnLangEn").classList.toggle("active", lang === "en");
       document.getElementById("btnLangKn").classList.toggle("active", lang === "kn");
@@ -1476,6 +1476,59 @@
         pill.textContent = currentLang === "kn" ? "👤 Talk to Human" : "👤 Talk to Human";
         document.getElementById("chatOnlineSub").textContent =
           currentLang === "kn" ? "● ಆನ್‌ಲೈನ್" : "● Online";
+      }
+    }
+
+    // Save Lead & Full Enquiry Record matching public.whatsapp_enquiries schema
+    async function insertWhatsappEnquiryRecord({ customerName, customerPhone, locationText, fullMessage, aiReplyText = "", statusText = "New" }) {
+      const sbUrl = getSupabaseUrl();
+      const sbKey = getSupabaseKey();
+      if (!sbUrl || !sbKey) return false;
+
+      const payload = {
+        customer_name: customerName || "Customer",
+        customer_phone: customerPhone || "",
+        location: locationText || "",
+        message: fullMessage || "",
+        ai_reply: aiReplyText || null,
+        status: statusText
+      };
+
+      try {
+        let res = await fetch(`${sbUrl}/rest/v1/${ENQUIRY_TABLE}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: sbKey,
+            Authorization: `Bearer ${sbKey}`,
+            Prefer: "return=representation"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        // Fallback if 'location' column has not been added yet
+        if (!res.ok) {
+          const fallbackPayload = {
+            customer_name: customerName || "Customer",
+            customer_phone: customerPhone || "",
+            message: `${locationText ? "[Location: " + locationText + "] " : ""}${fullMessage || ""}`.trim(),
+            ai_reply: aiReplyText || null,
+            status: statusText
+          };
+          res = await fetch(`${sbUrl}/rest/v1/${ENQUIRY_TABLE}`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              apikey: sbKey,
+              Authorization: `Bearer ${sbKey}`,
+              Prefer: "return=representation"
+            },
+            body: JSON.stringify(fallbackPayload)
+          });
+        }
+        return res.ok;
+      } catch {
+        return false;
       }
     }
 
@@ -1531,11 +1584,11 @@
         phone,
         location
       };
-      localStorage.setItem("nmb_lead_v11", JSON.stringify(ACTIVE_LEAD));
+      localStorage.setItem("nmb_lead_v12", JSON.stringify(ACTIVE_LEAD));
 
       CHAT_HISTORY = [];
       lastRenderedMsgId = 0;
-      localStorage.setItem("nmb_last_msg_id_v11", "0");
+      localStorage.setItem("nmb_last_msg_id_v12", "0");
 
       const welcomeText =
         currentLang === "kn"
@@ -1556,26 +1609,20 @@
 
       showChatWindow();
 
-      const ok = await ensureSessionExists(false, false);
-      const sbUrl = getSupabaseUrl();
-      const sbKey = getSupabaseKey();
-      if (ok && sbUrl && sbKey) {
-        fetch(`${sbUrl}/rest/v1/${ENQUIRY_TABLE}`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            apikey: sbKey,
-            Authorization: `Bearer ${sbKey}`,
-            Prefer: "return=minimal"
-          },
-          body: JSON.stringify({
-            name,
-            phone,
-            location,
-            message: `[Chat Started] Name: ${name} | Phone: ${phone} | Location: ${location}`
-          })
-        }).catch(() => {});
-      }
+      await ensureSessionExists(false, false);
+      await persistChatMessage(
+        ACTIVE_LEAD.id,
+        "customer",
+        `[Chat Started] Name: ${name} | Phone: ${phone} | Location: ${location}`
+      );
+      await insertWhatsappEnquiryRecord({
+        customerName: name,
+        customerPhone: phone,
+        locationText: location,
+        fullMessage: `[Chat Started] Name: ${name} | Phone: ${phone} | Location: ${location}`,
+        aiReplyText: welcomeText,
+        statusText: "Chat Lead"
+      });
     }
 
     function showChatWindow() {
@@ -1632,7 +1679,7 @@
     async function toggleHumanSupport() {
       if (!ACTIVE_LEAD) return;
       humanModeActive = !humanModeActive;
-      localStorage.setItem("nmb_human_mode_v11", JSON.stringify(humanModeActive));
+      localStorage.setItem("nmb_human_mode_v12", JSON.stringify(humanModeActive));
       updateHumanButtonLabel();
 
       if (humanModeActive) {
@@ -1643,11 +1690,15 @@
         addCustomerBubble(notice, "admin", false);
 
         await ensureSessionExists(true, true);
-        await persistChatMessage(
-          ACTIVE_LEAD.id,
-          "customer",
-          `🔔 [Human Chat Requested] Name: ${ACTIVE_LEAD.name} | Phone: ${ACTIVE_LEAD.phone} | Location: ${ACTIVE_LEAD.location}`
-        );
+        const humanReqMsg = `🔔 [Human Chat Requested] Name: ${ACTIVE_LEAD.name} | Phone: ${ACTIVE_LEAD.phone} | Location: ${ACTIVE_LEAD.location}`;
+        await persistChatMessage(ACTIVE_LEAD.id, "customer", humanReqMsg);
+        await insertWhatsappEnquiryRecord({
+          customerName: ACTIVE_LEAD.name,
+          customerPhone: ACTIVE_LEAD.phone,
+          locationText: ACTIVE_LEAD.location,
+          fullMessage: humanReqMsg,
+          statusText: "Human Chat"
+        });
       } else {
         const backNotice =
           currentLang === "kn"
@@ -1697,18 +1748,27 @@
       return greetings.includes(clean);
     }
 
-    function askByRowId(id) {
+    async function askByRowId(id) {
       if (!ACTIVE_LEAD) return;
       const row = (APP_STATE.aiRows || []).find((r) => r.id === id);
       if (!row) return;
       const qText = row.question || row.title;
       addCustomerBubble(qText, "user", false);
-      persistChatMessage(ACTIVE_LEAD.id, "customer", qText);
+      await ensureSessionExists(humanModeActive, humanModeActive);
+      await persistChatMessage(ACTIVE_LEAD.id, "customer", qText);
 
       if (humanModeActive) return;
 
       addCustomerBubble(row.answer, "bot", true);
-      persistChatMessage(ACTIVE_LEAD.id, "ai", row.answer);
+      await persistChatMessage(ACTIVE_LEAD.id, "ai", row.answer);
+      await insertWhatsappEnquiryRecord({
+        customerName: ACTIVE_LEAD.name,
+        customerPhone: ACTIVE_LEAD.phone,
+        locationText: ACTIVE_LEAD.location,
+        fullMessage: `[AI Chat] ${qText}`,
+        aiReplyText: row.answer,
+        statusText: "AI Chat"
+      });
     }
 
     function matchBestSavedRow(query) {
@@ -1746,9 +1806,17 @@
 
       addCustomerBubble(q, "user", false);
 
+      // Human Chat mode: save full message & session, NO AI reply
       if (humanModeActive) {
         await ensureSessionExists(true, true);
         const saved = await persistChatMessage(ACTIVE_LEAD.id, "customer", q);
+        await insertWhatsappEnquiryRecord({
+          customerName: ACTIVE_LEAD.name,
+          customerPhone: ACTIVE_LEAD.phone,
+          locationText: ACTIVE_LEAD.location,
+          fullMessage: `[Human Chat] ${q}`,
+          statusText: "Human Chat"
+        });
         if (!saved && (!getSupabaseUrl() || !getSupabaseKey())) {
           addCustomerBubble(
             currentLang === "kn"
@@ -1769,6 +1837,14 @@
         const greetReply = matchBestSavedRow(q);
         addCustomerBubble(greetReply, "bot", true);
         await persistChatMessage(ACTIVE_LEAD.id, "ai", greetReply);
+        await insertWhatsappEnquiryRecord({
+          customerName: ACTIVE_LEAD.name,
+          customerPhone: ACTIVE_LEAD.phone,
+          locationText: ACTIVE_LEAD.location,
+          fullMessage: `[AI Chat] ${q}`,
+          aiReplyText: greetReply,
+          statusText: "AI Chat"
+        });
         return;
       }
 
@@ -1777,6 +1853,14 @@
         const ans = matchBestSavedRow(q);
         addCustomerBubble(ans, "bot", true);
         await persistChatMessage(ACTIVE_LEAD.id, "ai", ans);
+        await insertWhatsappEnquiryRecord({
+          customerName: ACTIVE_LEAD.name,
+          customerPhone: ACTIVE_LEAD.phone,
+          locationText: ACTIVE_LEAD.location,
+          fullMessage: `[AI Chat] ${q}`,
+          aiReplyText: ans,
+          statusText: "AI Chat"
+        });
         return;
       }
 
@@ -1790,7 +1874,7 @@
 
       try {
         const res = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiKey)}`,
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(geminiKey)}`,
           {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -1804,11 +1888,27 @@
         thinking.remove();
         addCustomerBubble(reply, "bot", true);
         await persistChatMessage(ACTIVE_LEAD.id, "ai", reply);
+        await insertWhatsappEnquiryRecord({
+          customerName: ACTIVE_LEAD.name,
+          customerPhone: ACTIVE_LEAD.phone,
+          locationText: ACTIVE_LEAD.location,
+          fullMessage: `[AI Chat] ${q}`,
+          aiReplyText: reply,
+          statusText: "AI Chat"
+        });
       } catch {
         const fb = matchBestSavedRow(q);
         thinking.remove();
         addCustomerBubble(fb, "bot", true);
         await persistChatMessage(ACTIVE_LEAD.id, "ai", fb);
+        await insertWhatsappEnquiryRecord({
+          customerName: ACTIVE_LEAD.name,
+          customerPhone: ACTIVE_LEAD.phone,
+          locationText: ACTIVE_LEAD.location,
+          fullMessage: `[AI Chat] ${q}`,
+          aiReplyText: fb,
+          statusText: "AI Chat"
+        });
       }
     }
 
@@ -1825,7 +1925,7 @@
           const msgs = await res.json();
           msgs.forEach((m) => {
             lastRenderedMsgId = Math.max(lastRenderedMsgId, m.id);
-            localStorage.setItem("nmb_last_msg_id_v11", String(lastRenderedMsgId));
+            localStorage.setItem("nmb_last_msg_id_v12", String(lastRenderedMsgId));
             if (m.sender === "admin") {
               addCustomerBubble(m.message, "admin", false);
               playNotificationBeep();
@@ -2000,7 +2100,20 @@
       if (!text || !selectedAdminSessionId) return;
       inp.value = "";
       const ok = await persistChatMessage(selectedAdminSessionId, "admin", text);
-      if (ok) await refreshAdminChatMessages();
+      if (ok) {
+        const currentSess = sessionsCache.find((item) => item.id === selectedAdminSessionId);
+        if (currentSess) {
+          await insertWhatsappEnquiryRecord({
+            customerName: currentSess.customer_name,
+            customerPhone: currentSess.customer_phone,
+            locationText: currentSess.customer_location,
+            fullMessage: "[Admin Direct Reply]",
+            aiReplyText: text,
+            statusText: "Replied"
+          });
+        }
+        await refreshAdminChatMessages();
+      }
     }
 
     // Social Links (Contact Page Only, Uniform Theme Brown)
@@ -2284,7 +2397,7 @@
           const rows = await res.json();
           if (rows.length && rows[0].data) {
             APP_STATE = { ...DEFAULT_STATE, ...rows[0].data };
-            localStorage.setItem("nmb_app_state_v11", JSON.stringify(APP_STATE));
+            localStorage.setItem("nmb_app_state_v12", JSON.stringify(APP_STATE));
             renderAllUI();
           }
         }
@@ -2308,7 +2421,7 @@
         APP_STATE.adminPin = document.getElementById("setNewPin").value.trim() || APP_STATE.adminPin;
       }
 
-      localStorage.setItem("nmb_app_state_v11", JSON.stringify(APP_STATE));
+      localStorage.setItem("nmb_app_state_v12", JSON.stringify(APP_STATE));
       renderAllUI();
 
       const msgEl = document.getElementById(msgElementId);
@@ -2438,6 +2551,7 @@
       );
     }
 
+    // Save Full Customer Enquiry Data into public.whatsapp_enquiries
     async function saveEnquiry(e) {
       e.preventDefault();
       const st = document.getElementById("cStatus");
@@ -2449,8 +2563,15 @@
       const mapUrl = document.getElementById("cMapLink").value.trim();
       const notes = document.getElementById("cMsg").value.trim();
 
-      const fullLocation = `${place}${pin ? " (PIN: " + pin + ")" : ""}${mapUrl ? " | GPS: " + mapUrl : ""}`.trim();
-      const fullMessage = `[${type}] ${notes}`.trim();
+      const fullLocation = `${place}${pin ? " | PIN: " + pin : ""}${mapUrl ? " | GPS: " + mapUrl : ""}`.trim();
+      const fullMessage =
+        `Enquiry Type: ${type}\n` +
+        `Customer Name: ${name}\n` +
+        `Phone / WhatsApp: ${phone}\n` +
+        `PIN Code: ${pin || "-"}\n` +
+        `Site Address: ${place || "-"}\n` +
+        `GPS Location: ${mapUrl || "-"}\n` +
+        `Details: ${notes || "-"}`;
 
       const sbUrl = getSupabaseUrl();
       const sbKey = getSupabaseKey();
@@ -2463,25 +2584,23 @@
       st.style.color = "#4a1c0f";
       st.textContent = "Submitting...";
 
-      try {
-        const res = await fetch(`${sbUrl}/rest/v1/${ENQUIRY_TABLE}`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            apikey: sbKey,
-            Authorization: `Bearer ${sbKey}`,
-            Prefer: "return=minimal"
-          },
-          body: JSON.stringify({ name, phone, location: fullLocation, message: fullMessage })
-        });
-        if (!res.ok) throw new Error();
+      const saved = await insertWhatsappEnquiryRecord({
+        customerName: name,
+        customerPhone: phone,
+        locationText: fullLocation,
+        fullMessage: fullMessage,
+        statusText: "New"
+      });
+
+      if (saved) {
         st.style.color = "#1b8a44";
-        st.textContent = "Submitted!";
+        st.textContent = "Enquiry submitted & saved successfully!";
         document.getElementById("enquiryForm").reset();
         document.getElementById("cMapLink").value = "";
-      } catch {
+        document.getElementById("locStatusText").textContent = "📍 Tap below to attach or share your live current location";
+      } else {
         st.style.color = "#4a1c0f";
-        st.textContent = "Failed to save.";
+        st.textContent = "Failed to save. Check Supabase URL/Key or table columns.";
       }
     }
 
@@ -2495,23 +2614,36 @@
       }
       box.innerHTML = "<p>Loading...</p>";
       try {
-        const res = await fetch(`${sbUrl}/rest/v1/${ENQUIRY_TABLE}?select=*&order=id.desc&limit=30`, {
+        const res = await fetch(`${sbUrl}/rest/v1/${ENQUIRY_TABLE}?select=*&order=id.desc&limit=40`, {
           headers: { apikey: sbKey, Authorization: `Bearer ${sbKey}` }
         });
         const rows = await res.json();
-        box.innerHTML = (rows || [])
-          .map(
-            (r) => `
-            <div class="enq-item">
-              <h4>${escapeHtml(r.name || "Customer")} — ${escapeHtml(r.phone || "")}</h4>
-              <p><strong>Location:</strong> ${escapeHtml(r.location || "-")}</p>
-              <p><strong>Details:</strong> ${escapeHtml(r.message || "-")}</p>
-              ${r.phone ? `<a class="btn btn-wa btn-sm" style="margin-top:6px;" target="_blank" rel="noopener" href="https://wa.me/91${String(r.phone).replace(/\D/g, "").slice(-10)}">Reply on WhatsApp</a>` : ""}
-            </div>
-          `
-          )
+        if (!Array.isArray(rows) || !rows.length) {
+          box.innerHTML = "<p>No enquiries saved yet.</p>";
+          return;
+        }
+        box.innerHTML = rows
+          .map((r) => {
+            const cName = r.customer_name || r.name || "Customer";
+            const cPhone = r.customer_phone || r.phone || "";
+            const cLoc = r.location || "-";
+            const cMsg = r.message || "-";
+            const cReply = r.ai_reply ? `<p style="margin-top:4px;"><strong>Reply:</strong> ${escapeHtml(r.ai_reply)}</p>` : "";
+            const digits = String(cPhone).replace(/\D/g, "").slice(-10);
+            return `
+              <div class="enq-item">
+                <h4>${escapeHtml(cName)} ${cPhone ? "— " + escapeHtml(cPhone) : ""} <small style="font-weight:700;">(${escapeHtml(r.status || "New")})</small></h4>
+                <p><strong>Location:</strong> ${escapeHtml(cLoc)}</p>
+                <p style="white-space:pre-line; margin-top:4px;">${escapeHtml(cMsg)}</p>
+                ${cReply}
+                ${digits ? `<a class="btn btn-wa btn-sm" style="margin-top:8px;" target="_blank" rel="noopener" href="https://wa.me/91${digits}">Reply on WhatsApp</a>` : ""}
+              </div>
+            `;
+          })
           .join("");
-      } catch {}
+      } catch {
+        box.innerHTML = "<p>Could not load enquiries.</p>";
+      }
     }
 
     function sendWhatsApp() {
