@@ -475,7 +475,6 @@
       color: #fff;
     }
 
-    /* Common Styles */
     .filter-bar,
     .admin-tabs {
       display: flex;
@@ -501,7 +500,6 @@
       border-color: var(--accent-dark);
     }
 
-    /* Projects & Gallery - Screen-fit Premium Cards */
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -564,7 +562,6 @@
     .rule-box h4 { font-size: 1.12rem; font-weight: 900; color: var(--accent-dark); margin-bottom: 6px; }
     .rule-box p { font-size: 1.04rem; font-weight: 800; color: var(--ink); white-space: pre-line; line-height: 1.5; }
 
-    /* Contact Role Cards */
     .role-card {
       background: #fcf9f6;
       border: 1.5px solid var(--line);
@@ -628,7 +625,6 @@
     .btn-wa { background: var(--wa); color: #fff; }
     .btn-danger { background: var(--accent-dark); color: #fff; }
 
-    /* Company Details List - Larger, Crisp Black Text */
     .detail-list { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 1.04rem; }
     .detail-list li {
       background: #fcf9f6;
@@ -650,7 +646,6 @@
       font-weight: 800;
     }
 
-    /* Uniform Same-Size Brown Social Media Grid (Contact Page Only) */
     .social-row {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -704,7 +699,6 @@
       margin-left: 3px;
     }
 
-    /* Horizontal Scroll Bottom Navigation */
     .bottom-nav {
       background: #ffffff;
       border-top: 1.5px solid var(--line);
@@ -1048,6 +1042,11 @@
               </div>
 
               <div class="field">
+                <label>GitHub Knowledge JSON Path / URL (Fallback)</label>
+                <input type="text" id="setKnowledgeJsonUrl" placeholder="./knowledge.json" />
+              </div>
+
+              <div class="field">
                 <label>Upload Company Logo</label>
                 <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
                   <input type="file" id="logoFileInput" accept="image/*" onchange="handleLogoUpload(event)" style="flex:1;" />
@@ -1230,98 +1229,99 @@
       supabaseUrl: "",
       supabaseAnonKey: "",
       geminiKey: "",
+      knowledgeJsonUrl: "./knowledge.json",
       logoDataUrl: "",
       companyName: "Natural Mud Bricks & Hollow Block",
       tagline: "Interlock Mud Bricks, Hollow Blocks & Construction",
-      whatsappPhone: "919999999999",
-      displayPhone: "+91 99999 99999",
+      whatsappPhone: "919535535003",
+      displayPhone: "+91 95355 35003 / +91 96639 52146",
       email: "admin@naturalbrick.site.je",
       website: "https://naturalbricks.github.io/",
-      address: "Natural Mud Bricks Unit, Karnataka, India",
+      address: "Ishwaramangala, Puttur, Dakshina Kannada, Karnataka, India",
       gstNumber: "29XXXXX0000X1Z5",
       bankDetails: "A/C Name: Natural Mud Bricks | Bank: SBI | A/C No: 00000000000 | IFSC: SBIN0000000",
       socialLinks: [
-        { id: "sl1", platform: "WhatsApp", title: "WhatsApp Direct", url: "https://wa.me/919999999999" },
+        { id: "sl1", platform: "WhatsApp", title: "WhatsApp Direct", url: "https://wa.me/919535535003" },
         { id: "sl2", platform: "Instagram", title: "Mud Bricks Instagram", url: "https://instagram.com/" },
         { id: "sl3", platform: "Facebook", title: "Construction Facebook", url: "https://facebook.com/" },
         { id: "sl4", platform: "YouTube", title: "Construction YouTube", url: "https://youtube.com/" }
       ],
       roleContacts: [
-        { id: "rc1", role: "CEO", name: "Managing Director", phone: "919999999999" },
-        { id: "rc2", role: "Engineer", name: "Site & Technical Engineer", phone: "919999999998" },
-        { id: "rc3", role: "Contractor", name: "Construction Lead", phone: "919999999997" }
+        { id: "rc1", role: "Bricks & Laying", name: "Bricks & Brick-Laying Labour (Book 1 Week Prior)", phone: "919535535003" },
+        { id: "rc2", role: "Engineer", name: "Full Construction Engineer (Turnkey Only)", phone: "916360357627" },
+        { id: "rc3", role: "Sales Support", name: "Additional Sales & Order Line", phone: "919663952146" }
       ],
       companyRules: [
         {
-          id: "rule_transport",
-          titleEn: "Transportation Charge",
-          titleKn: "ಸಾರಿಗೆ ಶುಲ್ಕ (Transportation Charge)",
-          textEn: "Transportation charges are calculated based on distance from the unit and vehicle load capacity.",
-          textKn: "ಸಾರಿಗೆ ಶುಲ್ಕವನ್ನು ಕಾರ್ಖಾನೆಯಿಂದ ಇರುವ ದೂರ ಮತ್ತು ವಾಹನದ ಲೋಡ್ ಸಾಮರ್ಥ್ಯಕ್ಕೆ ಅನುಗುಣವಾಗಿ ಲೆಕ್ಕ ಹಾಕಲಾಗುತ್ತದೆ."
+          id: "rule_sizes_rates",
+          titleEn: "Brick Sizes, Weight & Current Rates",
+          titleKn: "ಇಟ್ಟಿಗೆ ಸೈಜ್, ತೂಕ ಮತ್ತು ಈಗಿನ ದರ (Sizes, Weight & Rate)",
+          textEn: "8\"x6\"x11\" (~18 kg): ₹39 per brick | 6\"x6\"x11\" (~13 kg): ₹34 per brick.\nCurrent indicative rates — please speak directly to confirm final rate and book at least 1 week in advance.",
+          textKn: "8\"×6\"×11\" (ಅಗಲ 8\", ಎತ್ತರ 6\", ಉದ್ದ 11\", ಸುಮಾರು 18 kg): ₹39 | 6\"×6\"×11\" (ಅಗಲ 6\", ಎತ್ತರ 6\", ಉದ್ದ 11\", ಸುಮಾರು 13 kg): ₹34.\nಇವು ಈಗಿನ ಅಂದಾಜು ದರಗಳು — ನೇರವಾಗಿ ಮಾತನಾಡಿ ಅಂತಿಮ ದರ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ ಮತ್ತು 1 ವಾರ ಮುಂಚೆ ಬುಕಿಂಗ್ ಮಾಡಿ."
         },
         {
-          id: "rule_construction",
-          titleEn: "Construction Guidelines",
-          titleKn: "ಕಟ್ಟಡ ಮಾಹಿತಿ (Construction Guidelines)",
-          textEn: "Wall alignment, lintel deductions, and door/window openings are planned as per site drawings before stacking.",
-          textKn: "ಗೋಡೆ ಕಟ್ಟುವ ಮುನ್ನ ಸೈಟ್ ಅಳತೆ, ಲಿಂಟೆಲ್ ಕಡಿತ ಮತ್ತು ಕಿಟಕಿ-ಬಾಗಿಲು ಜಾಗಗಳನ್ನು ಸ್ಪಷ್ಟವಾಗಿ ನಿಗದಿಪಡಿಸಲಾಗುತ್ತದೆ."
+          id: "rule_benefits",
+          titleEn: "Key Benefits & Low-Cost Advantages",
+          titleKn: "ಪ್ರಮುಖ ಪ್ರಯೋಜನಗಳು ಮತ್ತು ಲೋ ಕಾಸ್ಟ್ ವಿಶೇಷತೆ",
+          textEn: "35-ton compression (22\" mold pressed to 11\"). No plastering needed — direct paint possible. Only 1 bag cement per 1,000 bricks. Water resistant, ant-proof, naturally cool inside, electric chipping supported, and G+1 possible without columns on firm soil.",
+          textKn: "35 ಟನ್ ಕಂಪ್ರೆಷನ್‌ನಲ್ಲಿ 22\" ಮೋಲ್ಡ್ ಪ್ರೆಸ್ ಮಾಡಿ 11\" ಇಟ್ಟಿಗೆ ತಯಾರಿಸಲಾಗುತ್ತದೆ. ಪ್ಲಾಸ್ಟರಿಂಗ್ ಅಗತ್ಯವಿಲ್ಲ — ನೇರವಾಗಿ ಪೇಂಟ್ ಮಾಡಬಹುದು. 1,000 ಇಟ್ಟಿಗೆಗೆ 1 ಬ್ಯಾಗ್ ಸಿಮೆಂಟ್ ಸಾಕು. ನೀರಿನಲ್ಲಿ ಕರಗುವುದಿಲ್ಲ, ಇರುವೆ ತೂತು ಮಾಡುವುದಿಲ್ಲ, ಮನೆ ಒಳಗೆ ತಂಪಾಗಿರುತ್ತದೆ, ಎಲೆಕ್ಟ್ರಿಕ್ ಚಿಪ್ಪಿಂಗ್ ಮಾಡಬಹುದು ಮತ್ತು ಗಟ್ಟಿ ಭೂಮಿಯಲ್ಲಿ ಕಾಲಮ್ ಇಲ್ಲದೆ G+1 ಕಟ್ಟಬಹುದು."
         },
         {
-          id: "rule_loading",
-          titleEn: "Loading & Unloading",
-          titleKn: "ಲೋಡಿಂಗ್ ಮತ್ತು ಅನ್‌ಲೋಡಿಂಗ್ (Loading & Unloading)",
-          textEn: "Vehicle approach road must be accessible to the site; loading/unloading terms apply as agreed per order.",
-          textKn: "ವಾಹನ ಸೈಟ್ ಹತ್ತಿರ ಬರಲು ರಸ್ತೆ ಸರಿಯಾಗಿರಬೇಕು; ಲೋಡಿಂಗ್ ಮತ್ತು ಅನ್‌ಲೋಡಿಂಗ್ ನಿಯಮಗಳು ಆರ್ಡರ್‌ಗೆ ಅನುಗುಣವಾಗಿ ಅನ್ವಯಿಸುತ್ತವೆ."
+          id: "rule_contacts",
+          titleEn: "Booking & Service Contacts",
+          titleKn: "ಬುಕಿಂಗ್ ಮತ್ತು ಸಂಪರ್ಕ ಸಂಖ್ಯೆಗಳು",
+          textEn: "Foundation done? We supply brick-laying labour. Call 9535535003 for bricks & brick-laying. Call Engineer 6360357627 ONLY for full construction.",
+          textKn: "ಫೌಂಡೇಶನ್ ಕೆಲಸ ಮಾಡಿಕೊಟ್ಟರೆ ಬ್ರಿಕ್ ಲೇಯಿಂಗ್ ಲೇಬರ್ ಕಳುಹಿಸಿಕೊಡುತ್ತೇವೆ. ಬ್ರಿಕ್ಸ್ ಮತ್ತು ಬ್ರಿಕ್ ಲೇಯಿಂಗ್‌ಗೆ 9535535003 ಕರೆ ಮಾಡಿ. ಫುಲ್ ಕನ್‌ಸ್ಟ್ರಕ್ಷನ್‌ಗೆ ಮಾತ್ರ ಇಂಜಿನಿಯರ್ 6360357627 ಗೆ ಕರೆ ಮಾಡಿ."
         }
       ],
       aiRows: [
         {
           id: "row1",
           lang: "en",
-          title: "📏 Brick Size",
-          question: "What are your brick sizes and wall calculation?",
+          title: "📏 Sizes & Rates",
+          question: "What are the brick sizes, weights, and rates?",
           answer:
-            "Our Interlock Mud Brick size is 11\" length × 6\" height × 8\" width. For a 10 ft (120\") wall length: 120\" / 11\" ≈ 11 bricks per row. For 10 ft (120\") height: 120\" / 6\" = 20 rows (19 rows if 6\" lintel is deducted)."
+            "We offer two sizes (35-ton press, 22\" mold to 11\"):\n• 8\" (W) × 6\" (H) × 11\" (L), ~18 kg — ₹39/brick\n• 6\" (W) × 6\" (H) × 11\" (L), ~13 kg — ₹34/brick\nPlease call directly to confirm live rates and book 1 week in advance. Bricks/laying: 9535535003 | Full construction Engineer: 6360357627."
         },
         {
           id: "row2",
           lang: "en",
-          title: "🌿 Benefits",
-          question: "What are the benefits of your mud bricks?",
+          title: "🌿 Low-Cost Benefits",
+          question: "What are the benefits and low-cost features?",
           answer:
-            "Natural & Interlock Mud Bricks keep rooms noticeably cooler, align neatly with interlocking joints, reduce mortar/plastering usage, and provide durable eco-friendly walls."
+            "• No plastering required — smooth finish for direct paint\n• Only 1 bag of cement needed for 1,000 bricks\n• Does not dissolve in water & ants cannot bore holes\n• Keeps interiors naturally cool & supports electric chipping\n• On firm soil, G+1 can be built without columns (book 1 week in advance)."
         },
         {
           id: "row3",
           lang: "en",
-          title: "👷 Labour",
-          question: "How does labour and lintel work?",
+          title: "🏠 Brick Estimate",
+          question: "How many bricks are needed for a house or plan?",
           answer:
-            "Interlocking design speeds up mason alignment and reduces mortar work. Wall calculations account for 6\" lintel deductions as well as door and window openings."
+            "Share your house size or plan dimensions (e.g., 30×40 or room sizes). As a quick guide, 1 sq.ft of net wall area takes ~2.25 bricks (with wastage). Call 9535535003 for bricks/brick-laying labour (if foundation is ready) or 6360357627 ONLY for full construction."
         },
         {
           id: "row4",
           lang: "kn",
-          title: "📏 ಇಟ್ಟಿಗೆ ಅಳತೆ",
-          question: "ನಿಮ್ಮ ಇಟ್ಟಿಗೆ ಅಳತೆ ಮತ್ತು ಗೋಡೆಯ ಲೆಕ್ಕಾಚಾರ ಹೇಗೆ?",
+          title: "📏 ಸೈಜ್ ಮತ್ತು ದರ",
+          question: "ಇಟ್ಟಿಗೆ ಸೈಜ್, ತೂಕ ಮತ್ತು ದರ ಎಷ್ಟು?",
           answer:
-            "ನಮ್ಮ ಇಂಟರ್‌ಲಾಕ್ ಮಣ್ಣಿನ ಇಟ್ಟಿಗೆ ಅಳತೆ 11\" ಉದ್ದ × 6\" ಎತ್ತರ × 8\" ಅಗಲ. 10 ಅಡಿ (120\") ಉದ್ದದ ಗೋಡೆಗೆ 120\"/11\" ≈ 11 ಇಟ್ಟಿಗೆಗಳು ಮತ್ತು 10 ಅಡಿ (120\") ಎತ್ತರಕ್ಕೆ 120\"/6\" = 20 ಸಾಲುಗಳು ಬೇಕಾಗುತ್ತವೆ (6\" ಲಿಂಟೆಲ್ ಕಳೆದರೆ 19 ಸಾಲುಗಳು)."
+            "35 ಟನ್ ಪ್ರೆಸ್‌ನಲ್ಲಿ 22\" ಮೋಲ್ಡ್‌ನಿಂದ 11\" ಇಟ್ಟಿಗೆ ತಯಾರಿಸಲಾಗುತ್ತದೆ:\n• 8\" ಅಗಲ × 6\" ಎತ್ತರ × 11\" ಉದ್ದ (~18 kg) — ₹39\n• 6\" ಅಗಲ × 6\" ಎತ್ತರ × 11\" ಉದ್ದ (~13 kg) — ₹34\nಈಗಿನ ದರ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಲು ನೇರವಾಗಿ ಮಾತನಾಡಿ ಮತ್ತು 1 ವಾರ ಮುಂಚೆ ಬುಕಿಂಗ್ ಮಾಡಿ. ಬ್ರಿಕ್ಸ್/ಲೇಯಿಂಗ್‌ಗೆ 9535535003, ಫುಲ್ ಕನ್‌ಸ್ಟ್ರಕ್ಷನ್ ಇಂಜಿನಿಯರ್‌ಗೆ ಮಾತ್ರ 6360357627."
         },
         {
           id: "row5",
           lang: "kn",
           title: "🌿 ಪ್ರಯೋಜನಗಳು",
-          question: "ಮಣ್ಣಿನ ಇಟ್ಟಿಗೆಯ ಪ್ರಯೋಜನಗಳೇನು?",
+          question: "ಲೋ ಕಾಸ್ಟ್ ಮತ್ತು ಇತರ ಪ್ರಯೋಜನಗಳೇನು?",
           answer:
-            "ನೈಸರ್ಗಿಕ ಇಂಟರ್‌ಲಾಕ್ ಮಣ್ಣಿನ ಇಟ್ಟಿಗೆಗಳು ಮನೆಯನ್ನು ತಂಪಾಗಿರಿಸುತ್ತವೆ, ಸಿಮೆಂಟ್ ಮತ್ತು ಪ್ಲಾಸ್ಟರಿಂಗ್ ಖರ್ಚನ್ನು ಕಡಿಮೆ ಮಾಡುತ್ತವೆ ಮತ್ತು ಪರಿಸರ ಸ್ನೇಹಿಯಾಗಿವೆ."
+            "• ಪ್ಲಾಸ್ಟರಿಂಗ್ ಬೇಡ — ನೇರವಾಗಿ ಪೇಂಟ್ ಮಾಡಬಹುದು\n• 1,000 ಇಟ್ಟಿಗೆಗೆ 1 ಬ್ಯಾಗ್ ಸಿಮೆಂಟ್ ಸಾಕು\n• ನೀರಿನಲ್ಲಿ ಕರಗುವುದಿಲ್ಲ, ಇರುವೆ ತೂತು ಮಾಡುವುದಿಲ್ಲ\n• ಮನೆ ಒಳಗೆ ತಂಪಾಗಿರುತ್ತದೆ & ಎಲೆಕ್ಟ್ರಿಕ್ ಚಿಪ್ಪಿಂಗ್ ಮಾಡಬಹುದು\n• ಗಟ್ಟಿ ಭೂಮಿಯಲ್ಲಿ ಕಾಲಮ್ ಇಲ್ಲದೆ G+1 ಕಟ್ಟಬಹುದು (1 ವಾರ ಮುಂಚೆ ಬುಕಿಂಗ್)."
         },
         {
           id: "row6",
           lang: "kn",
-          title: "👷 ಲೇಬರ್ ಕೆಲಸ",
-          question: "ಲೇಬರ್ ಮತ್ತು ಕಟ್ಟಡ ಕೆಲಸ ಹೇಗೆ ನಡೆಯುತ್ತದೆ?",
+          title: "🏠 ಇಟ್ಟಿಗೆ ಅಂದಾಜು",
+          question: "ಮನೆಯ ಸೈಜ್ ಅಥವಾ ಪ್ಲಾನ್ ಕೊಟ್ಟರೆ ಎಷ್ಟು ಇಟ್ಟಿಗೆ ಬೇಕು?",
           answer:
-            "ಇಂಟರ್‌ಲಾಕ್ ವಿನ್ಯಾಸದಿಂದ ಮೇಸ್ತ್ರಿ ಕೆಲಸ ವೇಗವಾಗಿ ಮತ್ತು ನೇರವಾಗಿ ಆಗುತ್ತದೆ. 6\" ಲಿಂಟೆಲ್ ಹಾಗೂ ಕಿಟಕಿ-ಬಾಗಿಲು ಅಳತೆಗಳನ್ನು ಕಳೆದು ನಿಖರ ಇಟ್ಟಿಗೆ ಸಂಖ್ಯೆ ಲೆಕ್ಕ ಹಾಕಲಾಗುತ್ತದೆ."
+            "ನಿಮ್ಮ ಮನೆಯ ಅಳತೆ ಅಥವಾ ಪ್ಲಾನ್ ವಿವರ ಬರೆದರೆ ಅಂದಾಜು ಇಟ್ಟಿಗೆ ಸಂಖ್ಯೆಯನ್ನು ಲೆಕ್ಕ ಹಾಕಿ ಹೇಳುತ್ತೇವೆ (ಸಾಮಾನ್ಯವಾಗಿ ಪ್ರತಿ 1 ಚದರ ಅಡಿ ಗೋಡೆಗೆ ಸುಮಾರು 2.25 ಇಟ್ಟಿಗೆ). ಫೌಂಡೇಶನ್ ಇದ್ದರೆ ಬ್ರಿಕ್ ಲೇಯಿಂಗ್ ಲೇಬರ್ ಕಳುಹಿಸಿಕೊಡುತ್ತೇವೆ (9535535003). ಫುಲ್ ಕನ್‌ಸ್ಟ್ರಕ್ಷನ್‌ಗೆ ಮಾತ್ರ 6360357627 ಕರೆ ಮಾಡಿ."
         }
       ],
       media: [
@@ -1332,6 +1332,7 @@
     };
 
     const ENQUIRY_TABLE = "whatsapp_enquiries";
+    const KNOWLEDGE_TABLE = "business_knowledge";
     const SETTINGS_TABLE = "app_settings";
 
     let APP_STATE = JSON.parse(localStorage.getItem("nmb_app_state_v12")) || structuredClone(DEFAULT_STATE);
@@ -1346,6 +1347,7 @@
     let lastKnownUnreadCount = 0;
     let isAdminUnlocked = false;
     let sessionsCache = [];
+    let cachedMasterKnowledge = "";
 
     function escapeHtml(str) {
       return String(str || "")
@@ -1378,6 +1380,58 @@
       requestAnimationFrame(() => {
         log.scrollTop = log.scrollHeight;
       });
+    }
+
+    async function loadMasterKnowledgeFromSources() {
+      if (cachedMasterKnowledge) return cachedMasterKnowledge;
+
+      const sbUrl = getSupabaseUrl();
+      const sbKey = getSupabaseKey();
+
+      // 1. Try Supabase business_knowledge first
+      if (sbUrl && sbKey) {
+        try {
+          const res = await fetch(
+            `${sbUrl}/rest/v1/${KNOWLEDGE_TABLE}?slug=eq.natural-mud-bricks-master&is_active=eq.true&select=article_text,knowledge_json`,
+            {
+              headers: {
+                apikey: sbKey,
+                Authorization: `Bearer ${sbKey}`
+              }
+            }
+          );
+          if (res.ok) {
+            const rows = await res.json();
+            if (Array.isArray(rows) && rows.length > 0) {
+              cachedMasterKnowledge =
+                (rows[0].article_text || "") +
+                "\n\nJSON Data:\n" +
+                JSON.stringify(rows[0].knowledge_json || {});
+              return cachedMasterKnowledge;
+            }
+          }
+        } catch {}
+      }
+
+      // 2. Fallback to GitHub knowledge.json
+      const jsonUrl = (APP_STATE.knowledgeJsonUrl || "./knowledge.json").trim();
+      if (jsonUrl) {
+        try {
+          const ghRes = await fetch(jsonUrl);
+          if (ghRes.ok) {
+            const ghData = await ghRes.json();
+            cachedMasterKnowledge =
+              (ghData.article || "") + "\n\nJSON Data:\n" + JSON.stringify(ghData);
+            return cachedMasterKnowledge;
+          }
+        } catch {}
+      }
+
+      // 3. Fallback to local DEFAULT_STATE / aiRows
+      cachedMasterKnowledge = (APP_STATE.aiRows || [])
+        .map((r) => `Topic: ${r.title}\nQuestion: ${r.question}\nAnswer: ${r.answer}`)
+        .join("\n\n");
+      return cachedMasterKnowledge;
     }
 
     async function requestBrowserNotificationPermission() {
@@ -1453,7 +1507,7 @@
           : "Enter your Name, Mobile Number, and Location to start chatting.";
 
       document.getElementById("chatIn").placeholder =
-        lang === "kn" ? "ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಇಲ್ಲಿ ಟೈಪ್ ಮಾಡಿ..." : "Type your message...";
+        lang === "kn" ? "ನಿಮ್ಮ ಪ್ರಶ್ನೆ ಅಥವಾ ಮನೆ ಅಳತೆ ಬರೆಯಿರಿ..." : "Type message or house size...";
 
       updateHumanButtonLabel();
       renderPromptChips();
@@ -1479,7 +1533,6 @@
       }
     }
 
-    // Save Lead & Full Enquiry Record matching public.whatsapp_enquiries schema
     async function insertWhatsappEnquiryRecord({ customerName, customerPhone, locationText, fullMessage, aiReplyText = "", statusText = "New" }) {
       const sbUrl = getSupabaseUrl();
       const sbKey = getSupabaseKey();
@@ -1506,7 +1559,6 @@
           body: JSON.stringify(payload)
         });
 
-        // Fallback if 'location' column has not been added yet
         if (!res.ok) {
           const fallbackPayload = {
             customer_name: customerName || "Customer",
@@ -1592,8 +1644,8 @@
 
       const welcomeText =
         currentLang === "kn"
-          ? "ನಮಸ್ಕಾರ! Natural Mud Bricks & Hollow Block ವತಿಯಿಂದ ಸ್ವಾಗತ. 🙏\nನಿಮಗೆ ಹೇಗೆ ಸಹಾಯ ಮಾಡಲಿ? (ಇಟ್ಟಿಗೆ ಅಳತೆ, ದರ, ಸಾಗಣೆ ಅಥವಾ ಕಟ್ಟಡ ವಿವರಗಳಲ್ಲಿ ಯಾವುದು ಬೇಕು?)"
-          : "Welcome to Natural Mud Bricks & Hollow Block! 🙏\nHow can I help you? (Brick sizes, pricing, transport, or construction details?)";
+          ? "ನಮಸ್ಕಾರ! Natural Mud Bricks & Hollow Block ವತಿಯಿಂದ ಸ್ವಾಗತ. 🙏\nನಿಮಗೆ ಹೇಗೆ ಸಹಾಯ ಮಾಡಲಿ? (8\"×6\"×11\" ₹39, 6\"×6\"×11\" ₹34, ಪ್ರಯೋಜನಗಳು ಅಥವಾ ಮನೆ ಅಳತೆ/ಪ್ಲಾನ್ ಹಾಕಿ ಇಟ್ಟಿಗೆ ಅಂದಾಜು ಕೇಳಬಹುದು.)"
+          : "Welcome to Natural Mud Bricks & Hollow Block! 🙏\nHow can I help you? (Ask about 8\"×6\"×11\" ₹39 or 6\"×6\"×11\" ₹34 bricks, benefits, or share house size/plan for an estimate.)";
 
       CHAT_HISTORY.push({
         text: welcomeText,
@@ -1748,6 +1800,39 @@
       return greetings.includes(clean);
     }
 
+    // Quick local brick estimate helper when user enters dimensions like 30x40 or 20x30
+    function tryLocalDimensionEstimate(query, isKn) {
+      const dimMatch = query.match(/(\d{2,3})\s*[*xX×]\s*(\d{2,3})/);
+      if (!dimMatch) return null;
+      const a = Number(dimMatch[1]);
+      const b = Number(dimMatch[2]);
+      if (!a || !b) return null;
+
+      const perimeterFt = 2 * (a + b);
+      const grossWallSqFt = perimeterFt * 10; // assuming 10 ft wall height
+      const netWallSqFt = Math.round(grossWallSqFt * 0.82); // ~18% deduction for doors/windows
+      const approxBricks = Math.round(netWallSqFt * 2.25);
+
+      if (isKn) {
+        return (
+          `ಅಂದಾಜು ಲೆಕ್ಕಾಚಾರ (${a}×${b} ಅಳತೆ ಆಧರಿಸಿ, ಸುಮಾರು 10 ಅಡಿ ಗೋಡೆ ಎತ್ತರ ಮತ್ತು ಬಾಗಿಲು/ಕಿಟಕಿ ಕಡಿತದ ನಂತರ):\n` +
+          `• ಅಂದಾಜು ಗೋಡೆ ವಿಸ್ತೀರ್ಣ: ~${netWallSqFt} sq.ft\n` +
+          `• ಅಂದಾಜು ಬೇಕಾಗುವ ಇಟ್ಟಿಗೆಗಳು: ~${approxBricks} ಇಟ್ಟಿಗೆಗಳು (8\"×6\"×11\" ₹39 ಅಥವಾ 6\"×6\"×11\" ₹34 — ಇವು ಈಗಿನ ದರಗಳು, ನೇರವಾಗಿ ಮಾತನಾಡಿ rate confirm ಮಾಡಿಕೊಳ್ಳಿ)\n` +
+          `• ವಿಶೇಷತೆ: 1,000 ಇಟ್ಟಿಗೆಗೆ 1 ಬ್ಯಾಗ್ ಸಿಮೆಂಟ್ ಸಾಕು, ಪ್ಲಾಸ್ಟರಿಂಗ್ ಇಲ್ಲದೆ ಡೈರೆಕ್ಟ್ ಪೇಂಟ್ ಮಾಡಬಹುದು, 35 ಟನ್ ಪ್ರೆಸ್ (22\" ಮೋಲ್ಡ್‌ನಿಂದ 11\"), ನೀರಿನಲ್ಲಿ ಕರಗುವುದಿಲ್ಲ, ಇರುವೆ ತೂತು ಮಾಡುವುದಿಲ್ಲ, ಮನೆ ಒಳಗೆ ತಂಪು, ಎಲೆಕ್ಟ್ರಿಕ್ ಚಿಪ್ಪಿಂಗ್ ಮತ್ತು ಗಟ್ಟಿ ಭೂಮಿಯಲ್ಲಿ ಕಾಲಮ್ ಇಲ್ಲದೆ G+1 ಕಟ್ಟಬಹುದು.\n` +
+          `• 1 ವಾರ ಮುಂಚೆ ಬುಕಿಂಗ್ ಮಾಡಬೇಕು. ಫೌಂಡೇಶನ್ ಮಾಡಿಕೊಟ್ಟರೆ ಬ್ರಿಕ್ ಲೇಯಿಂಗ್ ಲೇಬರ್ ಕಳುಹಿಸಿಕೊಡುತ್ತೇವೆ.\n` +
+          `• ಬ್ರಿಕ್ಸ್ ಮತ್ತು ಬ್ರಿಕ್ ಲೇಯಿಂಗ್‌ಗೆ: 9535535003 | ಫುಲ್ ಕನ್‌ಸ್ಟ್ರಕ್ಷನ್ ಇಂಜಿನಿಯರ್‌ಗೆ ಮಾತ್ರ: 6360357627.`
+        );
+      }
+
+      return (
+        `Approximate Estimate (for ${a}×${b} dimensions, ~10 ft wall height, deducting openings):\n` +
+        `• Approx. Net Wall Area: ~${netWallSqFt} sq.ft\n` +
+        `• Approx. Bricks Needed: ~${approxBricks} bricks (8\"×6\"×11\" ~18 kg @ ₹39 or 6\"×6\"×11\" ~13 kg @ ₹34 — current indicative rates; confirm final rate directly and book 1 week in advance).\n` +
+        `• Key Benefits: 35-ton compression (22\" mold pressed to 11\"), no plastering needed (direct paint), 1 bag cement per 1,000 bricks, water resistant, ant-proof, naturally cool interior, electric chipping supported, and G+1 without columns on firm soil.\n` +
+        `• Bricks & brick-laying labour (if foundation is ready): 9535535003 | Full construction Engineer ONLY: 6360357627.`
+      );
+    }
+
     async function askByRowId(id) {
       if (!ACTIVE_LEAD) return;
       const row = (APP_STATE.aiRows || []).find((r) => r.id === id);
@@ -1775,9 +1860,12 @@
       const isKn = hasKannadaScript(query) || currentLang === "kn";
       if (isGreetingOnly(query)) {
         return isKn
-          ? "ನಮಸ್ಕಾರ! ನಿಮಗೆ ಹೇಗೆ ಸಹಾಯ ಮಾಡಲಿ? (ಇಟ್ಟಿಗೆ ಅಳತೆ, ಪ್ರಯೋಜನಗಳು ಅಥವಾ ಲೇಬರ್ ಬಗ್ಗೆ ಕೇಳಿ.)"
-          : "How can I help you? (Ask about brick sizes, benefits, or labour details.)";
+          ? "ನಮಸ್ಕಾರ! ನಿಮಗೆ ಹೇಗೆ ಸಹಾಯ ಮಾಡಲಿ? (8\"×6\"×11\" ₹39, 6\"×6\"×11\" ₹34, ಪ್ರಯೋಜನಗಳು ಅಥವಾ ಮನೆಯ ಅಳತೆ/ಪ್ಲಾನ್ ಹಾಕಿ ಇಟ್ಟಿಗೆ ಅಂದಾಜು ಕೇಳಿ.)"
+          : "How can I help you? (Ask about 8\"×6\"×11\" ₹39 or 6\"×6\"×11\" ₹34 bricks, benefits, or share house size/plan for an estimate.)";
       }
+
+      const dimEst = tryLocalDimensionEstimate(query, isKn);
+      if (dimEst) return dimEst;
 
       const qLower = query.toLowerCase();
       const rows = APP_STATE.aiRows || [];
@@ -1793,8 +1881,8 @@
       }
 
       return isKn
-        ? "ನಿಮಗೆ ಹೇಗೆ ಸಹಾಯ ಮಾಡಲಿ? ದಯವಿಟ್ಟು ಪ್ರಶ್ನೆ ಬಟನ್ ಒತ್ತಿ ಅಥವಾ Talk to Human ಬಳಸಿ."
-        : "How can I help you? Tap a topic button above or click Talk to Human.";
+        ? "ನಿಮಗೆ ಹೇಗೆ ಸಹಾಯ ಮಾಡಲಿ? ದಯವಿಟ್ಟು ಪ್ರಶ್ನೆ ಬಟನ್ ಒತ್ತಿ, ಮನೆ ಅಳತೆ ಬರೆಯಿರಿ ಅಥವಾ Talk to Human ಬಳಸಿ."
+        : "How can I help you? Tap a topic button, enter your house size, or click Talk to Human.";
     }
 
     async function handleCustomerSend() {
@@ -1806,7 +1894,6 @@
 
       addCustomerBubble(q, "user", false);
 
-      // Human Chat mode: save full message & session, NO AI reply
       if (humanModeActive) {
         await ensureSessionExists(true, true);
         const saved = await persistChatMessage(ACTIVE_LEAD.id, "customer", q);
@@ -1867,19 +1954,28 @@
       const thinking = renderBubbleElement(isKn ? "ಉತ್ತರ ಬರುತ್ತಿದೆ..." : "Typing...", "bot", getTimeNow(), false);
       scrollChatToBottom();
 
-      const context = (APP_STATE.aiRows || [])
-        .map((r) => `Topic: ${r.title}\nQuestion: ${r.question}\nAnswer: ${r.answer}`)
-        .join("\n\n");
+      const masterContext = await loadMasterKnowledgeFromSources();
       const langRule = isKn ? "Reply strictly in Kannada script." : "Reply strictly in English.";
 
       try {
         const res = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(geminiKey)}`,
+          "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
           {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+              "Content-Type": "application/json",
+              "x-goog-api-key": geminiKey
+            },
             body: JSON.stringify({
-              contents: [{ parts: [{ text: `Answer only if relevant to the saved info for Natural Mud Bricks & Hollow Block. For simple greetings like hi/hello, just ask how you can help.\n\nSAVED INFO:\n${context}\n\n${langRule}\n\nMessage: ${q}` }] }]
+              contents: [{
+                parts: [{
+                  text:
+                    `You are the AI assistant for Natural Mud Bricks & Hollow Block. Use the saved knowledge below to answer accurately. ` +
+                    `If the user gives a house size or plan, calculate an approximate brick estimate and mention current rates (8\"x6\"x11\" ~18kg ₹39, 6\"x6\"x11\" ~13kg ₹34), asking them to speak directly to confirm final rate and book 1 week in advance. ` +
+                    `Mention 9535535003 for bricks & brick-laying labour (when foundation is ready) and 6360357627 ONLY for full construction.\n\n` +
+                    `SAVED KNOWLEDGE:\n${masterContext}\n\n${langRule}\n\nMessage: ${q}`
+                }]
+              }]
             })
           }
         );
@@ -1927,15 +2023,17 @@
             lastRenderedMsgId = Math.max(lastRenderedMsgId, m.id);
             localStorage.setItem("nmb_last_msg_id_v12", String(lastRenderedMsgId));
             if (m.sender === "admin") {
-              addCustomerBubble(m.message, "admin", false);
-              playNotificationBeep();
+              const alreadyShown = CHAT_HISTORY.some((item) => item.sender === "admin" && item.text === m.message);
+              if (!alreadyShown) {
+                addCustomerBubble(m.message, "admin", false);
+                playNotificationBeep();
+              }
             }
           });
         }
       } catch {}
     }
 
-    // Admin Notifications & Full-Page WhatsApp Chat
     async function checkAdminNotifications() {
       const sbUrl = getSupabaseUrl();
       const sbKey = getSupabaseKey();
@@ -2116,7 +2214,6 @@
       }
     }
 
-    // Social Links (Contact Page Only, Uniform Theme Brown)
     function getSocialIcon(platform) {
       const p = (platform || "").toLowerCase();
       if (p.includes("whatsapp")) return "💬";
@@ -2177,7 +2274,7 @@
         .join("");
     }
 
-    function renderAllUI() {
+    function renderAllUI(syncAdminInputs = true) {
       renderLogos();
       document.getElementById("topCompanyName").textContent = APP_STATE.companyName;
       document.getElementById("topTagline").textContent = APP_STATE.tagline;
@@ -2186,7 +2283,8 @@
       document.getElementById("dispCompName").textContent = APP_STATE.companyName;
       const ph = document.getElementById("dispPhone");
       ph.textContent = APP_STATE.displayPhone;
-      ph.href = `tel:+${APP_STATE.whatsappPhone}`;
+      const primaryDigits = String(APP_STATE.whatsappPhone || "919535535003").replace(/\D/g, "");
+      ph.href = `tel:+${primaryDigits}`;
 
       const em = document.getElementById("dispEmail");
       em.textContent = APP_STATE.email;
@@ -2205,7 +2303,7 @@
       renderCustomerRules();
       renderRoleContacts();
       drawGallery(currentFilter);
-      fillAdminInputs();
+      if (syncAdminInputs) fillAdminInputs();
     }
 
     function renderPromptChips() {
@@ -2221,6 +2319,7 @@
       document.getElementById("setSupabaseUrl").value = APP_STATE.supabaseUrl || "";
       document.getElementById("setSupabaseKey").value = APP_STATE.supabaseAnonKey || "";
       document.getElementById("setGeminiKey").value = APP_STATE.geminiKey || "";
+      document.getElementById("setKnowledgeJsonUrl").value = APP_STATE.knowledgeJsonUrl || "./knowledge.json";
       document.getElementById("setCompName").value = APP_STATE.companyName;
       document.getElementById("setTagline").value = APP_STATE.tagline;
       document.getElementById("setWaNum").value = APP_STATE.whatsappPhone;
@@ -2382,6 +2481,7 @@
         next.push({ id: c.dataset.rowId || "row_" + i, title: c.querySelector(".ai-in-title").value.trim(), lang: c.querySelector(".ai-in-lang").value, question: c.querySelector(".ai-in-q").value.trim(), answer: c.querySelector(".ai-in-a").value.trim() });
       });
       APP_STATE.aiRows = next;
+      cachedMasterKnowledge = "";
       saveAllState("admAiMsg");
     }
 
@@ -2398,7 +2498,8 @@
           if (rows.length && rows[0].data) {
             APP_STATE = { ...DEFAULT_STATE, ...rows[0].data };
             localStorage.setItem("nmb_app_state_v12", JSON.stringify(APP_STATE));
-            renderAllUI();
+            cachedMasterKnowledge = "";
+            renderAllUI(!isAdminUnlocked);
           }
         }
       } catch {}
@@ -2409,6 +2510,7 @@
         APP_STATE.supabaseUrl = document.getElementById("setSupabaseUrl").value.trim();
         APP_STATE.supabaseAnonKey = document.getElementById("setSupabaseKey").value.trim();
         APP_STATE.geminiKey = document.getElementById("setGeminiKey").value.trim();
+        APP_STATE.knowledgeJsonUrl = document.getElementById("setKnowledgeJsonUrl").value.trim() || "./knowledge.json";
         APP_STATE.companyName = document.getElementById("setCompName").value.trim() || APP_STATE.companyName;
         APP_STATE.tagline = document.getElementById("setTagline").value.trim();
         APP_STATE.whatsappPhone = document.getElementById("setWaNum").value.trim().replace(/\D/g, "") || APP_STATE.whatsappPhone;
@@ -2421,8 +2523,9 @@
         APP_STATE.adminPin = document.getElementById("setNewPin").value.trim() || APP_STATE.adminPin;
       }
 
+      cachedMasterKnowledge = "";
       localStorage.setItem("nmb_app_state_v12", JSON.stringify(APP_STATE));
-      renderAllUI();
+      renderAllUI(true);
 
       const msgEl = document.getElementById(msgElementId);
       msgEl.style.color = "#1b8a44";
@@ -2497,6 +2600,7 @@
       const msg = document.getElementById("adminLockMsg");
       if (entered === APP_STATE.adminPin) {
         isAdminUnlocked = true;
+        fillAdminInputs();
         document.getElementById("adminLockCard").style.display = "none";
         document.getElementById("adminPanel").style.display = "block";
         msg.textContent = "";
@@ -2551,7 +2655,6 @@
       );
     }
 
-    // Save Full Customer Enquiry Data into public.whatsapp_enquiries
     async function saveEnquiry(e) {
       e.preventDefault();
       const st = document.getElementById("cStatus");
@@ -2670,7 +2773,7 @@
       }
     }, 3000);
 
-    renderAllUI();
+    renderAllUI(true);
     setAppLanguage(currentLang);
     syncSettingsFromCloud();
     if (ACTIVE_LEAD) showChatWindow();
