@@ -387,6 +387,16 @@
       min-height: 360px;
     }
 
+    .lead-summary-banner {
+      background: #fff8e7;
+      border-bottom: 1.5px solid #e6cfa0;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #3b2307;
+      flex-shrink: 0;
+    }
+
     .fullpage-wa-body {
       flex: 1;
       overflow-y: auto;
@@ -901,13 +911,17 @@
                     <div class="wa-avatar">👤</div>
                     <div>
                       <div style="font-size:1rem; font-weight:900;" id="adminLiveChatHeader">Live Customer Chat</div>
-                      <div style="font-size:0.72rem; color:#b9f6ca; font-weight:700;" id="adminLiveChatSub">Select a customer below</div>
+                      <div style="font-size:0.74rem; color:#b9f6ca; font-weight:700;" id="adminLiveChatSub">Select a customer below</div>
                     </div>
                   </div>
                   <div style="display:flex; gap:6px;">
                     <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.2); color:#fff;" onclick="loadAdminChatSessions()">↻</button>
                     <a id="adminChatWaLink" href="#" target="_blank" class="btn btn-wa btn-sm">WhatsApp</a>
                   </div>
+                </div>
+
+                <div class="lead-summary-banner" id="adminLeadDetailsBanner">
+                  Name: - | Phone: - | Location: -
                 </div>
 
                 <div class="session-strip" id="adminSessionsStrip">
@@ -933,7 +947,7 @@
               <div id="ordersList"></div>
             </div>
 
-            <!-- Sub-tab 3: Company Settings (Includes Supabase URL, Supabase Anon Key, Gemini Key, Logo, GST & Bank) -->
+            <!-- Sub-tab 3: Company Settings -->
             <div id="adm-company" class="adm-pane" style="display:none;">
               <div class="grid-2">
                 <div class="field">
@@ -1238,16 +1252,26 @@
     const ENQUIRY_TABLE = "whatsapp_enquiries";
     const SETTINGS_TABLE = "app_settings";
 
-    let APP_STATE = JSON.parse(localStorage.getItem("nmb_app_state_v8")) || structuredClone(DEFAULT_STATE);
+    let APP_STATE = JSON.parse(localStorage.getItem("nmb_app_state_v9")) || structuredClone(DEFAULT_STATE);
     let currentLang = "en";
     let currentFilter = "all";
 
-    let ACTIVE_LEAD = JSON.parse(localStorage.getItem("nmb_lead_v8")) || null;
+    let ACTIVE_LEAD = JSON.parse(localStorage.getItem("nmb_lead_v9")) || null;
     let humanModeActive = false;
     let lastRenderedMsgId = 0;
     let selectedAdminSessionId = null;
     let lastKnownUnreadCount = 0;
     let isAdminUnlocked = false;
+    let sessionsCache = [];
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
 
     function getSupabaseUrl() {
       return (APP_STATE.supabaseUrl || "").trim().replace(/\/+$/, "");
@@ -1277,7 +1301,9 @@
 
     function playNotificationBeep() {
       try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = "sine";
@@ -1286,19 +1312,24 @@
         osc.connect(gain);
         gain.connect(ctx.destination);
         osc.start();
-        setTimeout(() => { osc.stop(); ctx.close(); }, 200);
+        setTimeout(() => {
+          try { osc.stop(); ctx.close(); } catch {}
+        }, 200);
       } catch {}
     }
 
     function openTab(screenId, btnEl) {
       document.querySelectorAll(".tab-screen").forEach((s) => s.classList.remove("active"));
-      document.getElementById(screenId).classList.add("active");
+      const target = document.getElementById(screenId);
+      if (target) target.classList.add("active");
+
       document.querySelectorAll(".nav-item").forEach((b) => b.classList.remove("active"));
       if (btnEl) {
         btnEl.classList.add("active");
-        btnEl.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        try { btnEl.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); } catch {}
       }
-      document.getElementById("mainViewport").scrollTo({ top: 0, behavior: "smooth" });
+      const vp = document.getElementById("mainViewport");
+      if (vp) vp.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function setAppLanguage(lang) {
@@ -1341,6 +1372,37 @@
       }
     }
 
+    async function ensureSessionExists(needsHuman = false, bumpUnread = false) {
+      if (!ACTIVE_LEAD) return false;
+      const sbUrl = getSupabaseUrl();
+      const sbKey = getSupabaseKey();
+      if (!sbUrl || !sbKey) return false;
+
+      try {
+        const res = await fetch(`${sbUrl}/rest/v1/chat_sessions?on_conflict=id`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: sbKey,
+            Authorization: `Bearer ${sbKey}`,
+            Prefer: "resolution=merge-duplicates,return=representation"
+          },
+          body: JSON.stringify({
+            id: ACTIVE_LEAD.id,
+            customer_name: ACTIVE_LEAD.name || "Customer",
+            customer_phone: ACTIVE_LEAD.phone || "",
+            customer_location: ACTIVE_LEAD.location || "",
+            needs_human: Boolean(needsHuman),
+            unread_admin: bumpUnread ? 1 : 0,
+            updated_at: new Date().toISOString()
+          })
+        });
+        return res.ok;
+      } catch {
+        return false;
+      }
+    }
+
     async function beginChatSession() {
       const name = document.getElementById("reqName").value.trim();
       const phone = document.getElementById("reqPhone").value.trim();
@@ -1362,7 +1424,7 @@
         phone,
         location
       };
-      localStorage.setItem("nmb_lead_v8", JSON.stringify(ACTIVE_LEAD));
+      localStorage.setItem("nmb_lead_v9", JSON.stringify(ACTIVE_LEAD));
 
       document.getElementById("cName").value = name;
       document.getElementById("cPhone").value = phone;
@@ -1370,45 +1432,25 @@
 
       showChatWindow();
 
+      const ok = await ensureSessionExists(false, false);
       const sbUrl = getSupabaseUrl();
       const sbKey = getSupabaseKey();
-      if (sbUrl && sbKey) {
-        try {
-          await fetch(`${sbUrl}/rest/v1/chat_sessions`, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              apikey: sbKey,
-              Authorization: `Bearer ${sbKey}`,
-              Prefer: "resolution=merge-duplicates"
-            },
-            body: JSON.stringify({
-              id: ACTIVE_LEAD.id,
-              customer_name: name,
-              customer_phone: phone,
-              customer_location: location,
-              needs_human: false,
-              unread_admin: 0,
-              updated_at: new Date().toISOString()
-            })
-          });
-
-          await fetch(`${sbUrl}/rest/v1/${ENQUIRY_TABLE}`, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              apikey: sbKey,
-              Authorization: `Bearer ${sbKey}`,
-              Prefer: "return=minimal"
-            },
-            body: JSON.stringify({
-              name,
-              phone,
-              location,
-              message: "[Chat Started] Customer details recorded"
-            })
-          });
-        } catch {}
+      if (ok && sbUrl && sbKey) {
+        fetch(`${sbUrl}/rest/v1/${ENQUIRY_TABLE}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: sbKey,
+            Authorization: `Bearer ${sbKey}`,
+            Prefer: "return=minimal"
+          },
+          body: JSON.stringify({
+            name,
+            phone,
+            location,
+            message: `[Chat Started] Name: ${name} | Phone: ${phone} | Location: ${location}`
+          })
+        }).catch(() => {});
       }
     }
 
@@ -1426,17 +1468,13 @@
         currentLang === "kn"
           ? "ನಮಸ್ಕಾರ! Natural Mud Bricks & Hollow Block ವತಿಯಿಂದ ಸ್ವಾಗತ. 🙏\nನಿಮಗೆ ಹೇಗೆ ಸಹಾಯ ಮಾಡಲಿ? (ಇಟ್ಟಿಗೆ ಅಳತೆ, ದರ, ಸಾಗಣೆ ಅಥವಾ ಕಟ್ಟಡ ವಿವರಗಳಲ್ಲಿ ಯಾವುದು ಬೇಕು?)"
           : "Welcome to Natural Mud Bricks & Hollow Block! 🙏\nHow can I help you? (Brick sizes, pricing, transport, or construction details?)";
-      log.innerHTML = `<div class="wa-msg bot"><span class="sender-tag">🤖 AI Assistant</span>${text}<span class="wa-time">${getTimeNow()}</span></div>`;
+      log.innerHTML = `<div class="wa-msg bot"><span class="sender-tag">🤖 AI Assistant</span>${escapeHtml(text)}<span class="wa-time">${getTimeNow()}</span></div>`;
     }
 
-    // Select & Deselect Human Mode
     async function toggleHumanSupport() {
       if (!ACTIVE_LEAD) return;
       humanModeActive = !humanModeActive;
       updateHumanButtonLabel();
-
-      const sbUrl = getSupabaseUrl();
-      const sbKey = getSupabaseKey();
 
       if (humanModeActive) {
         const notice =
@@ -1445,59 +1483,42 @@
             : "Human Chat selected. Type your message below.";
         appendChatBubble(notice, "admin", false);
 
-        if (sbUrl && sbKey) {
-          try {
-            await fetch(`${sbUrl}/rest/v1/chat_sessions?id=eq.${encodeURIComponent(ACTIVE_LEAD.id)}`, {
-              method: "PATCH",
-              headers: {
-                "Content-Type": "application/json",
-                apikey: sbKey,
-                Authorization: `Bearer ${sbKey}`
-              },
-              body: JSON.stringify({ needs_human: true, unread_admin: 1, updated_at: new Date().toISOString() })
-            });
-            await persistChatMessage(ACTIVE_LEAD.id, "customer", "🔔 [Customer selected Human Chat]");
-          } catch {}
-        }
+        await ensureSessionExists(true, true);
+        await persistChatMessage(
+          ACTIVE_LEAD.id,
+          "customer",
+          `🔔 [Human Chat Requested] Name: ${ACTIVE_LEAD.name} | Phone: ${ACTIVE_LEAD.phone} | Location: ${ACTIVE_LEAD.location}`
+        );
       } else {
         const backNotice =
           currentLang === "kn"
             ? "Human Chat ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ — ಮತ್ತೆ AI Assistant ಸಕ್ರಿಯವಾಗಿದೆ."
             : "Human Chat deselected — AI Assistant is active again.";
         appendChatBubble(backNotice, "bot", false);
-
-        if (sbUrl && sbKey) {
-          try {
-            await fetch(`${sbUrl}/rest/v1/chat_sessions?id=eq.${encodeURIComponent(ACTIVE_LEAD.id)}`, {
-              method: "PATCH",
-              headers: {
-                "Content-Type": "application/json",
-                apikey: sbKey,
-                Authorization: `Bearer ${sbKey}`
-              },
-              body: JSON.stringify({ needs_human: false, updated_at: new Date().toISOString() })
-            });
-          } catch {}
-        }
+        await ensureSessionExists(false, false);
       }
     }
 
     async function persistChatMessage(sessionId, sender, message) {
       const sbUrl = getSupabaseUrl();
       const sbKey = getSupabaseKey();
-      if (!sbUrl || !sbKey || !sessionId) return;
+      if (!sbUrl || !sbKey || !sessionId) return false;
+
       try {
-        await fetch(`${sbUrl}/rest/v1/chat_messages`, {
+        const res = await fetch(`${sbUrl}/rest/v1/chat_messages`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
             apikey: sbKey,
             Authorization: `Bearer ${sbKey}`,
-            Prefer: "return=minimal"
+            Prefer: "return=representation"
           },
           body: JSON.stringify({ session_id: sessionId, sender, message })
         });
-      } catch {}
+        return res.ok;
+      } catch {
+        return false;
+      }
     }
 
     function getTimeNow() {
@@ -1522,7 +1543,7 @@
           ? `<br><button type="button" class="not-satisfied-btn" onclick="toggleHumanSupport()">👤 Talk to Human</button>`
           : "";
 
-      d.innerHTML = `${badge}${text.replace(/</g, "&lt;")}${escalateHtml}<span class="wa-time">${getTimeNow()}</span>`;
+      d.innerHTML = `${badge}${escapeHtml(text)}${escalateHtml}<span class="wa-time">${getTimeNow()}</span>`;
       log.appendChild(d);
       log.scrollTop = log.scrollHeight;
       return d;
@@ -1566,25 +1587,24 @@
       inp.value = "";
 
       appendChatBubble(q, "user", false);
-      await persistChatMessage(ACTIVE_LEAD.id, "customer", q);
-
-      const sbUrl = getSupabaseUrl();
-      const sbKey = getSupabaseKey();
 
       if (humanModeActive) {
-        if (sbUrl && sbKey) {
-          fetch(`${sbUrl}/rest/v1/chat_sessions?id=eq.${encodeURIComponent(ACTIVE_LEAD.id)}`, {
-            method: "PATCH",
-            headers: {
-              "Content-Type": "application/json",
-              apikey: sbKey,
-              Authorization: `Bearer ${sbKey}`
-            },
-            body: JSON.stringify({ needs_human: true, unread_admin: 1, updated_at: new Date().toISOString() })
-          }).catch(() => {});
+        await ensureSessionExists(true, true);
+        const saved = await persistChatMessage(ACTIVE_LEAD.id, "customer", q);
+        if (!saved && (!getSupabaseUrl() || !getSupabaseKey())) {
+          appendChatBubble(
+            currentLang === "kn"
+              ? "ಸೂಚನೆ: Admin → Company Settings ನಲ್ಲಿ Supabase URL ಮತ್ತು Anon Key ಹಾಕಿದರೆ ಮಾತ್ರ Admin Live Chat ಗೆ ಮೆಸೇಜ್ ತಲುಪುತ್ತದೆ."
+              : "Note: Add Supabase URL & Anon Key in Admin → Company Settings so messages reach Admin Live Chat.",
+            "bot",
+            false
+          );
         }
         return;
       }
+
+      await ensureSessionExists(false, false);
+      await persistChatMessage(ACTIVE_LEAD.id, "customer", q);
 
       const isKn = hasKannadaScript(q) || currentLang === "kn";
       const geminiKey = getGeminiKey();
@@ -1648,14 +1668,14 @@
       } catch {}
     }
 
-    // Admin Notifications & Full-Page WhatsApp Chat
+    // Admin Notifications & Full-Page WhatsApp Chat with Phone, Name & Location
     async function checkAdminNotifications() {
       const sbUrl = getSupabaseUrl();
       const sbKey = getSupabaseKey();
       if (!sbUrl || !sbKey) return;
       try {
         const res = await fetch(
-          `${sbUrl}/rest/v1/chat_sessions?unread_admin=gt.0&select=id,customer_name,customer_phone,unread_admin`,
+          `${sbUrl}/rest/v1/chat_sessions?unread_admin=gt.0&select=id,customer_name,customer_phone,customer_location,unread_admin`,
           { headers: { apikey: sbKey, Authorization: `Bearer ${sbKey}` } }
         );
         if (res.ok) {
@@ -1671,8 +1691,8 @@
             if (count > lastKnownUnreadCount) {
               const latest = rows[0];
               sendBrowserNotification(
-                "New Customer Chat",
-                `${latest.customer_name || "Customer"} (${latest.customer_phone || ""})`
+                "New Human Chat Request",
+                `${latest.customer_name || "Customer"} | ${latest.customer_phone || ""} | ${latest.customer_location || ""}`
               );
             }
           } else {
@@ -1684,52 +1704,79 @@
       } catch {}
     }
 
+    function updateAdminLeadBanner(session) {
+      const banner = document.getElementById("adminLeadDetailsBanner");
+      if (!banner) return;
+      if (!session) {
+        banner.textContent = "Name: - | Phone: - | Location: -";
+        return;
+      }
+      banner.innerHTML =
+        `👤 <strong>Name:</strong> ${escapeHtml(session.customer_name || "-")} &nbsp;|&nbsp; ` +
+        `📞 <strong>Phone:</strong> ${escapeHtml(session.customer_phone || "-")} &nbsp;|&nbsp; ` +
+        `📍 <strong>Location:</strong> ${escapeHtml(session.customer_location || "-")}`;
+    }
+
     async function loadAdminChatSessions() {
       const strip = document.getElementById("adminSessionsStrip");
       const sbUrl = getSupabaseUrl();
       const sbKey = getSupabaseKey();
       if (!sbUrl || !sbKey) {
-        strip.innerHTML = "<span style='font-size:0.82rem;'>Enter Supabase URL &amp; Anon Key in Company Settings.</span>";
+        strip.innerHTML = "<span style='font-size:0.82rem; font-weight:700;'>Enter Supabase URL &amp; Anon Key in Company Settings.</span>";
         return;
       }
       try {
         const res = await fetch(
-          `${sbUrl}/rest/v1/chat_sessions?select=*&order=updated_at.desc&limit=25`,
+          `${sbUrl}/rest/v1/chat_sessions?select=*&order=updated_at.desc&limit=30`,
           { headers: { apikey: sbKey, Authorization: `Bearer ${sbKey}` } }
         );
+        if (!res.ok) return;
         const sessions = await res.json();
-        if (!Array.isArray(sessions) || !sessions.length) {
-          strip.innerHTML = "<span style='font-size:0.82rem;'>No customer chats yet.</span>";
+        sessionsCache = Array.isArray(sessions) ? sessions : [];
+
+        if (!sessionsCache.length) {
+          strip.innerHTML = "<span style='font-size:0.82rem; font-weight:700;'>No customer chats yet.</span>";
+          updateAdminLeadBanner(null);
           return;
         }
-        strip.innerHTML = sessions
+
+        strip.innerHTML = sessionsCache
           .map(
             (s) => `
             <button type="button" class="sess-chip ${selectedAdminSessionId === s.id ? "active" : ""}"
-                    onclick="openAdminChatThread('${s.id}', '${(s.customer_name || "").replace(/'/g, "")}', '${s.customer_phone || ""}', '${(s.customer_location || "").replace(/'/g, "")}')">
-              ${s.unread_admin > 0 ? "🔴 " : ""}${s.customer_name} • ${s.customer_phone}
+                    onclick="selectAdminSessionById('${escapeHtml(s.id)}')">
+              ${s.unread_admin > 0 ? "🔴 " : ""}${s.needs_human ? "👤 " : ""}${escapeHtml(s.customer_name)} • ${escapeHtml(s.customer_phone)}
             </button>
           `
           )
           .join("");
 
-        if (!selectedAdminSessionId && sessions[0]) {
-          openAdminChatThread(
-            sessions[0].id,
-            sessions[0].customer_name,
-            sessions[0].customer_phone,
-            sessions[0].customer_location
-          );
+        const activeSess = sessionsCache.find((s) => s.id === selectedAdminSessionId) || sessionsCache[0];
+        if (activeSess) {
+          const isNewSelection = selectedAdminSessionId !== activeSess.id;
+          selectedAdminSessionId = activeSess.id;
+          document.getElementById("adminLiveChatHeader").textContent = `${activeSess.customer_name} (${activeSess.customer_phone})`;
+          document.getElementById("adminLiveChatSub").textContent = activeSess.customer_location || "Customer Chat";
+          updateAdminLeadBanner(activeSess);
+          const digits = String(activeSess.customer_phone || "").replace(/\D/g, "").slice(-10);
+          document.getElementById("adminChatWaLink").href = `https://wa.me/91${digits}`;
+          if (isNewSelection) {
+            await refreshAdminChatMessages();
+          }
         }
       } catch {}
     }
 
-    async function openAdminChatThread(sessionId, custName, custPhone, custLoc = "") {
+    async function selectAdminSessionById(sessionId) {
       selectedAdminSessionId = sessionId;
-      document.getElementById("adminLiveChatHeader").textContent = `${custName} (${custPhone})`;
-      document.getElementById("adminLiveChatSub").textContent = custLoc || "Customer Chat";
-      const digits = String(custPhone).replace(/\D/g, "").slice(-10);
-      document.getElementById("adminChatWaLink").href = `https://wa.me/91${digits}`;
+      const s = sessionsCache.find((item) => item.id === sessionId);
+      if (s) {
+        document.getElementById("adminLiveChatHeader").textContent = `${s.customer_name} (${s.customer_phone})`;
+        document.getElementById("adminLiveChatSub").textContent = s.customer_location || "Customer Chat";
+        updateAdminLeadBanner(s);
+        const digits = String(s.customer_phone || "").replace(/\D/g, "").slice(-10);
+        document.getElementById("adminChatWaLink").href = `https://wa.me/91${digits}`;
+      }
 
       const sbUrl = getSupabaseUrl();
       const sbKey = getSupabaseKey();
@@ -1748,6 +1795,7 @@
         } catch {}
       }
 
+      await loadAdminChatSessions();
       await refreshAdminChatMessages();
     }
 
@@ -1761,12 +1809,18 @@
           `${sbUrl}/rest/v1/chat_messages?session_id=eq.${encodeURIComponent(selectedAdminSessionId)}&order=id.asc`,
           { headers: { apikey: sbKey, Authorization: `Bearer ${sbKey}` } }
         );
+        if (!res.ok) return;
         const msgs = await res.json();
+        const currentSess = sessionsCache.find((item) => item.id === selectedAdminSessionId);
+        const leadTag = currentSess
+          ? `Name: ${currentSess.customer_name} | Phone: ${currentSess.customer_phone} | Location: ${currentSess.customer_location}`
+          : "Customer";
+
         box.innerHTML = (msgs || [])
           .map((m) => {
             const cls = m.sender === "admin" ? "user" : "bot";
-            const label = m.sender === "admin" ? "You" : m.sender === "ai" ? "AI" : "Customer";
-            return `<div class="wa-msg ${cls}"><span class="sender-tag">${label}</span>${m.message.replace(/</g, "&lt;")}</div>`;
+            const label = m.sender === "admin" ? "You" : m.sender === "ai" ? "AI" : leadTag;
+            return `<div class="wa-msg ${cls}"><span class="sender-tag">${escapeHtml(label)}</span>${escapeHtml(m.message)}<span class="wa-time">${new Date(m.created_at || Date.now()).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</span></div>`;
           })
           .join("");
         box.scrollTop = box.scrollHeight;
@@ -1778,8 +1832,8 @@
       const text = inp.value.trim();
       if (!text || !selectedAdminSessionId) return;
       inp.value = "";
-      await persistChatMessage(selectedAdminSessionId, "admin", text);
-      await refreshAdminChatMessages();
+      const ok = await persistChatMessage(selectedAdminSessionId, "admin", text);
+      if (ok) await refreshAdminChatMessages();
     }
 
     // Social Links, Roles, Rules, AI & Gallery Renderers
@@ -1801,7 +1855,7 @@
     }
     function renderSocialLinkButtons() {
       const html = (APP_STATE.socialLinks || [])
-        .map((s) => `<a href="${s.url}" target="_blank" class="soc-btn" style="background:${getSocialColor(s.platform)};">${getSocialIcon(s.platform)} ${s.title}</a>`)
+        .map((s) => `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener" class="soc-btn" style="background:${getSocialColor(s.platform)};">${getSocialIcon(s.platform)} ${escapeHtml(s.title)}</a>`)
         .join("");
       document.getElementById("companySocialLinks").innerHTML = html;
       document.getElementById("contactSocialLinks").innerHTML = html;
@@ -1824,7 +1878,7 @@
         .map((r) => {
           const heading = currentLang === "kn" ? (r.titleKn || r.titleEn) : (r.titleEn || r.titleKn);
           const bodyText = currentLang === "kn" ? (r.textKn || r.textEn) : (r.textEn || r.textKn);
-          return `<div class="rule-box"><h4>${heading}</h4><p>${bodyText}</p></div>`;
+          return `<div class="rule-box"><h4>${escapeHtml(heading)}</h4><p>${escapeHtml(bodyText)}</p></div>`;
         })
         .join("");
     }
@@ -1837,13 +1891,13 @@
           return `
             <div class="role-card">
               <div>
-                <span class="role-badge">${item.role || "Team"}</span>
-                <div style="font-weight:800; font-size:0.98rem;">${item.name || ""}</div>
-                <div class="role-phone">${item.phone || ""}</div>
+                <span class="role-badge">${escapeHtml(item.role || "Team")}</span>
+                <div style="font-weight:800; font-size:0.98rem;">${escapeHtml(item.name || "")}</div>
+                <div class="role-phone">${escapeHtml(item.phone || "")}</div>
               </div>
               <div style="display:flex; gap:8px;">
                 ${digits ? `<a href="tel:+${waDigits}" class="btn btn-dark btn-sm">📞 Call</a>` : ""}
-                ${waDigits ? `<a href="https://wa.me/${waDigits}" target="_blank" class="btn btn-wa btn-sm">WhatsApp</a>` : ""}
+                ${waDigits ? `<a href="https://wa.me/${waDigits}" target="_blank" rel="noopener" class="btn btn-wa btn-sm">WhatsApp</a>` : ""}
               </div>
             </div>
           `;
@@ -1887,7 +1941,7 @@
       const rows = (APP_STATE.aiRows || []).filter((r) => !r.lang || r.lang === currentLang || r.lang === "both");
       const listToShow = rows.length ? rows : APP_STATE.aiRows || [];
       wrap.innerHTML = listToShow
-        .map((r) => `<button type="button" class="q-chip" onclick="askByRowId('${r.id}')">${r.title || r.question}</button>`)
+        .map((r) => `<button type="button" class="q-chip" onclick="askByRowId('${escapeHtml(r.id)}')">${escapeHtml(r.title || r.question)}</button>`)
         .join("");
     }
 
@@ -1937,7 +1991,7 @@
       document.getElementById("socialRowsContainer").innerHTML = (APP_STATE.socialLinks || [])
         .map(
           (s, idx) => `
-          <div class="kb-row-card" data-soc-id="${s.id}">
+          <div class="kb-row-card" data-soc-id="${escapeHtml(s.id)}">
             <div class="kb-row-head"><strong>Link #${idx + 1}</strong><button type="button" class="btn btn-danger btn-sm" onclick="deleteSocialRow(${idx})">Remove</button></div>
             <div class="grid-2">
               <div class="field"><label>Platform</label>
@@ -1948,9 +2002,9 @@
                   <option value="YouTube" ${s.platform === "YouTube" ? "selected" : ""}>YouTube</option>
                 </select>
               </div>
-              <div class="field"><label>Title</label><input type="text" class="sl-title" value="${(s.title || "").replace(/"/g, "&quot;")}" /></div>
+              <div class="field"><label>Title</label><input type="text" class="sl-title" value="${escapeHtml(s.title || "")}" /></div>
             </div>
-            <div class="field" style="margin-bottom:0;"><label>URL</label><input type="url" class="sl-url" value="${(s.url || "").replace(/"/g, "&quot;")}" /></div>
+            <div class="field" style="margin-bottom:0;"><label>URL</label><input type="url" class="sl-url" value="${escapeHtml(s.url || "")}" /></div>
           </div>
         `
         )
@@ -1974,13 +2028,13 @@
       document.getElementById("roleRowsContainer").innerHTML = (APP_STATE.roleContacts || [])
         .map(
           (rc, idx) => `
-          <div class="kb-row-card" data-role-id="${rc.id}">
+          <div class="kb-row-card" data-role-id="${escapeHtml(rc.id)}">
             <div class="kb-row-head"><strong>Contact #${idx + 1}</strong><button type="button" class="btn btn-danger btn-sm" onclick="deleteRoleRow(${idx})">Remove</button></div>
             <div class="grid-2">
-              <div class="field"><label>Role (CEO, Engineer, Contractor)</label><input type="text" class="rc-role" value="${(rc.role || "").replace(/"/g, "&quot;")}" /></div>
-              <div class="field"><label>Contact Number</label><input type="text" class="rc-phone" value="${(rc.phone || "").replace(/"/g, "&quot;")}" /></div>
+              <div class="field"><label>Role (CEO, Engineer, Contractor)</label><input type="text" class="rc-role" value="${escapeHtml(rc.role || "")}" /></div>
+              <div class="field"><label>Contact Number</label><input type="text" class="rc-phone" value="${escapeHtml(rc.phone || "")}" /></div>
             </div>
-            <div class="field" style="margin-bottom:0;"><label>Name</label><input type="text" class="rc-name" value="${(rc.name || "").replace(/"/g, "&quot;")}" /></div>
+            <div class="field" style="margin-bottom:0;"><label>Name</label><input type="text" class="rc-name" value="${escapeHtml(rc.name || "")}" /></div>
           </div>
         `
         )
@@ -2001,14 +2055,14 @@
       document.getElementById("ruleRowsContainer").innerHTML = (APP_STATE.companyRules || [])
         .map(
           (rl, idx) => `
-          <div class="kb-row-card" data-rule-id="${rl.id}">
+          <div class="kb-row-card" data-rule-id="${escapeHtml(rl.id)}">
             <div class="kb-row-head"><strong>Purchase Info #${idx + 1}</strong><button type="button" class="btn btn-danger btn-sm" onclick="deleteRuleRow(${idx})">Remove</button></div>
             <div class="grid-2">
-              <div class="field"><label>Heading (English)</label><input type="text" class="rl-ten" value="${(rl.titleEn || "").replace(/"/g, "&quot;")}" /></div>
-              <div class="field"><label>ಶೀರ್ಷಿಕೆ (ಕನ್ನಡ)</label><input type="text" class="rl-tkn" value="${(rl.titleKn || "").replace(/"/g, "&quot;")}" /></div>
+              <div class="field"><label>Heading (English)</label><input type="text" class="rl-ten" value="${escapeHtml(rl.titleEn || "")}" /></div>
+              <div class="field"><label>ಶೀರ್ಷಿಕೆ (ಕನ್ನಡ)</label><input type="text" class="rl-tkn" value="${escapeHtml(rl.titleKn || "")}" /></div>
             </div>
-            <div class="field"><label>Details (English — Bold)</label><textarea class="rl-ben" rows="2">${rl.textEn || ""}</textarea></div>
-            <div class="field" style="margin-bottom:0;"><label>ವಿವರಗಳು (ಕನ್ನಡ — ಬೋಲ್ಡ್)</label><textarea class="rl-bkn" rows="2">${rl.textKn || ""}</textarea></div>
+            <div class="field"><label>Details (English — Bold)</label><textarea class="rl-ben" rows="2">${escapeHtml(rl.textEn || "")}</textarea></div>
+            <div class="field" style="margin-bottom:0;"><label>ವಿವರಗಳು (ಕನ್ನಡ — ಬೋಲ್ಡ್)</label><textarea class="rl-bkn" rows="2">${escapeHtml(rl.textKn || "")}</textarea></div>
           </div>
         `
         )
@@ -2029,10 +2083,10 @@
       document.getElementById("aiRowsContainer").innerHTML = (APP_STATE.aiRows || [])
         .map(
           (row, idx) => `
-          <div class="kb-row-card" data-row-id="${row.id}">
+          <div class="kb-row-card" data-row-id="${escapeHtml(row.id)}">
             <div class="kb-row-head"><strong>Row #${idx + 1}</strong><button type="button" class="btn btn-danger btn-sm" onclick="deleteAiRow(${idx})">Remove</button></div>
             <div class="grid-2">
-              <div class="field"><label>Button Title</label><input type="text" class="ai-in-title" value="${(row.title || "").replace(/"/g, "&quot;")}" /></div>
+              <div class="field"><label>Button Title</label><input type="text" class="ai-in-title" value="${escapeHtml(row.title || "")}" /></div>
               <div class="field"><label>Language</label>
                 <select class="ai-in-lang">
                   <option value="en" ${row.lang === "en" ? "selected" : ""}>English</option>
@@ -2041,8 +2095,8 @@
                 </select>
               </div>
             </div>
-            <div class="field"><label>Question</label><input type="text" class="ai-in-q" value="${(row.question || "").replace(/"/g, "&quot;")}" /></div>
-            <div class="field" style="margin-bottom:0;"><label>Answer</label><textarea class="ai-in-a" rows="3">${row.answer || ""}</textarea></div>
+            <div class="field"><label>Question</label><input type="text" class="ai-in-q" value="${escapeHtml(row.question || "")}" /></div>
+            <div class="field" style="margin-bottom:0;"><label>Answer</label><textarea class="ai-in-a" rows="3">${escapeHtml(row.answer || "")}</textarea></div>
           </div>
         `
         )
@@ -2071,7 +2125,7 @@
           const rows = await res.json();
           if (rows.length && rows[0].data) {
             APP_STATE = { ...DEFAULT_STATE, ...rows[0].data };
-            localStorage.setItem("nmb_app_state_v8", JSON.stringify(APP_STATE));
+            localStorage.setItem("nmb_app_state_v9", JSON.stringify(APP_STATE));
             renderAllUI();
           }
         }
@@ -2095,7 +2149,7 @@
         APP_STATE.adminPin = document.getElementById("setNewPin").value.trim() || APP_STATE.adminPin;
       }
 
-      localStorage.setItem("nmb_app_state_v8", JSON.stringify(APP_STATE));
+      localStorage.setItem("nmb_app_state_v9", JSON.stringify(APP_STATE));
       renderAllUI();
 
       const msgEl = document.getElementById(msgElementId);
@@ -2106,7 +2160,7 @@
       const sbKey = getSupabaseKey();
       if (sbUrl && sbKey) {
         try {
-          await fetch(`${sbUrl}/rest/v1/${SETTINGS_TABLE}`, {
+          await fetch(`${sbUrl}/rest/v1/${SETTINGS_TABLE}?on_conflict=id`, {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
@@ -2129,10 +2183,10 @@
           (item) => `
           <div class="g-card">
             <div class="g-media">
-              <img src="${item.src}" alt="${item.title}" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'" />
-              <span style="padding:10px;">${item.title}</span>
+              <img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.title)}" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'" />
+              <span style="padding:10px;">${escapeHtml(item.title)}</span>
             </div>
-            <div class="g-info"><h3>${item.title}</h3><p>${item.sub}</p></div>
+            <div class="g-info"><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.sub)}</p></div>
           </div>
         `
         )
@@ -2148,7 +2202,7 @@
         .map(
           (m, idx) => `
           <div class="enq-item" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-            <div><h4>${m.title}</h4><p>${m.src}</p></div>
+            <div><h4>${escapeHtml(m.title)}</h4><p>${escapeHtml(m.src)}</p></div>
             <button type="button" class="btn btn-danger btn-sm" onclick="removeGalleryItem(${idx})">Delete</button>
           </div>
         `
@@ -2175,7 +2229,8 @@
         document.getElementById("adminPanel").style.display = "block";
         msg.textContent = "";
         await requestBrowserNotificationPermission();
-        loadAdminChatSessions();
+        await loadAdminChatSessions();
+        if (selectedAdminSessionId) await refreshAdminChatMessages();
       } else {
         msg.style.color = "#c0392b";
         msg.textContent = "Invalid password.";
@@ -2289,10 +2344,10 @@
           .map(
             (r) => `
             <div class="enq-item">
-              <h4>${r.name || "Customer"} — ${r.phone || ""}</h4>
-              <p><strong>Location:</strong> ${r.location || "-"}</p>
-              <p><strong>Details:</strong> ${r.message || "-"}</p>
-              ${r.phone ? `<a class="btn btn-wa btn-sm" style="margin-top:6px;" target="_blank" href="https://wa.me/91${String(r.phone).replace(/\D/g, "").slice(-10)}">Reply on WhatsApp</a>` : ""}
+              <h4>${escapeHtml(r.name || "Customer")} — ${escapeHtml(r.phone || "")}</h4>
+              <p><strong>Location:</strong> ${escapeHtml(r.location || "-")}</p>
+              <p><strong>Details:</strong> ${escapeHtml(r.message || "-")}</p>
+              ${r.phone ? `<a class="btn btn-wa btn-sm" style="margin-top:6px;" target="_blank" rel="noopener" href="https://wa.me/91${String(r.phone).replace(/\D/g, "").slice(-10)}">Reply on WhatsApp</a>` : ""}
             </div>
           `
           )
@@ -2318,10 +2373,11 @@
     setInterval(() => {
       pollCustomerMessages();
       checkAdminNotifications();
-      if (selectedAdminSessionId && isAdminUnlocked) {
-        refreshAdminChatMessages();
+      if (isAdminUnlocked) {
+        loadAdminChatSessions();
+        if (selectedAdminSessionId) refreshAdminChatMessages();
       }
-    }, 5000);
+    }, 3000);
 
     renderAllUI();
     setAppLanguage("en");
