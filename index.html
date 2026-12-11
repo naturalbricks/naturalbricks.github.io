@@ -1038,13 +1038,19 @@
               </div>
 
               <div class="field">
-                <label>Gemini AI API Key</label>
-                <input type="password" id="setGeminiKey" placeholder="AIzaSy... or AQ...." />
+                <label>Gemini / Vertex AI API Key (AQ... or AIza...)</label>
+                <input type="password" id="setGeminiKey" placeholder="AQ... or AIzaSy..." />
               </div>
 
-              <div class="field">
-                <label>GitHub Knowledge JSON Path / URL (Fallback)</label>
-                <input type="text" id="setKnowledgeJsonUrl" placeholder="./knowledge.json" />
+              <div class="grid-2">
+                <div class="field">
+                  <label>Supabase Knowledge File / Folder URL (Optional)</label>
+                  <input type="text" id="setSupabaseKnowledgePath" placeholder="https://xxxx.supabase.co/storage/v1/object/public/knowledge/knowledge.json" />
+                </div>
+                <div class="field">
+                  <label>GitHub Knowledge JSON Path (Fallback)</label>
+                  <input type="text" id="setKnowledgeJsonUrl" placeholder="./knowledge.json" />
+                </div>
               </div>
 
               <div class="field">
@@ -1230,6 +1236,7 @@
       supabaseUrl: "",
       supabaseAnonKey: "",
       geminiKey: "",
+      supabaseKnowledgePath: "",
       knowledgeJsonUrl: "./knowledge.json",
       logoDataUrl: "",
       companyName: "Natural Mud Bricks & Hollow Block",
@@ -1403,6 +1410,7 @@
       const sbUrl = getSupabaseUrl();
       const sbKey = getSupabaseKey();
 
+      // 1. Supabase Table (business_knowledge)
       if (sbUrl && sbKey) {
         try {
           const res = await fetch(
@@ -1427,6 +1435,25 @@
         } catch {}
       }
 
+      // 2. Supabase Storage / Custom Knowledge File URL (Optional)
+      const sbStoragePath = (APP_STATE.supabaseKnowledgePath || "").trim();
+      if (sbStoragePath) {
+        try {
+          const stRes = await fetch(sbStoragePath);
+          if (stRes.ok) {
+            const stText = await stRes.text();
+            try {
+              const stJson = JSON.parse(stText);
+              cachedMasterKnowledge = (stJson.article || "") + "\n\nJSON Data:\n" + JSON.stringify(stJson);
+            } catch {
+              cachedMasterKnowledge = stText;
+            }
+            if (cachedMasterKnowledge) return cachedMasterKnowledge;
+          }
+        } catch {}
+      }
+
+      // 3. GitHub ./knowledge.json Fallback
       const jsonUrl = (APP_STATE.knowledgeJsonUrl || "./knowledge.json").trim();
       if (jsonUrl) {
         try {
@@ -1850,12 +1877,16 @@
       if (!row) return;
       const qText = row.question || row.title;
       addCustomerBubble(qText, "user", false);
+
+      if (!humanModeActive) {
+        addCustomerBubble(row.answer, "bot", true);
+      }
+
       await ensureSessionExists(humanModeActive, humanModeActive);
       await persistChatMessage(ACTIVE_LEAD.id, "customer", qText);
 
       if (humanModeActive) return;
 
-      addCustomerBubble(row.answer, "bot", true);
       await persistChatMessage(ACTIVE_LEAD.id, "ai", row.answer);
       await insertWhatsappEnquiryRecord({
         customerName: ACTIVE_LEAD.name,
@@ -1977,28 +2008,28 @@
       const masterContext = await loadMasterKnowledgeFromSources();
       const langRule = isKn ? "Reply strictly in Kannada script." : "Reply strictly in English.";
 
+      const isVertexKey = geminiKey.startsWith("AQ.");
+      const apiUrl = isVertexKey
+        ? `https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiKey)}`
+        : `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiKey)}`;
+
       try {
-        const res = await fetch(
-          "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              "x-goog-api-key": geminiKey
-            },
-            body: JSON.stringify({
-              contents: [{
-                parts: [{
-                  text:
-                    `You are the AI assistant for Natural Mud Bricks & Hollow Block. Use the AI Customizer Q&A and Saved Knowledge below to answer accurately. ` +
-                    `If the user gives a house size or plan, calculate an approximate brick estimate and mention current rates (8\"x6\"x11\" ~18kg ₹39, 6\"x6\"x11\" ~13kg ₹34), asking them to speak directly to confirm final rate and book 1 week in advance. ` +
-                    `Mention 9535535003 for bricks & brick-laying labour (when foundation is ready) and 6360357627 ONLY for full construction.\n\n` +
-                    `AI CUSTOMIZER Q&A:\n${customizerContext}\n\nMASTER KNOWLEDGE:\n${masterContext}\n\n${langRule}\n\nMessage: ${q}`
-                }]
+        const res = await fetch(apiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{
+              role: "user",
+              parts: [{
+                text:
+                  `You are the AI assistant for Natural Mud Bricks & Hollow Block. Use the AI Customizer Q&A and Saved Knowledge below to answer accurately. ` +
+                  `If the user gives a house size or plan, calculate an approximate brick estimate and mention current rates (8\"x6\"x11\" ~18kg ₹39, 6\"x6\"x11\" ~13kg ₹34), asking them to speak directly to confirm final rate and book 1 week in advance. ` +
+                  `Mention 9535535003 for bricks & brick-laying labour (when foundation is ready) and 6360357627 ONLY for full construction.\n\n` +
+                  `AI CUSTOMIZER Q&A:\n${customizerContext}\n\nMASTER KNOWLEDGE:\n${masterContext}\n\n${langRule}\n\nMessage: ${q}`
               }]
-            })
-          }
-        );
+            }]
+          })
+        });
         const data = await res.json();
         const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || matchBestSavedRow(q);
         thinking.remove();
@@ -2339,6 +2370,7 @@
       document.getElementById("setSupabaseUrl").value = APP_STATE.supabaseUrl || "";
       document.getElementById("setSupabaseKey").value = APP_STATE.supabaseAnonKey || "";
       document.getElementById("setGeminiKey").value = APP_STATE.geminiKey || "";
+      document.getElementById("setSupabaseKnowledgePath").value = APP_STATE.supabaseKnowledgePath || "";
       document.getElementById("setKnowledgeJsonUrl").value = APP_STATE.knowledgeJsonUrl || "./knowledge.json";
       document.getElementById("setCompName").value = APP_STATE.companyName;
       document.getElementById("setTagline").value = APP_STATE.tagline;
@@ -2534,6 +2566,7 @@
         APP_STATE.supabaseUrl = document.getElementById("setSupabaseUrl").value.trim();
         APP_STATE.supabaseAnonKey = document.getElementById("setSupabaseKey").value.trim();
         APP_STATE.geminiKey = document.getElementById("setGeminiKey").value.trim();
+        APP_STATE.supabaseKnowledgePath = document.getElementById("setSupabaseKnowledgePath").value.trim();
         APP_STATE.knowledgeJsonUrl = document.getElementById("setKnowledgeJsonUrl").value.trim() || "./knowledge.json";
         APP_STATE.companyName = document.getElementById("setCompName").value.trim() || APP_STATE.companyName;
         APP_STATE.tagline = document.getElementById("setTagline").value.trim();
