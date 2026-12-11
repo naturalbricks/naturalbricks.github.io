@@ -1,0 +1,59 @@
+{
+  "version": "1.1",
+  "company": {
+    "name": "Natural Mud Bricks",
+    "name_kn": "ಮಡ್ ಬ್ರಿಕ್ಸ್",
+    "location": "Ishwaramangala, Puttur, Dakshina Kannada, Karnataka",
+    "service_area": "All over Karnataka",
+    "booking_advance": "Book at least 1 week in advance (ಒಂದು ವಾರ ಮುಂಚೆ ಬುಕಿಂಗ್ ಮಾಡಬೇಕು)"
+  },
+  "products": [
+    {
+      "name": "8 Inch Interlock Mud Brick",
+      "name_kn": "8 ಇಂಚು ಇಂಟರ್‌ಲಾಕ್ ಮಡ್ ಬ್ರಿಕ್",
+      "size": "8\" width x 6\" height x 11\" length (8\" ಅಗಲ, 6\" ಎತ್ತರ, 11\" ಉದ್ದ)",
+      "approx_weight": "18 kg",
+      "current_price_inr": 39,
+      "rate_disclaimer": "Current price; please speak directly to confirm the latest rate."
+    },
+    {
+      "name": "6 Inch Interlock Mud Brick",
+      "name_kn": "6 ಇಂಚು ಇಂಟರ್‌ಲಾಕ್ ಮಡ್ ಬ್ರಿಕ್",
+      "size": "6\" width x 6\" height x 11\" length (6\" ಅಗಲ, 6\" ಎತ್ತರ, 11\" ಉದ್ದ)",
+      "approx_weight": "13 kg",
+      "current_price_inr": 34,
+      "rate_disclaimer": "Current price; please speak directly to confirm the latest rate."
+    }
+  ],
+  "benefits_and_specs": [
+    "35-ton hydraulic compression manufacturing",
+    "Pressed in a 22\" mold to become a dense 11\" brick",
+    "Water resistant — does not dissolve in water (ನೀರಿನಲ್ಲಿ ಕರಗುವುದಿಲ್ಲ)",
+    "Ant proof — ants cannot make holes (ಇರುವೆ ತೂತು ಮಾಡುವುದಿಲ್ಲ)",
+    "Low-cost construction: no plastering needed, smooth finish ready for direct paint",
+    "Built without heavy cement mortar; only 1 bag of cement is needed for 1,000 bricks",
+    "Keeps rooms naturally cool inside",
+    "Electric chipping can be done easily for wiring",
+    "On firm/hard ground, G+1 floor buildings can be constructed without columns"
+  ],
+  "services_and_contacts": {
+    "bricks_and_laying": {
+      "details": "If foundation work is completed by the client, we provide experienced brick-laying labour.",
+      "phone": "9535535003",
+      "alt_phone": "9663952146"
+    },
+    "full_construction": {
+      "details": "Complete end-to-end building construction service available.",
+      "engineer_phone": "6360357627",
+      "note": "Call the engineer (6360357627) only for full construction projects."
+    }
+  },
+  "brick_estimation_guide": {
+    "wall_face_area_per_brick_sqft": 0.4583,
+    "bricks_per_sqft_net_wall": 2.18,
+    "bricks_per_sqft_with_wastage": 2.25,
+    "how_to_estimate": "When a user provides house dimensions or floor plan sq.ft, estimate wall length x wall height (typically 10 ft per floor), subtract ~15-20% for doors and windows, and multiply net wall sq.ft by 2.25 bricks/sq.ft. Suggest 8\" bricks for outer walls and 6\" bricks for inner partition walls, and show approximate brick counts and estimated brick cost."
+  },
+  "article": "Natural Mud Bricks (ಮಡ್ ಬ್ರಿಕ್ಸ್) 35 ಟನ್ ಕಂಪ್ರೆಷನ್‌ನಲ್ಲಿ 22\" ಮೋಲ್ಡ್ ಪ್ರೆಸ್ ಮಾಡಿ 11\" ಉದ್ದದ ಬಲಿಷ್ಠ ಇಂಟರ್‌ಲಾಕ್ ಮಡ್ ಬ್ರಿಕ್ಸ್ ತಯಾರಿಸುತ್ತದೆ. 8\"x6\"x11\" (ಸುಮಾರು 18 kg, ₹39) ಮತ್ತು 6\"x6\"x11\" (ಸುಮಾರು 13 kg, ₹34) ಎರಡು ಸೈಜ್‌ಗಳು ಲಭ್ಯವಿದೆ (ಈಗಿನ ದರ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಲು ನೇರವಾಗಿ ಮಾತನಾಡಿ). ಪ್ಲಾಸ್ಟರಿಂಗ್ ಇಲ್ಲದೆ ಡೈರೆಕ್ಟ್ ಪೇಂಟ್ ಮಾಡಬಹುದು, 1000 ಇಟ್ಟಿಗೆಗೆ 1 ಬ್ಯಾಗ್ ಸಿಮೆಂಟ್ ಸಾಕು, ನೀರಿನಲ್ಲಿ ಕರಗುವುದಿಲ್ಲ, ಇರುವೆ ತೂತು ಮಾಡುವುದಿಲ್ಲ, ಮನೆ ಒಳಗೆ ತಂಪಾಗಿರುತ್ತದೆ, ಎಲೆಕ್ಟ್ರಿಕ್ ಚಿಪ್ಪಿಂಗ್ ಮಾಡಬಹುದು ಹಾಗೂ ಗಟ್ಟಿ ಭೂಮಿಯಲ್ಲಿ ಕಾಲಮ್ ಇಲ್ಲದೆ G+1 ಮನೆ ಕಟ್ಟಬಹುದು. ಒಂದು ವಾರ ಮುಂಚೆ ಬುಕಿಂಗ್ ಮಾಡಬೇಕು. ಫೌಂಡೇಶನ್ ಮಾಡಿಕೊಟ್ಟರೆ ಬ್ರಿಕ್ ಲೇಯಿಂಗ್ ಲೇಬರ್ ಕಳುಹಿಸಿಕೊಡುತ್ತೇವೆ (ಬ್ರಿಕ್ ಮತ್ತು ಲೇಯಿಂಗ್‌ಗೆ 9535535003 ಕರೆ ಮಾಡಿ). ಫುಲ್ ಕನ್‌ಸ್ಟ್ರಕ್ಷನ್‌ಗೆ ಮಾತ್ರ ಇಂಜಿನಿಯರ್ 6360357627 ಗೆ ಕರೆ ಮಾಡಿ.",
+  "ai_instructions": "Respond warmly in Kannada or English matching the user's language. Highlight all low-cost and structural advantages. Always state current rates (8\" ₹39, 6\" ₹34) with a note to confirm live rates directly, and remind about 1-week advance booking. Give 9535535003 for bricks/brick-laying labour and 6360357627 ONLY for full construction. If the user shares a house size or plan, calculate an approximate brick estimate clearly."
+}
