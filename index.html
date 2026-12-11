@@ -2021,9 +2021,13 @@
             contents: [{
               parts: [{
                 text:
-                  `You are the AI assistant for Natural Mud Bricks & Hollow Block. Use the AI Customizer Q&A and Saved Knowledge below to answer accurately. ` +
-                  `If the user gives a house size or plan, calculate an approximate brick estimate and mention current rates (8\"x6\"x11\" ~18kg ₹39, 6\"x6\"x11\" ~13kg ₹34), asking them to speak directly to confirm final rate and book 1 week in advance. ` +
-                  `Mention 9535535003 for bricks & brick-laying labour (when foundation is ready) and 6360357627 ONLY for full construction.\n\n` +
+                  `You are the AI assistant for Natural Mud Bricks & Hollow Block.\n` +
+                  `STRICT RULES:\n` +
+                  `1. Answer ONLY the exact question the customer asked. Keep replies short, direct, and natural (2-4 lines max unless they ask for a detailed list or house estimate).\n` +
+                  `2. Do NOT dump all company details, benefits, rates, or phone numbers if the customer did not ask for them.\n` +
+                  `3. Mention prices (8\" ₹39, 6\" ₹34 + confirm final rate directly) ONLY if they ask about price/rate/cost or house estimate.\n` +
+                  `4. Mention 9535535003 ONLY if they ask for contact, booking, bricks, or brick-laying labour. Mention Engineer 6360357627 ONLY if they ask about full construction.\n` +
+                  `5. If they give a house size or plan, give only the approximate brick estimate clearly.\n\n` +
                   `AI CUSTOMIZER Q&A:\n${customizerContext}\n\nMASTER KNOWLEDGE:\n${masterContext}\n\n${langRule}\n\nMessage: ${q}`
               }]
             }]
