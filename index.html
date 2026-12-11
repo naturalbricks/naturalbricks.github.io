@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#5b2214" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Natural Mud Bricks App</title>
   <style>
     :root {
@@ -115,7 +114,6 @@
       color: var(--accent-dark);
     }
 
-    /* Main Scrollable Area */
     .screen-viewport {
       flex: 1;
       overflow-y: auto;
@@ -164,7 +162,23 @@
       margin-bottom: 14px;
     }
 
-    /* WhatsApp Style AI Chat */
+    /* Pre-Chat Customer Lead Gate */
+    .lead-gate {
+      background: #fff;
+      border: 2px solid var(--wa-header);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 12px 26px rgba(7, 94, 84, 0.12);
+    }
+
+    .lead-gate h2 {
+      color: var(--wa-header);
+      font-size: 1.22rem;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    /* WhatsApp Style Chat */
     .wa-shell {
       border-radius: 20px;
       overflow: hidden;
@@ -176,7 +190,14 @@
     .wa-top {
       background: var(--wa-header);
       color: #fff;
-      padding: 12px 14px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .wa-top-left {
       display: flex;
       align-items: center;
       gap: 10px;
@@ -201,6 +222,24 @@
       object-fit: cover;
     }
 
+    .human-pill {
+      border: 1.5px solid #fff;
+      background: #ff9800;
+      color: #1a1100;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .human-pill.active-human {
+      background: #25d366;
+      color: #063b1c;
+      border-color: #25d366;
+    }
+
     .wa-chips {
       background: #e3ddd4;
       padding: 9px 10px;
@@ -216,16 +255,16 @@
       color: var(--wa-header);
       padding: 7px 13px;
       border-radius: 999px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 800;
       white-space: nowrap;
       cursor: pointer;
     }
 
     .wa-chat-body {
-      height: calc(100dvh - 335px);
-      min-height: 255px;
-      max-height: 430px;
+      height: calc(100dvh - 350px);
+      min-height: 245px;
+      max-height: 410px;
       overflow-y: auto;
       padding: 14px 12px;
       display: flex;
@@ -240,18 +279,23 @@
       max-width: 88%;
       padding: 11px 14px;
       border-radius: 16px;
-      font-size: 1.05rem;
+      font-size: 1.03rem;
       line-height: 1.48;
       box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
       white-space: pre-line;
     }
 
-    .wa-msg.bot {
+    .wa-msg.bot,
+    .wa-msg.admin {
       background: #fff;
       color: #111b21;
       align-self: flex-start;
       border-top-left-radius: 4px;
       font-weight: 800;
+    }
+
+    .wa-msg.admin {
+      border-left: 4px solid #ff9800;
     }
 
     .wa-msg.user {
@@ -260,6 +304,27 @@
       align-self: flex-end;
       border-top-right-radius: 4px;
       font-weight: 600;
+    }
+
+    .sender-tag {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: var(--wa-header);
+      margin-bottom: 2px;
+    }
+
+    .not-satisfied-btn {
+      display: inline-block;
+      margin-top: 8px;
+      background: #fff3e0;
+      border: 1.5px solid #ff9800;
+      color: #7c4200;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      cursor: pointer;
     }
 
     .wa-time {
@@ -301,8 +366,9 @@
       flex-shrink: 0;
     }
 
-    /* Gallery Grid */
-    .filter-bar {
+    /* Gallery, Rules & Forms */
+    .filter-bar,
+    .admin-tabs {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
@@ -358,51 +424,20 @@
       object-fit: cover;
     }
 
-    .g-info {
-      padding: 12px;
-    }
+    .g-info { padding: 12px; }
+    .g-info h3 { font-size: 1rem; font-weight: 800; color: var(--accent-dark); }
+    .g-info p { font-size: 0.84rem; color: var(--muted); }
 
-    .g-info h3 {
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--accent-dark);
-    }
-
-    .g-info p {
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
-    /* Bold Buyer Guide / Purchase Info Cards */
-    .rules-list {
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-    }
-
+    .rules-list { display: flex; flex-direction: column; gap: 11px; }
     .rule-box {
       background: #fcf7f2;
       border: 1.5px solid var(--accent);
       border-radius: 14px;
       padding: 14px 15px;
     }
+    .rule-box h4 { font-size: 1.04rem; font-weight: 900; color: var(--accent-dark); margin-bottom: 5px; }
+    .rule-box p { font-size: 1rem; font-weight: 800; color: #1f1410; white-space: pre-line; }
 
-    .rule-box h4 {
-      font-size: 1.04rem;
-      font-weight: 900;
-      color: var(--accent-dark);
-      margin-bottom: 5px;
-    }
-
-    .rule-box p {
-      font-size: 1rem;
-      font-weight: 800;
-      color: #1f1410;
-      white-space: pre-line;
-      line-height: 1.5;
-    }
-
-    /* Role Contact Cards */
     .role-card {
       background: #fcf8f4;
       border: 1.5px solid var(--line);
@@ -415,7 +450,6 @@
       flex-wrap: wrap;
       margin-bottom: 10px;
     }
-
     .role-badge {
       display: inline-block;
       background: var(--accent);
@@ -426,34 +460,13 @@
       border-radius: 999px;
       margin-bottom: 4px;
     }
+    .role-phone { font-size: 1.02rem; font-weight: 900; color: var(--accent-dark); }
 
-    .role-phone {
-      font-size: 1.02rem;
-      font-weight: 900;
-      color: var(--accent-dark);
-    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field { margin-bottom: 11px; }
+    label { display: block; font-size: 0.85rem; font-weight: 800; margin-bottom: 4px; }
 
-    /* Forms & Inputs */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .field {
-      margin-bottom: 11px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-
-    input,
-    select,
-    textarea {
+    input, select, textarea {
       width: 100%;
       padding: 11px 12px;
       border: 1.5px solid var(--line);
@@ -462,13 +475,6 @@
       font-family: inherit;
       background: #fff;
       color: var(--ink);
-    }
-
-    input:focus,
-    select:focus,
-    textarea:focus {
-      outline: none;
-      border-color: var(--accent);
     }
 
     .btn {
@@ -484,26 +490,13 @@
       cursor: pointer;
       text-decoration: none;
     }
-
-    .btn-sm {
-      padding: 8px 12px;
-      font-size: 0.82rem;
-      border-radius: 9px;
-    }
-
+    .btn-sm { padding: 8px 12px; font-size: 0.82rem; border-radius: 9px; }
     .btn-accent { background: var(--accent); color: #fff; }
     .btn-dark { background: var(--accent-dark); color: #fff; }
     .btn-wa { background: var(--wa); color: #fff; }
     .btn-danger { background: #c0392b; color: #fff; }
 
-    .detail-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 0.92rem;
-    }
-
+    .detail-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 0.92rem; }
     .detail-list li {
       background: #fcf8f4;
       border: 1px solid var(--line);
@@ -512,20 +505,9 @@
       font-weight: 600;
       word-break: break-word;
     }
+    .detail-list a { color: var(--accent-dark); text-decoration: none; font-weight: 800; }
 
-    .detail-list a {
-      color: var(--accent-dark);
-      text-decoration: none;
-      font-weight: 800;
-    }
-
-    .social-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
+    .social-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .soc-btn {
       padding: 8px 13px;
       border-radius: 10px;
@@ -542,45 +524,44 @@
       border-radius: 14px;
       padding: 12px;
     }
+    .loc-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
 
-    .loc-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 8px;
-    }
-
-    .admin-tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    .kb-row-card,
-    .enq-item {
+    .kb-row-card, .enq-item {
       background: #fcf8f4;
       border: 1.5px solid var(--line);
       border-radius: 14px;
       padding: 13px;
       margin-bottom: 11px;
     }
+    .kb-row-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .feedback { margin-top: 8px; font-size: 0.88rem; font-weight: 800; min-height: 18px; }
 
-    .kb-row-head {
+    /* Notification Badge on Admin Tab */
+    .badge-dot {
+      background: #e53935;
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 900;
+      padding: 1px 6px;
+      border-radius: 999px;
+      margin-left: 3px;
+    }
+
+    /* Admin Live Chat Console */
+    .admin-chat-box {
+      height: 240px;
+      overflow-y: auto;
+      background: #efeae2;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
+      flex-direction: column;
+      gap: 8px;
+      margin: 10px 0;
     }
 
-    .feedback {
-      margin-top: 8px;
-      font-size: 0.88rem;
-      font-weight: 800;
-      min-height: 18px;
-    }
-
-    /* HORIZONTAL SCROLLABLE BOTTOM NAVIGATION BAR */
+    /* Horizontal Scroll Bottom Navigation */
     .bottom-nav {
       background: #ffffff;
       border-top: 1.5px solid var(--line);
@@ -595,10 +576,7 @@
       z-index: 40;
       flex-shrink: 0;
     }
-
-    .bottom-nav::-webkit-scrollbar {
-      display: none;
-    }
+    .bottom-nav::-webkit-scrollbar { display: none; }
 
     .nav-item {
       border: 1px solid transparent;
@@ -618,12 +596,7 @@
       white-space: nowrap;
       cursor: pointer;
     }
-
-    .nav-item .nav-ico {
-      font-size: 1.2rem;
-      line-height: 1;
-    }
-
+    .nav-item .nav-ico { font-size: 1.2rem; line-height: 1; }
     .nav-item.active {
       background: rgba(154, 59, 36, 0.12);
       border-color: rgba(154, 59, 36, 0.25);
@@ -631,16 +604,10 @@
     }
 
     @media (min-width: 781px) {
-      .bottom-nav {
-        justify-content: center;
-      }
+      .bottom-nav { justify-content: center; }
     }
-
     @media (max-width: 780px) {
-      .grid-2,
-      .gallery-grid {
-        grid-template-columns: 1fr;
-      }
+      .grid-2, .gallery-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -655,7 +622,7 @@
       </div>
     </div>
 
-    <div class="lang-switch" role="group" aria-label="Language Switch">
+    <div class="lang-switch">
       <button type="button" class="lang-opt active" id="btnLangEn" onclick="setAppLanguage('en')">EN</button>
       <button type="button" class="lang-opt" id="btnLangKn" onclick="setAppLanguage('kn')">ಕನ್ನಡ</button>
     </div>
@@ -665,15 +632,44 @@
   <main class="screen-viewport" id="mainViewport">
     <div class="container">
 
-      <!-- 1. AI CHAT SCREEN -->
+      <!-- 1. AI ASSISTANT & DIRECT HUMAN CHAT SCREEN -->
       <section id="scr-ai" class="tab-screen active">
-        <div class="wa-shell">
-          <div class="wa-top">
-            <div class="wa-avatar" id="chatAvatarBox">🧱</div>
-            <div>
-              <div style="font-size:1.05rem; font-weight:900;" id="chatHeaderTitle">Natural Mud Bricks AI</div>
-              <div style="font-size:0.78rem; color:#b9f6ca; font-weight:700;" id="chatOnlineSub">● Online • Ask in English or ಕನ್ನಡ</div>
+        <!-- Step 1: Customer Registration Before Chat -->
+        <div class="lead-gate" id="chatLeadGate">
+          <h2 id="gateTitle">Start AI &amp; Direct Support Chat</h2>
+          <p class="sec-sub" id="gateSub">Please enter your Name, Mobile Number, and Location to begin chatting.</p>
+          <form onsubmit="startCustomerChat(event)">
+            <div class="field">
+              <label for="chatCustName">Your Name *</label>
+              <input type="text" id="chatCustName" required placeholder="Enter your name" />
             </div>
+            <div class="field">
+              <label for="chatCustPhone">Mobile Number *</label>
+              <input type="tel" id="chatCustPhone" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" />
+            </div>
+            <div class="field">
+              <label for="chatCustLoc">Location (Village / City / PIN) *</label>
+              <input type="text" id="chatCustLoc" required placeholder="e.g. Mysuru / Puttur / 574201" />
+            </div>
+            <button type="submit" class="btn btn-wa" style="width:100%; font-size:1rem;">
+              💬 Start Chat Now
+            </button>
+          </form>
+        </div>
+
+        <!-- Step 2: Active WhatsApp-Style Chat Window -->
+        <div class="wa-shell" id="chatMainShell" style="display:none;">
+          <div class="wa-top">
+            <div class="wa-top-left">
+              <div class="wa-avatar" id="chatAvatarBox">🧱</div>
+              <div>
+                <div style="font-size:1.02rem; font-weight:900;" id="chatHeaderTitle">Natural Mud Bricks AI</div>
+                <div style="font-size:0.75rem; color:#b9f6ca; font-weight:700;" id="chatOnlineSub">● AI Assistant Active</div>
+              </div>
+            </div>
+            <button type="button" class="human-pill" id="humanSwitchBtn" onclick="requestHumanSupport()">
+              👤 Talk to Human
+            </button>
           </div>
 
           <div class="wa-chips" id="dynamicPromptChips"></div>
@@ -681,8 +677,8 @@
           <div class="wa-chat-body" id="chatLog"></div>
 
           <div class="wa-footer">
-            <input type="text" id="chatIn" placeholder="Ask a question..." onkeydown="if(event.key==='Enter') askBot()" />
-            <button type="button" class="wa-send-btn" onclick="askBot()">➤</button>
+            <input type="text" id="chatIn" placeholder="Ask a question..." onkeydown="if(event.key==='Enter') handleCustomerSend()" />
+            <button type="button" class="wa-send-btn" onclick="handleCustomerSend()">➤</button>
           </div>
         </div>
       </section>
@@ -692,22 +688,20 @@
         <div class="card">
           <h2 class="sec-title">Our Projects &amp; Gallery</h2>
           <p class="sec-sub">Completed structures and natural mud brick photos.</p>
-
           <div class="filter-bar">
             <button type="button" class="chip active" onclick="setFilter('all', this)">All</button>
             <button type="button" class="chip" onclick="setFilter('projects', this)">Our Projects</button>
             <button type="button" class="chip" onclick="setFilter('gallery', this)">Gallery</button>
           </div>
-
           <div class="gallery-grid" id="galleryList"></div>
         </div>
       </section>
 
-      <!-- 3. ENQUIRY SCREEN -->
+      <!-- 3. ENQUIRY SCREEN (ONLY 3 ENQUIRY TYPES) -->
       <section id="scr-enquiry" class="tab-screen">
         <div class="card">
           <h2 class="sec-title">Enquiry Form</h2>
-          <p class="sec-sub">Enter PIN code &amp; send your current GPS location like WhatsApp.</p>
+          <p class="sec-sub">Select Enquiry Type, enter PIN code &amp; share your current GPS location.</p>
 
           <form id="enquiryForm" onsubmit="saveEnquiry(event)">
             <div class="grid-2">
@@ -727,11 +721,11 @@
                 <input type="text" id="cPin" required maxlength="6" pattern="[0-9]{6}" placeholder="e.g. 574201" />
               </div>
               <div class="field">
-                <label for="cType">Enquiry Type</label>
-                <select id="cType">
-                  <option value="Interlock Mud Bricks Enquiry">Interlock Mud Bricks Enquiry</option>
-                  <option value="Natural Mud Bricks Enquiry">Natural Mud Bricks Enquiry</option>
-                  <option value="Site Visit / Quotation">Site Visit / Quotation</option>
+                <label for="cType">Enquiry Type *</label>
+                <select id="cType" required>
+                  <option value="Interlock Mud Brick">Interlock Mud Brick</option>
+                  <option value="Bricklaying">Bricklaying</option>
+                  <option value="Construction">Construction</option>
                 </select>
               </div>
             </div>
@@ -774,20 +768,19 @@
         </div>
       </section>
 
-      <!-- 4. SEPARATE BUYER GUIDE / PURCHASE INFO SCREEN (REPLACES "TERMS & CONDITIONS") -->
+      <!-- 4. BUYER GUIDE / PURCHASE INFO -->
       <section id="scr-guide" class="tab-screen">
         <div class="card">
           <h2 class="sec-title" id="guideTitle">Brick Purchase Guide (ಖರೀದಿ ಮಾಹಿತಿ)</h2>
-          <p class="sec-sub" id="guideSub">Important information to know before purchasing bricks — Transportation, Loading/Unloading &amp; Construction.</p>
+          <p class="sec-sub" id="guideSub">Important information to know before purchasing bricks.</p>
           <div class="rules-list" id="customerRulesList"></div>
         </div>
       </section>
 
-      <!-- 5. SEPARATE COMPANY PROFILE SCREEN -->
+      <!-- 5. COMPANY PROFILE -->
       <section id="scr-company" class="tab-screen">
         <div class="card">
           <h2 class="sec-title">Company Profile, GST &amp; Bank Details</h2>
-          <p class="sec-sub">Official company registration, banking and social media details.</p>
           <ul class="detail-list">
             <li><strong>Company:</strong> <span id="dispCompName">Natural Mud Bricks</span></li>
             <li><strong>Phone / WhatsApp:</strong> <a href="tel:+919999999999" id="dispPhone">+91 99999 99999</a></li>
@@ -797,7 +790,6 @@
             <li><strong>GST Number:</strong> <span id="dispGst">-</span></li>
             <li><strong>Bank Account Details:</strong> <span id="dispBank" style="white-space:pre-line;">-</span></li>
           </ul>
-
           <div class="social-row">
             <a href="#" target="_blank" class="soc-btn" style="background:var(--wa);" id="socWa">WhatsApp</a>
             <a href="#" target="_blank" class="soc-btn" id="socIg">Instagram</a>
@@ -807,7 +799,7 @@
         </div>
       </section>
 
-      <!-- 6. CONTACT PAGE SCREEN (ROLE-BASED CONTACTS: CEO, ENGINEER, CONTRACTOR, ETC.) -->
+      <!-- 6. CONTACT TEAM -->
       <section id="scr-contact" class="tab-screen">
         <div class="card">
           <h2 class="sec-title">Contact Team &amp; Direct Support</h2>
@@ -816,11 +808,11 @@
         </div>
       </section>
 
-      <!-- 7. ADMIN DASHBOARD (AT THE END) -->
+      <!-- 7. ADMIN DASHBOARD (WITH LIVE CHAT & NOTIFICATIONS) -->
       <section id="scr-admin" class="tab-screen">
         <div class="card" id="adminLockCard">
           <h2 class="sec-title">Admin Dashboard Login</h2>
-          <p class="sec-sub">Enter Admin PIN to customize Company, Roles &amp; Numbers, Buyer Guide Info, AI Q&amp;A, Gallery &amp; Enquiries.</p>
+          <p class="sec-sub">Enter Admin PIN to open Live Human Chat, Enquiries, Company &amp; AI Settings.</p>
           <div class="field">
             <label for="adminPinInput">Admin PIN (Default: 1234)</label>
             <input type="password" id="adminPinInput" placeholder="Enter PIN" onkeydown="if(event.key==='Enter') unlockAdmin()" />
@@ -832,21 +824,59 @@
         <div id="adminPanel" style="display:none;">
           <div class="card">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
-              <h2 class="sec-title" style="margin:0;">Admin Customizer</h2>
+              <h2 class="sec-title" style="margin:0;">Admin Dashboard</h2>
               <button type="button" class="btn btn-danger btn-sm" onclick="lockAdmin()">Lock</button>
             </div>
 
             <div class="admin-tabs">
-              <button type="button" class="chip active" onclick="switchAdminTab('adm-company', this)">Company &amp; Logo</button>
+              <button type="button" class="chip active" onclick="switchAdminTab('adm-livechat', this)">
+                💬 Live Chat <span class="badge-dot" id="adminChatTabBadge" style="display:none;">0</span>
+              </button>
+              <button type="button" class="chip" onclick="switchAdminTab('adm-orders', this)">Enquiries</button>
+              <button type="button" class="chip" onclick="switchAdminTab('adm-company', this)">Company &amp; Gemini Key</button>
               <button type="button" class="chip" onclick="switchAdminTab('adm-roles', this)">Role Contacts</button>
-              <button type="button" class="chip" onclick="switchAdminTab('adm-rules', this)">Buyer Guide Info</button>
+              <button type="button" class="chip" onclick="switchAdminTab('adm-rules', this)">Buyer Guide</button>
               <button type="button" class="chip" onclick="switchAdminTab('adm-ai', this)">AI Customizer</button>
               <button type="button" class="chip" onclick="switchAdminTab('adm-gallery', this)">Gallery</button>
-              <button type="button" class="chip" onclick="switchAdminTab('adm-orders', this)">Enquiries</button>
             </div>
 
-            <!-- Sub-tab 1: Company, Logo, GST, Bank & Socials -->
-            <div id="adm-company" class="adm-pane">
+            <!-- Sub-tab 1: LIVE HUMAN CHAT DASHBOARD -->
+            <div id="adm-livechat" class="adm-pane">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+                <strong>Customer Live Chats</strong>
+                <button type="button" class="btn btn-dark btn-sm" onclick="loadAdminChatSessions()">↻ Refresh Chats</button>
+              </div>
+
+              <div id="adminSessionsList"></div>
+
+              <div id="adminActiveChatPane" style="display:none; margin-top:14px; border-top:2px solid var(--line); padding-top:12px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+                  <strong id="adminChatWithLabel" style="color:var(--accent-dark);">Chatting with Customer</strong>
+                  <a id="adminChatWaLink" href="#" target="_blank" class="btn btn-wa btn-sm">Open in WhatsApp</a>
+                </div>
+                <div class="admin-chat-box" id="adminChatMessages"></div>
+                <div style="display:flex; gap:8px;">
+                  <input type="text" id="adminReplyInput" placeholder="Type direct reply to customer..." onkeydown="if(event.key==='Enter') sendAdminReply()" />
+                  <button type="button" class="btn btn-accent" onclick="sendAdminReply()">Send</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sub-tab 2: Customer Enquiries -->
+            <div id="adm-orders" class="adm-pane" style="display:none;">
+              <button type="button" class="btn btn-dark btn-sm" style="margin-bottom:12px;" onclick="loadSupabaseEnquiries()">
+                ↻ Refresh Enquiries
+              </button>
+              <div id="ordersList"></div>
+            </div>
+
+            <!-- Sub-tab 3: Company, Logo, Gemini Key, GST, Bank & Socials -->
+            <div id="adm-company" class="adm-pane" style="display:none;">
+              <div class="field">
+                <label>Gemini AI API Key (From Google AI Studio)</label>
+                <input type="password" id="setGeminiKey" placeholder="AIzaSy..." />
+              </div>
+
               <div class="field">
                 <label>Upload Company Logo</label>
                 <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
@@ -926,14 +956,13 @@
               </div>
 
               <button type="button" class="btn btn-accent" style="width:100%;" onclick="saveAllState('admSaveMsg')">
-                Save Company Settings
+                Save Company &amp; Gemini Settings
               </button>
               <div class="feedback" id="admSaveMsg"></div>
             </div>
 
-            <!-- Sub-tab 2: Role Contacts -->
+            <!-- Sub-tab 4: Role Contacts -->
             <div id="adm-roles" class="adm-pane" style="display:none;">
-              <p class="sec-sub">Add or edit roles (e.g., CEO, Engineer, Contractor) and their contact numbers.</p>
               <div id="roleRowsContainer"></div>
               <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:8px;">
                 <button type="button" class="btn btn-dark" style="flex:1;" onclick="addRoleRow()">+ Add Role Contact</button>
@@ -942,9 +971,8 @@
               <div class="feedback" id="admRoleMsg"></div>
             </div>
 
-            <!-- Sub-tab 3: Buyer Guide / Purchase Info (EN & KN) -->
+            <!-- Sub-tab 5: Buyer Guide -->
             <div id="adm-rules" class="adm-pane" style="display:none;">
-              <p class="sec-sub">Add or edit purchase details (Transportation, Loading/Unloading, Construction) in English and ಕನ್ನಡ. Shown in bold on the Buyer Guide screen.</p>
               <div id="ruleRowsContainer"></div>
               <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:8px;">
                 <button type="button" class="btn btn-dark" style="flex:1;" onclick="addRuleRow()">+ Add Purchase Info</button>
@@ -953,9 +981,8 @@
               <div class="feedback" id="admRuleMsg"></div>
             </div>
 
-            <!-- Sub-tab 4: Dynamic AI Customizer -->
+            <!-- Sub-tab 6: AI Customizer -->
             <div id="adm-ai" class="adm-pane" style="display:none;">
-              <p class="sec-sub">Add custom rows with Button Title, Question &amp; Answer in English or ಕನ್ನಡ.</p>
               <div id="aiRowsContainer"></div>
               <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:8px;">
                 <button type="button" class="btn btn-dark" style="flex:1;" onclick="addAiRow()">+ Add Row</button>
@@ -964,7 +991,7 @@
               <div class="feedback" id="admAiMsg"></div>
             </div>
 
-            <!-- Sub-tab 5: Gallery Manager -->
+            <!-- Sub-tab 7: Gallery -->
             <div id="adm-gallery" class="adm-pane" style="display:none;">
               <div class="grid-2">
                 <div class="field">
@@ -976,33 +1003,23 @@
                 </div>
                 <div class="field">
                   <label>Title</label>
-                  <input type="text" id="newGalTitle" placeholder="e.g. Modern Mud Brick Villa" />
+                  <input type="text" id="newGalTitle" />
                 </div>
               </div>
               <div class="grid-2">
                 <div class="field">
                   <label>Image Path / URL</label>
-                  <input type="text" id="newGalSrc" placeholder="assets/images/photo1.jpg" />
+                  <input type="text" id="newGalSrc" />
                 </div>
                 <div class="field">
                   <label>Short Description</label>
-                  <input type="text" id="newGalSub" placeholder="Location or brief detail" />
+                  <input type="text" id="newGalSub" />
                 </div>
               </div>
               <button type="button" class="btn btn-dark" style="width:100%; margin-bottom:14px;" onclick="addGalleryItem()">
                 + Add Project / Gallery Card
               </button>
               <div id="adminGalleryList"></div>
-            </div>
-
-            <!-- Sub-tab 6: Customer Enquiries from Supabase -->
-            <div id="adm-orders" class="adm-pane" style="display:none;">
-              <button type="button" class="btn btn-dark btn-sm" style="margin-bottom:12px;" onclick="loadSupabaseEnquiries()">
-                ↻ Refresh Enquiries from Supabase
-              </button>
-              <div id="ordersList">
-                <p style="font-size:0.88rem; color:var(--muted);">Click Refresh to load enquiries from whatsapp_enquiries.</p>
-              </div>
             </div>
           </div>
         </div>
@@ -1012,48 +1029,52 @@
   </main>
 
   <!-- LEFT-RIGHT SCROLLABLE BOTTOM NAVIGATION BAR -->
-  <nav class="bottom-nav" id="bottomNavBar">
-    <button type="button" class="nav-item active" data-tab="scr-ai" onclick="openTab('scr-ai', this)">
+  <nav class="bottom-nav">
+    <button type="button" class="nav-item active" onclick="openTab('scr-ai', this)">
       <span class="nav-ico">💬</span>
       <span id="bnAi">AI Chat</span>
     </button>
-    <button type="button" class="nav-item" data-tab="scr-gallery" onclick="openTab('scr-gallery', this)">
+    <button type="button" class="nav-item" onclick="openTab('scr-gallery', this)">
       <span class="nav-ico">🏗️</span>
       <span id="bnProj">Projects</span>
     </button>
-    <button type="button" class="nav-item" data-tab="scr-enquiry" onclick="openTab('scr-enquiry', this)">
+    <button type="button" class="nav-item" onclick="openTab('scr-enquiry', this)">
       <span class="nav-ico">📝</span>
       <span id="bnEnq">Enquiry</span>
     </button>
-    <button type="button" class="nav-item" data-tab="scr-guide" onclick="openTab('scr-guide', this)">
+    <button type="button" class="nav-item" onclick="openTab('scr-guide', this)">
       <span class="nav-ico">📋</span>
       <span id="bnGuide">Buyer Guide</span>
     </button>
-    <button type="button" class="nav-item" data-tab="scr-company" onclick="openTab('scr-company', this)">
+    <button type="button" class="nav-item" onclick="openTab('scr-company', this)">
       <span class="nav-ico">🏢</span>
       <span id="bnComp">Company</span>
     </button>
-    <button type="button" class="nav-item" data-tab="scr-contact" onclick="openTab('scr-contact', this)">
+    <button type="button" class="nav-item" onclick="openTab('scr-contact', this)">
       <span class="nav-ico">📞</span>
       <span id="bnCont">Contact</span>
     </button>
-    <button type="button" class="nav-item" data-tab="scr-admin" onclick="openTab('scr-admin', this)">
+    <button type="button" class="nav-item" onclick="openTab('scr-admin', this)">
       <span class="nav-ico">⚙️</span>
-      <span id="bnAdm">Admin</span>
+      <span><span id="bnAdm">Admin</span><span class="badge-dot" id="bottomAdminBadge" style="display:none;">0</span></span>
     </button>
   </nav>
 
   <script>
+    // =========================================================
+    // SUPABASE & GEMINI KEYS
+    // =========================================================
     const KEYS = {
-      SUPABASE_URL: "",
-      SUPABASE_ANON_KEY: "",
+      SUPABASE_URL: "",      // e.g. "https://xxxx.supabase.co"
+      SUPABASE_ANON_KEY: "", // Your Supabase anon public key
       ENQUIRY_TABLE: "whatsapp_enquiries",
       SETTINGS_TABLE: "app_settings",
-      GEMINI_API_KEY: ""
+      GEMINI_API_KEY: ""     // Optional: paste Gemini API Key here or inside Admin -> Company & Gemini Key
     };
 
     const DEFAULT_STATE = {
       adminPin: "1234",
+      geminiKey: "",
       logoDataUrl: "",
       companyName: "Natural Mud Bricks",
       tagline: "Interlock & Natural Building Materials",
@@ -1152,20 +1173,44 @@
       ]
     };
 
-    let APP_STATE = JSON.parse(localStorage.getItem("nmb_app_state_v4")) || structuredClone(DEFAULT_STATE);
+    let APP_STATE = JSON.parse(localStorage.getItem("nmb_app_state_v5")) || structuredClone(DEFAULT_STATE);
     let currentLang = "en";
     let currentFilter = "all";
+
+    // Customer Chat Session State
+    let CUSTOMER_SESSION = JSON.parse(localStorage.getItem("nmb_customer_chat_session")) || null;
+    let humanModeActive = false;
+    let lastRenderedMsgId = 0;
+    let selectedAdminSessionId = null;
+    let lastKnownUnreadCount = 0;
+
+    function getGeminiKey() {
+      return (KEYS.GEMINI_API_KEY || APP_STATE.geminiKey || "").trim();
+    }
+
+    function playNotificationBeep() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = 880;
+        gain.gain.value = 0.08;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        setTimeout(() => { osc.stop(); ctx.close(); }, 180);
+      } catch {}
+    }
 
     function openTab(screenId, btnEl) {
       document.querySelectorAll(".tab-screen").forEach((s) => s.classList.remove("active"));
       document.getElementById(screenId).classList.add("active");
-
       document.querySelectorAll(".nav-item").forEach((b) => b.classList.remove("active"));
       if (btnEl) {
         btnEl.classList.add("active");
         btnEl.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
       }
-
       document.getElementById("mainViewport").scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -1182,36 +1227,433 @@
       document.getElementById("bnCont").textContent = lang === "kn" ? "ಸಂಪರ್ಕ" : "Contact";
       document.getElementById("bnAdm").textContent = lang === "kn" ? "ಅಡ್ಮಿನ್" : "Admin";
 
-      document.getElementById("chatOnlineSub").textContent =
-        lang === "kn" ? "● ಆನ್‌ಲೈನ್ • ಕನ್ನಡದಲ್ಲಿ ಪ್ರಶ್ನೆ ಕೇಳಿ" : "● Online • Ask in English or ಕನ್ನಡ";
-
       document.getElementById("chatIn").placeholder =
-        lang === "kn" ? "ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಇಲ್ಲಿ ಟೈಪ್ ಮಾಡಿ..." : "Type your question...";
-
-      document.getElementById("guideTitle").textContent =
-        lang === "kn"
-          ? "ಇಟ್ಟಿಗೆ ಖರೀದಿ ಮಾಹಿತಿ (ಸಾರಿಗೆ, ಲೋಡಿಂಗ್, ಕಟ್ಟಡ)"
-          : "Brick Purchase Guide (Transportation, Loading & Construction)";
-
-      document.getElementById("guideSub").textContent =
-        lang === "kn"
-          ? "ಇಟ್ಟಿಗೆ ಖರೀದಿಸುವ ಮುನ್ನ ಗ್ರಾಹಕರು ತಿಳಿಯಬೇಕಾದ ಪ್ರಮುಖ ಮಾಹಿತಿ (ಬೋಲ್ಡ್ ಅಕ್ಷರಗಳಲ್ಲಿ)"
-          : "Important details to know before purchasing bricks (shown in bold)";
+        lang === "kn" ? "ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಇಲ್ಲಿ ಟೈಪ್ ಮಾಡಿ..." : "Type your message...";
 
       renderPromptChips();
       renderCustomerRules();
-      resetWelcomeMessage();
     }
 
-    function resetWelcomeMessage() {
+    // Step 1: Customer fills Name, Mobile & Location before Chat
+    async function startCustomerChat(e) {
+      e.preventDefault();
+      const name = document.getElementById("chatCustName").value.trim();
+      const phone = document.getElementById("chatCustPhone").value.trim();
+      const location = document.getElementById("chatCustLoc").value.trim();
+
+      const sessionId = "chat_" + phone + "_" + Date.now();
+      CUSTOMER_SESSION = { id: sessionId, name, phone, location };
+      localStorage.setItem("nmb_customer_chat_session", JSON.stringify(CUSTOMER_SESSION));
+
+      // Pre-fill Enquiry form too for convenience
+      document.getElementById("cName").value = name;
+      document.getElementById("cPhone").value = phone;
+      document.getElementById("cPlace").value = location;
+
+      showActiveCustomerChat();
+
+      // Save lead to Supabase chat_sessions AND whatsapp_enquiries
+      if (KEYS.SUPABASE_URL && KEYS.SUPABASE_ANON_KEY) {
+        try {
+          await fetch(`${KEYS.SUPABASE_URL}/rest/v1/chat_sessions`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              apikey: KEYS.SUPABASE_ANON_KEY,
+              Authorization: `Bearer ${KEYS.SUPABASE_ANON_KEY}`,
+              Prefer: "resolution=merge-duplicates"
+            },
+            body: JSON.stringify({
+              id: sessionId,
+              customer_name: name,
+              customer_phone: phone,
+              customer_location: location,
+              needs_human: false,
+              unread_admin: 0
+            })
+          });
+
+          await fetch(`${KEYS.SUPABASE_URL}/rest/v1/${KEYS.ENQUIRY_TABLE}`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              apikey: KEYS.SUPABASE_ANON_KEY,
+              Authorization: `Bearer ${KEYS.SUPABASE_ANON_KEY}`,
+              Prefer: "return=minimal"
+            },
+            body: JSON.stringify({
+              name,
+              phone,
+              location,
+              message: "[AI Chat Lead] Started chat session"
+            })
+          });
+        } catch {}
+      }
+    }
+
+    function showActiveCustomerChat() {
+      if (!CUSTOMER_SESSION) return;
+      document.getElementById("chatLeadGate").style.display = "none";
+      document.getElementById("chatMainShell").style.display = "block";
+
       const log = document.getElementById("chatLog");
-      const welcome =
-        currentLang === "kn"
-          ? "ನಮಸ್ಕಾರ! ನಮ್ಮ ಇಟ್ಟಿಗೆ ಅಳತೆ, ಪ್ರಯೋಜನಗಳು ಅಥವಾ ಲೇಬರ್ ಕೆಲಸದ ಬಗ್ಗೆ ಕೇಳಿ."
-          : "Namaskara! Ask me about our brick sizes, benefits, or labour details.";
-      log.innerHTML = `<div class="wa-msg bot">${welcome}<span class="wa-time">${getTimeNow()}</span></div>`;
+      if (!log.children.length) {
+        const welcome =
+          currentLang === "kn"
+            ? `ನಮಸ್ಕಾರ ${CUSTOMER_SESSION.name}! ನಮ್ಮ ಇಟ್ಟಿಗೆ ಅಳತೆ, ಪ್ರಯೋಜನಗಳು ಅಥವಾ ಲೇಬರ್ ಕೆಲಸದ ಬಗ್ಗೆ ಕೇಳಿ.`
+            : `Namaskara ${CUSTOMER_SESSION.name}! Ask me about our brick sizes, benefits, or labour details.`;
+        appendChatBubble(welcome, "bot", false);
+      }
+      pollCustomerMessages();
     }
 
+    // Escalate to Human Chat when AI answer does not satisfy customer
+    async function requestHumanSupport() {
+      humanModeActive = true;
+      const pill = document.getElementById("humanSwitchBtn");
+      pill.classList.add("active-human");
+      pill.textContent = "🟢 Human Support Active";
+      document.getElementById("chatOnlineSub").textContent = "● Connected to Direct Human Support";
+
+      const notice =
+        currentLang === "kn"
+          ? "ನಿಮ್ಮ ಚಾಟ್ ಅನ್ನು ನೇರವಾಗಿ ನಮ್ಮ ತಂಡಕ್ಕೆ (Admin) ವರ್ಗಾಯಿಸಲಾಗಿದೆ. ದಯವಿಟ್ಟು ನಿಮ್ಮ ಸಂದೇಶ ಕಳುಹಿಸಿ, ಶೀಘ್ರದಲ್ಲೇ ಉತ್ತರ ನೀಡುತ್ತೇವೆ."
+          : "Connected to our human team! Type your message below — our team has been notified and will reply directly here.";
+
+      appendChatBubble(notice, "admin", false);
+
+      if (CUSTOMER_SESSION && KEYS.SUPABASE_URL && KEYS.SUPABASE_ANON_KEY) {
+        try {
+          await fetch(`${KEYS.SUPABASE_URL}/rest/v1/chat_sessions?id=eq.${encodeURIComponent(CUSTOMER_SESSION.id)}`, {
+            method: "PATCH",
+            headers: {
+              "Content-Type": "application/json",
+              apikey: KEYS.SUPABASE_ANON_KEY,
+              Authorization: `Bearer ${KEYS.SUPABASE_ANON_KEY}`
+            },
+            body: JSON.stringify({
+              needs_human: true,
+              unread_admin: 1,
+              updated_at: new Date().toISOString()
+            })
+          });
+
+          await persistChatMessage(CUSTOMER_SESSION.id, "customer", "🔔 [Customer requested Direct Human Chat]");
+        } catch {}
+      }
+    }
+
+    async function persistChatMessage(sessionId, sender, message) {
+      if (!KEYS.SUPABASE_URL || !KEYS.SUPABASE_ANON_KEY || !sessionId) return;
+      try {
+        await fetch(`${KEYS.SUPABASE_URL}/rest/v1/chat_messages`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: KEYS.SUPABASE_ANON_KEY,
+            Authorization: `Bearer ${KEYS.SUPABASE_ANON_KEY}`,
+            Prefer: "return=minimal"
+          },
+          body: JSON.stringify({ session_id: sessionId, sender, message })
+        });
+      } catch {}
+    }
+
+    function getTimeNow() {
+      return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function appendChatBubble(text, sender, showEscalateBtn = true) {
+      const log = document.getElementById("chatLog");
+      const d = document.createElement("div");
+      const cls = sender === "user" ? "user" : sender === "admin" ? "admin" : "bot";
+      d.className = `wa-msg ${cls}`;
+
+      const badge =
+        sender === "admin"
+          ? `<span class="sender-tag">👤 Direct Team Reply</span>`
+          : sender === "bot"
+          ? `<span class="sender-tag">🤖 AI Assistant</span>`
+          : "";
+
+      const escalateHtml =
+        sender === "bot" && showEscalateBtn && !humanModeActive
+          ? `<br><button type="button" class="not-satisfied-btn" onclick="requestHumanSupport()">👤 Not satisfied? Chat with Human</button>`
+          : "";
+
+      d.innerHTML = `${badge}${text.replace(/</g, "&lt;")}${escalateHtml}<span class="wa-time">${getTimeNow()}</span>`;
+      log.appendChild(d);
+      log.scrollTop = log.scrollHeight;
+      return d;
+    }
+
+    function hasKannadaScript(str) {
+      return /[\u0C80-\u0CFF]/.test(str);
+    }
+
+    function askByRowId(id) {
+      const row = (APP_STATE.aiRows || []).find((r) => r.id === id);
+      if (!row) return;
+      const qText = row.question || row.title;
+      appendChatBubble(qText, "user", false);
+      if (CUSTOMER_SESSION) persistChatMessage(CUSTOMER_SESSION.id, "customer", qText);
+
+      appendChatBubble(row.answer, "bot", true);
+      if (CUSTOMER_SESSION) persistChatMessage(CUSTOMER_SESSION.id, "ai", row.answer);
+    }
+
+    function matchBestSavedRow(query) {
+      const isKn = hasKannadaScript(query) || currentLang === "kn";
+      const qLower = query.toLowerCase();
+      const rows = APP_STATE.aiRows || [];
+      const langRows = rows.filter((r) => (isKn ? r.lang === "kn" : r.lang === "en") || r.lang === "both");
+      const pool = langRows.length ? langRows : rows;
+
+      for (const r of pool) {
+        const hay = `${r.title} ${r.question} ${r.answer}`.toLowerCase();
+        const words = qLower.split(/\s+/).filter((w) => w.length > 2);
+        if (words.some((w) => hay.includes(w))) return r.answer;
+      }
+      return pool[0]?.answer || (isKn ? "ದಯವಿಟ್ಟು ಕೆಳಗಿನ ಬಟನ್ ಒತ್ತಿ ಅಥವಾ ನೇರವಾಗಿ ಮಾತನಾಡಿ." : "Tap a topic above or click Talk to Human.");
+    }
+
+    async function handleCustomerSend() {
+      const inp = document.getElementById("chatIn");
+      const q = inp.value.trim();
+      if (!q) return;
+      inp.value = "";
+
+      appendChatBubble(q, "user", false);
+      if (CUSTOMER_SESSION) {
+        await persistChatMessage(CUSTOMER_SESSION.id, "customer", q);
+      }
+
+      // If Human Chat is active, notify Admin & wait for human reply
+      if (humanModeActive) {
+        if (CUSTOMER_SESSION && KEYS.SUPABASE_URL && KEYS.SUPABASE_ANON_KEY) {
+          try {
+            await fetch(`${KEYS.SUPABASE_URL}/rest/v1/chat_sessions?id=eq.${encodeURIComponent(CUSTOMER_SESSION.id)}`, {
+              method: "PATCH",
+              headers: {
+                "Content-Type": "application/json",
+                apikey: KEYS.SUPABASE_ANON_KEY,
+                Authorization: `Bearer ${KEYS.SUPABASE_ANON_KEY}`
+              },
+              body: JSON.stringify({
+                needs_human: true,
+                unread_admin: 1,
+                updated_at: new Date().toISOString()
+              })
+            });
+          } catch {}
+        }
+        return;
+      }
+
+      const isKn = hasKannadaScript(q) || currentLang === "kn";
+      const geminiKey = getGeminiKey();
+
+      if (!geminiKey) {
+        const ans = matchBestSavedRow(q);
+        appendChatBubble(ans, "bot", true);
+        if (CUSTOMER_SESSION) await persistChatMessage(CUSTOMER_SESSION.id, "ai", ans);
+        return;
+      }
+
+      const thinking = appendChatBubble(isKn ? "ಉತ್ತರ ಸಿದ್ಧವಾಗುತ್ತಿದೆ..." : "Typing...", "bot", false);
+      const context = (APP_STATE.aiRows || [])
+        .map((r) => `Topic: ${r.title}\nQuestion: ${r.question}\nAnswer: ${r.answer}`)
+        .join("\n\n");
+      const langRule = isKn ? "Reply strictly in Kannada script." : "Reply strictly in English.";
+
+      try {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiKey)}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: `Answer strictly using saved info:\n${context}\n\n${langRule}\n\nQuestion: ${q}` }] }]
+            })
+          }
+        );
+        const data = await res.json();
+        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || matchBestSavedRow(q);
+        thinking.remove();
+        appendChatBubble(reply, "bot", true);
+        if (CUSTOMER_SESSION) await persistChatMessage(CUSTOMER_SESSION.id, "ai", reply);
+      } catch {
+        const fb = matchBestSavedRow(q);
+        thinking.remove();
+        appendChatBubble(fb, "bot", true);
+        if (CUSTOMER_SESSION) await persistChatMessage(CUSTOMER_SESSION.id, "ai", fb);
+      }
+    }
+
+    // Poll for Admin direct replies on Customer screen
+    async function pollCustomerMessages() {
+      if (!CUSTOMER_SESSION || !KEYS.SUPABASE_URL || !KEYS.SUPABASE_ANON_KEY) return;
+      try {
+        const res = await fetch(
+          `${KEYS.SUPABASE_URL}/rest/v1/chat_messages?session_id=eq.${encodeURIComponent(CUSTOMER_SESSION.id)}&id=gt.${lastRenderedMsgId}&order=id.asc`,
+          {
+            headers: {
+              apikey: KEYS.SUPABASE_ANON_KEY,
+              Authorization: `Bearer ${KEYS.SUPABASE_ANON_KEY}`
+            }
+          }
+        );
+        if (res.ok) {
+          const msgs = await res.json();
+          msgs.forEach((m) => {
+            lastRenderedMsgId = Math.max(lastRenderedMsgId, m.id);
+            if (m.sender === "admin") {
+              appendChatBubble(m.message, "admin", false);
+              playNotificationBeep();
+            }
+          });
+        }
+      } catch {}
+    }
+
+    // =========================================================
+    // ADMIN LIVE CHAT & NOTIFICATIONS
+    // =========================================================
+    async function checkAdminNotifications() {
+      if (!KEYS.SUPABASE_URL || !KEYS.SUPABASE_ANON_KEY) return;
+      try {
+        const res = await fetch(
+          `${KEYS.SUPABASE_URL}/rest/v1/chat_sessions?unread_admin=gt.0&select=id,unread_admin`,
+          {
+            headers: {
+              apikey: KEYS.SUPABASE_ANON_KEY,
+              Authorization: `Bearer ${KEYS.SUPABASE_ANON_KEY}`
+            }
+          }
+        );
+        if (res.ok) {
+          const rows = await res.json();
+          const count = Array.isArray(rows) ? rows.length : 0;
+          const b1 = document.getElementById("bottomAdminBadge");
+          const b2 = document.getElementById("adminChatTabBadge");
+          if (count > 0) {
+            b1.style.display = "inline-block";
+            b2.style.display = "inline-block";
+            b1.textContent = count;
+            b2.textContent = count;
+            if (count > lastKnownUnreadCount) playNotificationBeep();
+          } else {
+            b1.style.display = "none";
+            b2.style.display = "none";
+          }
+          lastKnownUnreadCount = count;
+        }
+      } catch {}
+    }
+
+    async function loadAdminChatSessions() {
+      const box = document.getElementById("adminSessionsList");
+      if (!KEYS.SUPABASE_URL || !KEYS.SUPABASE_ANON_KEY) {
+        box.innerHTML = "<p style='font-size:0.86rem; color:var(--muted);'>Add SUPABASE_URL &amp; SUPABASE_ANON_KEY in KEYS to enable Live Human Chat.</p>";
+        return;
+      }
+      try {
+        const res = await fetch(
+          `${KEYS.SUPABASE_URL}/rest/v1/chat_sessions?select=*&order=updated_at.desc&limit=25`,
+          {
+            headers: {
+              apikey: KEYS.SUPABASE_ANON_KEY,
+              Authorization: `Bearer ${KEYS.SUPABASE_ANON_KEY}`
+            }
+          }
+        );
+        const sessions = await res.json();
+        if (!Array.isArray(sessions) || !sessions.length) {
+          box.innerHTML = "<p style='font-size:0.86rem; color:var(--muted);'>No customer chat sessions yet.</p>";
+          return;
+        }
+        box.innerHTML = sessions
+          .map(
+            (s) => `
+            <div class="enq-item" style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <div>
+                <h4>${s.customer_name} (${s.customer_phone}) ${s.unread_admin > 0 ? '<span class="badge-dot">NEW</span>' : ""}</h4>
+                <p><strong>Location:</strong> ${s.customer_location} • ${s.needs_human ? "🟠 Human Requested" : "🤖 AI Chat"}</p>
+              </div>
+              <button type="button" class="btn btn-dark btn-sm" onclick="openAdminChatThread('${s.id}', '${(s.customer_name || "").replace(/'/g, "")}', '${s.customer_phone || ""}')">
+                Open Chat
+              </button>
+            </div>
+          `
+          )
+          .join("");
+      } catch {
+        box.innerHTML = "<p>Could not load chat sessions. Run the SQL setup in Supabase first.</p>";
+      }
+    }
+
+    async function openAdminChatThread(sessionId, custName, custPhone) {
+      selectedAdminSessionId = sessionId;
+      document.getElementById("adminActiveChatPane").style.display = "block";
+      document.getElementById("adminChatWithLabel").textContent = `Chatting with ${custName} (${custPhone})`;
+      const digits = String(custPhone).replace(/\D/g, "").slice(-10);
+      document.getElementById("adminChatWaLink").href = `https://wa.me/91${digits}`;
+
+      // Mark unread_admin = 0
+      try {
+        await fetch(`${KEYS.SUPABASE_URL}/rest/v1/chat_sessions?id=eq.${encodeURIComponent(sessionId)}`, {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: KEYS.SUPABASE_ANON_KEY,
+            Authorization: `Bearer ${KEYS.SUPABASE_ANON_KEY}`
+          },
+          body: JSON.stringify({ unread_admin: 0 })
+        });
+        checkAdminNotifications();
+      } catch {}
+
+      await refreshAdminChatMessages();
+    }
+
+    async function refreshAdminChatMessages() {
+      if (!selectedAdminSessionId || !KEYS.SUPABASE_URL || !KEYS.SUPABASE_ANON_KEY) return;
+      const box = document.getElementById("adminChatMessages");
+      try {
+        const res = await fetch(
+          `${KEYS.SUPABASE_URL}/rest/v1/chat_messages?session_id=eq.${encodeURIComponent(selectedAdminSessionId)}&order=id.asc`,
+          {
+            headers: {
+              apikey: KEYS.SUPABASE_ANON_KEY,
+              Authorization: `Bearer ${KEYS.SUPABASE_ANON_KEY}`
+            }
+          }
+        );
+        const msgs = await res.json();
+        box.innerHTML = (msgs || [])
+          .map((m) => {
+            const cls = m.sender === "admin" ? "user" : "bot";
+            const label = m.sender === "admin" ? "You (Admin)" : m.sender === "ai" ? "AI" : "Customer";
+            return `<div class="wa-msg ${cls}" style="font-size:0.9rem;"><span class="sender-tag">${label}</span>${m.message.replace(/</g, "&lt;")}</div>`;
+          })
+          .join("");
+        box.scrollTop = box.scrollHeight;
+      } catch {}
+    }
+
+    async function sendAdminReply() {
+      const inp = document.getElementById("adminReplyInput");
+      const text = inp.value.trim();
+      if (!text || !selectedAdminSessionId) return;
+      inp.value = "";
+      await persistChatMessage(selectedAdminSessionId, "admin", text);
+      await refreshAdminChatMessages();
+    }
+
+    // =========================================================
+    // STANDARD UI, GALLERY, RULES, ROLES & ENQUIRY FUNCTIONS
+    // =========================================================
     function renderLogos() {
       const topBox = document.getElementById("topLogoBox");
       const chatBox = document.getElementById("chatAvatarBox");
@@ -1226,25 +1668,18 @@
 
     function renderCustomerRules() {
       const box = document.getElementById("customerRulesList");
-      const rules = APP_STATE.companyRules || [];
-      box.innerHTML = rules
+      box.innerHTML = (APP_STATE.companyRules || [])
         .map((r) => {
           const heading = currentLang === "kn" ? (r.titleKn || r.titleEn) : (r.titleEn || r.titleKn);
           const bodyText = currentLang === "kn" ? (r.textKn || r.textEn) : (r.textEn || r.textKn);
-          return `
-            <div class="rule-box">
-              <h4>${heading}</h4>
-              <p>${bodyText}</p>
-            </div>
-          `;
+          return `<div class="rule-box"><h4>${heading}</h4><p>${bodyText}</p></div>`;
         })
         .join("");
     }
 
     function renderRoleContacts() {
       const box = document.getElementById("roleContactsList");
-      const list = APP_STATE.roleContacts || [];
-      box.innerHTML = list
+      box.innerHTML = (APP_STATE.roleContacts || [])
         .map((item) => {
           const digits = String(item.phone || "").replace(/\D/g, "");
           const waDigits = digits.length === 10 ? "91" + digits : digits;
@@ -1310,6 +1745,7 @@
     }
 
     function fillAdminInputs() {
+      document.getElementById("setGeminiKey").value = APP_STATE.geminiKey || "";
       document.getElementById("setCompName").value = APP_STATE.companyName;
       document.getElementById("setTagline").value = APP_STATE.tagline;
       document.getElementById("setWaNum").value = APP_STATE.whatsappPhone;
@@ -1354,196 +1790,115 @@
       renderLogos();
     }
 
-    // Admin Role Contacts CRUD
     function renderRoleAdminRows() {
-      const box = document.getElementById("roleRowsContainer");
-      box.innerHTML = (APP_STATE.roleContacts || [])
+      document.getElementById("roleRowsContainer").innerHTML = (APP_STATE.roleContacts || [])
         .map(
           (rc, idx) => `
           <div class="kb-row-card" data-role-id="${rc.id}">
-            <div class="kb-row-head">
-              <strong>Contact #${idx + 1}</strong>
+            <div class="kb-row-head"><strong>Contact #${idx + 1}</strong>
               <button type="button" class="btn btn-danger btn-sm" onclick="deleteRoleRow(${idx})">Remove</button>
             </div>
             <div class="grid-2">
-              <div class="field">
-                <label>Role (e.g. CEO, Engineer, Contractor)</label>
-                <input type="text" class="rc-role" value="${(rc.role || "").replace(/"/g, "&quot;")}" />
-              </div>
-              <div class="field">
-                <label>Contact Number</label>
-                <input type="text" class="rc-phone" value="${(rc.phone || "").replace(/"/g, "&quot;")}" />
-              </div>
+              <div class="field"><label>Role (CEO, Engineer, Contractor)</label><input type="text" class="rc-role" value="${(rc.role || "").replace(/"/g, "&quot;")}" /></div>
+              <div class="field"><label>Contact Number</label><input type="text" class="rc-phone" value="${(rc.phone || "").replace(/"/g, "&quot;")}" /></div>
             </div>
-            <div class="field" style="margin-bottom:0;">
-              <label>Person / Desk Name (Optional)</label>
-              <input type="text" class="rc-name" value="${(rc.name || "").replace(/"/g, "&quot;")}" />
-            </div>
+            <div class="field" style="margin-bottom:0;"><label>Name</label><input type="text" class="rc-name" value="${(rc.name || "").replace(/"/g, "&quot;")}" /></div>
           </div>
         `
         )
         .join("");
     }
-
-    function addRoleRow() {
-      APP_STATE.roleContacts.push({ id: "rc_" + Date.now(), role: "Engineer", name: "", phone: "" });
-      renderRoleAdminRows();
-    }
-
-    function deleteRoleRow(idx) {
-      APP_STATE.roleContacts.splice(idx, 1);
-      renderRoleAdminRows();
-    }
-
+    function addRoleRow() { APP_STATE.roleContacts.push({ id: "rc_" + Date.now(), role: "Engineer", name: "", phone: "" }); renderRoleAdminRows(); }
+    function deleteRoleRow(idx) { APP_STATE.roleContacts.splice(idx, 1); renderRoleAdminRows(); }
     function saveRoleRows() {
-      const cards = document.querySelectorAll("#roleRowsContainer .kb-row-card");
-      const nextList = [];
-      cards.forEach((c, i) => {
-        const id = c.getAttribute("data-role-id") || "rc_" + i;
-        const role = c.querySelector(".rc-role").value.trim();
-        const phone = c.querySelector(".rc-phone").value.trim();
-        const name = c.querySelector(".rc-name").value.trim();
-        if (role || phone || name) nextList.push({ id, role, name, phone });
+      const next = [];
+      document.querySelectorAll("#roleRowsContainer .kb-row-card").forEach((c, i) => {
+        next.push({
+          id: c.dataset.roleId || "rc_" + i,
+          role: c.querySelector(".rc-role").value.trim(),
+          phone: c.querySelector(".rc-phone").value.trim(),
+          name: c.querySelector(".rc-name").value.trim()
+        });
       });
-      APP_STATE.roleContacts = nextList;
+      APP_STATE.roleContacts = next;
       saveAllState("admRoleMsg");
     }
 
-    // Admin Buyer Guide / Purchase Info CRUD
     function renderRuleAdminRows() {
-      const box = document.getElementById("ruleRowsContainer");
-      box.innerHTML = (APP_STATE.companyRules || [])
+      document.getElementById("ruleRowsContainer").innerHTML = (APP_STATE.companyRules || [])
         .map(
           (rl, idx) => `
           <div class="kb-row-card" data-rule-id="${rl.id}">
-            <div class="kb-row-head">
-              <strong>Purchase Info #${idx + 1}</strong>
+            <div class="kb-row-head"><strong>Purchase Info #${idx + 1}</strong>
               <button type="button" class="btn btn-danger btn-sm" onclick="deleteRuleRow(${idx})">Remove</button>
             </div>
             <div class="grid-2">
-              <div class="field">
-                <label>Heading (English)</label>
-                <input type="text" class="rl-ten" value="${(rl.titleEn || "").replace(/"/g, "&quot;")}" />
-              </div>
-              <div class="field">
-                <label>ಶೀರ್ಷಿಕೆ (ಕನ್ನಡ)</label>
-                <input type="text" class="rl-tkn" value="${(rl.titleKn || "").replace(/"/g, "&quot;")}" />
-              </div>
+              <div class="field"><label>Heading (English)</label><input type="text" class="rl-ten" value="${(rl.titleEn || "").replace(/"/g, "&quot;")}" /></div>
+              <div class="field"><label>ಶೀರ್ಷಿಕೆ (ಕನ್ನಡ)</label><input type="text" class="rl-tkn" value="${(rl.titleKn || "").replace(/"/g, "&quot;")}" /></div>
             </div>
-            <div class="field">
-              <label>Details (English — Bold)</label>
-              <textarea class="rl-ben" rows="2">${rl.textEn || ""}</textarea>
-            </div>
-            <div class="field" style="margin-bottom:0;">
-              <label>ವಿವರಗಳು (ಕನ್ನಡ — ಬೋಲ್ಡ್ ಅಕ್ಷರಗಳಲ್ಲಿ)</label>
-              <textarea class="rl-bkn" rows="2">${rl.textKn || ""}</textarea>
-            </div>
+            <div class="field"><label>Details (English — Bold)</label><textarea class="rl-ben" rows="2">${rl.textEn || ""}</textarea></div>
+            <div class="field" style="margin-bottom:0;"><label>ವಿವರಗಳು (ಕನ್ನಡ — ಬೋಲ್ಡ್)</label><textarea class="rl-bkn" rows="2">${rl.textKn || ""}</textarea></div>
           </div>
         `
         )
         .join("");
     }
-
-    function addRuleRow() {
-      APP_STATE.companyRules.push({
-        id: "rl_" + Date.now(),
-        titleEn: "Purchase Info",
-        titleKn: "ಖರೀದಿ ಮಾಹಿತಿ",
-        textEn: "",
-        textKn: ""
-      });
-      renderRuleAdminRows();
-    }
-
-    function deleteRuleRow(idx) {
-      APP_STATE.companyRules.splice(idx, 1);
-      renderRuleAdminRows();
-    }
-
+    function addRuleRow() { APP_STATE.companyRules.push({ id: "rl_" + Date.now(), titleEn: "Purchase Info", titleKn: "ಖರೀದಿ ಮಾಹಿತಿ", textEn: "", textKn: "" }); renderRuleAdminRows(); }
+    function deleteRuleRow(idx) { APP_STATE.companyRules.splice(idx, 1); renderRuleAdminRows(); }
     function saveRuleRows() {
-      const cards = document.querySelectorAll("#ruleRowsContainer .kb-row-card");
-      const nextRules = [];
-      cards.forEach((c, i) => {
-        const id = c.getAttribute("data-rule-id") || "rl_" + i;
-        const titleEn = c.querySelector(".rl-ten").value.trim();
-        const titleKn = c.querySelector(".rl-tkn").value.trim();
-        const textEn = c.querySelector(".rl-ben").value.trim();
-        const textKn = c.querySelector(".rl-bkn").value.trim();
-        if (titleEn || titleKn || textEn || textKn) {
-          nextRules.push({ id, titleEn, titleKn, textEn, textKn });
-        }
+      const next = [];
+      document.querySelectorAll("#ruleRowsContainer .kb-row-card").forEach((c, i) => {
+        next.push({
+          id: c.dataset.ruleId || "rl_" + i,
+          titleEn: c.querySelector(".rl-ten").value.trim(),
+          titleKn: c.querySelector(".rl-tkn").value.trim(),
+          textEn: c.querySelector(".rl-ben").value.trim(),
+          textKn: c.querySelector(".rl-bkn").value.trim()
+        });
       });
-      APP_STATE.companyRules = nextRules;
+      APP_STATE.companyRules = next;
       saveAllState("admRuleMsg");
     }
 
-    // Admin AI Customizer CRUD
     function renderAiAdminRows() {
-      const container = document.getElementById("aiRowsContainer");
-      container.innerHTML = (APP_STATE.aiRows || [])
+      document.getElementById("aiRowsContainer").innerHTML = (APP_STATE.aiRows || [])
         .map(
           (row, idx) => `
           <div class="kb-row-card" data-row-id="${row.id}">
-            <div class="kb-row-head">
-              <strong>Row #${idx + 1}</strong>
+            <div class="kb-row-head"><strong>Row #${idx + 1}</strong>
               <button type="button" class="btn btn-danger btn-sm" onclick="deleteAiRow(${idx})">Remove</button>
             </div>
             <div class="grid-2">
-              <div class="field">
-                <label>Button Title</label>
-                <input type="text" class="ai-in-title" value="${(row.title || "").replace(/"/g, "&quot;")}" />
-              </div>
-              <div class="field">
-                <label>Language</label>
+              <div class="field"><label>Button Title</label><input type="text" class="ai-in-title" value="${(row.title || "").replace(/"/g, "&quot;")}" /></div>
+              <div class="field"><label>Language</label>
                 <select class="ai-in-lang">
                   <option value="en" ${row.lang === "en" ? "selected" : ""}>English</option>
-                  <option value="kn" ${row.lang === "kn" ? "selected" : ""}>ಕನ್ನಡ (Kannada)</option>
+                  <option value="kn" ${row.lang === "kn" ? "selected" : ""}>ಕನ್ನಡ</option>
                   <option value="both" ${row.lang === "both" ? "selected" : ""}>Both</option>
                 </select>
               </div>
             </div>
-            <div class="field">
-              <label>Question</label>
-              <input type="text" class="ai-in-q" value="${(row.question || "").replace(/"/g, "&quot;")}" />
-            </div>
-            <div class="field" style="margin-bottom:0;">
-              <label>Answer (Bold in AI Chat)</label>
-              <textarea class="ai-in-a" rows="3">${row.answer || ""}</textarea>
-            </div>
+            <div class="field"><label>Question</label><input type="text" class="ai-in-q" value="${(row.question || "").replace(/"/g, "&quot;")}" /></div>
+            <div class="field" style="margin-bottom:0;"><label>Answer</label><textarea class="ai-in-a" rows="3">${row.answer || ""}</textarea></div>
           </div>
         `
         )
         .join("");
     }
-
-    function addAiRow() {
-      APP_STATE.aiRows.push({
-        id: "row_" + Date.now(),
-        lang: currentLang,
-        title: currentLang === "kn" ? "🆕 ಹೊಸ ಮಾಹಿತಿ" : "🆕 New Info",
-        question: "",
-        answer: ""
-      });
-      renderAiAdminRows();
-    }
-
-    function deleteAiRow(idx) {
-      APP_STATE.aiRows.splice(idx, 1);
-      renderAiAdminRows();
-    }
-
+    function addAiRow() { APP_STATE.aiRows.push({ id: "row_" + Date.now(), lang: currentLang, title: "🆕 Info", question: "", answer: "" }); renderAiAdminRows(); }
+    function deleteAiRow(idx) { APP_STATE.aiRows.splice(idx, 1); renderAiAdminRows(); }
     function saveAiRows() {
-      const cards = document.querySelectorAll("#aiRowsContainer .kb-row-card");
-      const updated = [];
-      cards.forEach((c, i) => {
-        const id = c.getAttribute("data-row-id") || "row_" + i;
-        const title = c.querySelector(".ai-in-title").value.trim();
-        const lang = c.querySelector(".ai-in-lang").value;
-        const question = c.querySelector(".ai-in-q").value.trim();
-        const answer = c.querySelector(".ai-in-a").value.trim();
-        if (title || question || answer) updated.push({ id, lang, title: title || question, question, answer });
+      const next = [];
+      document.querySelectorAll("#aiRowsContainer .kb-row-card").forEach((c, i) => {
+        next.push({
+          id: c.dataset.rowId || "row_" + i,
+          title: c.querySelector(".ai-in-title").value.trim(),
+          lang: c.querySelector(".ai-in-lang").value,
+          question: c.querySelector(".ai-in-q").value.trim(),
+          answer: c.querySelector(".ai-in-a").value.trim()
+        });
       });
-      APP_STATE.aiRows = updated;
+      APP_STATE.aiRows = next;
       saveAllState("admAiMsg");
     }
 
@@ -1551,16 +1906,13 @@
       if (!KEYS.SUPABASE_URL || !KEYS.SUPABASE_ANON_KEY) return;
       try {
         const res = await fetch(`${KEYS.SUPABASE_URL}/rest/v1/${KEYS.SETTINGS_TABLE}?id=eq.main&select=data`, {
-          headers: {
-            apikey: KEYS.SUPABASE_ANON_KEY,
-            Authorization: `Bearer ${KEYS.SUPABASE_ANON_KEY}`
-          }
+          headers: { apikey: KEYS.SUPABASE_ANON_KEY, Authorization: `Bearer ${KEYS.SUPABASE_ANON_KEY}` }
         });
         if (res.ok) {
           const rows = await res.json();
           if (rows.length && rows[0].data) {
             APP_STATE = { ...DEFAULT_STATE, ...rows[0].data };
-            localStorage.setItem("nmb_app_state_v4", JSON.stringify(APP_STATE));
+            localStorage.setItem("nmb_app_state_v5", JSON.stringify(APP_STATE));
             renderAllUI();
           }
         }
@@ -1569,6 +1921,7 @@
 
     async function saveAllState(msgElementId = "admSaveMsg") {
       if (msgElementId === "admSaveMsg") {
+        APP_STATE.geminiKey = document.getElementById("setGeminiKey").value.trim();
         APP_STATE.companyName = document.getElementById("setCompName").value.trim() || APP_STATE.companyName;
         APP_STATE.tagline = document.getElementById("setTagline").value.trim();
         APP_STATE.whatsappPhone = document.getElementById("setWaNum").value.trim().replace(/\D/g, "") || APP_STATE.whatsappPhone;
@@ -1584,7 +1937,7 @@
         APP_STATE.adminPin = document.getElementById("setNewPin").value.trim() || APP_STATE.adminPin;
       }
 
-      localStorage.setItem("nmb_app_state_v4", JSON.stringify(APP_STATE));
+      localStorage.setItem("nmb_app_state_v5", JSON.stringify(APP_STATE));
       renderAllUI();
 
       const msgEl = document.getElementById(msgElementId);
@@ -1608,87 +1961,6 @@
       }
     }
 
-    // AI Chat Logic
-    function getTimeNow() {
-      return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-    }
-
-    function addBubble(text, who) {
-      const log = document.getElementById("chatLog");
-      const d = document.createElement("div");
-      d.className = `wa-msg ${who}`;
-      d.innerHTML = `${text.replace(/</g, "&lt;")}<span class="wa-time">${getTimeNow()}</span>`;
-      log.appendChild(d);
-      log.scrollTop = log.scrollHeight;
-      return d;
-    }
-
-    function hasKannadaScript(str) {
-      return /[\u0C80-\u0CFF]/.test(str);
-    }
-
-    function askByRowId(id) {
-      const row = (APP_STATE.aiRows || []).find((r) => r.id === id);
-      if (!row) return;
-      addBubble(row.question || row.title, "user");
-      addBubble(row.answer, "bot");
-    }
-
-    function matchBestSavedRow(query) {
-      const isKn = hasKannadaScript(query) || currentLang === "kn";
-      const qLower = query.toLowerCase();
-      const rows = APP_STATE.aiRows || [];
-      const langRows = rows.filter((r) => (isKn ? r.lang === "kn" : r.lang === "en") || r.lang === "both");
-      const pool = langRows.length ? langRows : rows;
-
-      for (const r of pool) {
-        const hay = `${r.title} ${r.question} ${r.answer}`.toLowerCase();
-        const words = qLower.split(/\s+/).filter((w) => w.length > 2);
-        if (words.some((w) => hay.includes(w))) return r.answer;
-      }
-      return pool[0]?.answer || (isKn ? "ದಯವಿಟ್ಟು ಪ್ರಶ್ನೆ ಬಟನ್ ಒತ್ತಿ." : "Please tap a topic button above.");
-    }
-
-    async function askBot() {
-      const inp = document.getElementById("chatIn");
-      const q = inp.value.trim();
-      if (!q) return;
-      addBubble(q, "user");
-      inp.value = "";
-
-      const isKn = hasKannadaScript(q) || currentLang === "kn";
-
-      if (!KEYS.GEMINI_API_KEY) {
-        addBubble(matchBestSavedRow(q), "bot");
-        return;
-      }
-
-      const thinking = addBubble(isKn ? "ಉತ್ತರ ಸಿದ್ಧವಾಗುತ್ತಿದೆ..." : "Typing...", "bot");
-      const context = (APP_STATE.aiRows || [])
-        .map((r) => `Topic: ${r.title}\nQuestion: ${r.question}\nAnswer: ${r.answer}`)
-        .join("\n\n");
-      const langRule = isKn ? "Reply strictly in Kannada script." : "Reply strictly in English.";
-
-      try {
-        const res = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(KEYS.GEMINI_API_KEY)}`,
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: `Answer strictly using saved info:\n${context}\n\n${langRule}\n\nQuestion: ${q}` }] }]
-            })
-          }
-        );
-        const data = await res.json();
-        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || matchBestSavedRow(q);
-        thinking.innerHTML = `${reply.replace(/</g, "&lt;")}<span class="wa-time">${getTimeNow()}</span>`;
-      } catch {
-        thinking.innerHTML = `${matchBestSavedRow(q).replace(/</g, "&lt;")}<span class="wa-time">${getTimeNow()}</span>`;
-      }
-    }
-
-    // Gallery
     function drawGallery(filter) {
       currentFilter = filter;
       const box = document.getElementById("galleryList");
@@ -1698,44 +1970,32 @@
           (item) => `
           <div class="g-card">
             <div class="g-media">
-              <img src="${item.src}" alt="${item.title}"
-                   onload="this.nextElementSibling.style.display='none'"
-                   onerror="this.style.display='none'" />
+              <img src="${item.src}" alt="${item.title}" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'" />
               <span style="padding:10px;">${item.title}</span>
             </div>
-            <div class="g-info">
-              <h3>${item.title}</h3>
-              <p>${item.sub}</p>
-            </div>
+            <div class="g-info"><h3>${item.title}</h3><p>${item.sub}</p></div>
           </div>
         `
         )
         .join("");
     }
-
     function setFilter(filter, btn) {
       btn.parentElement.querySelectorAll(".chip").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
       drawGallery(filter);
     }
-
     function renderAdminGalleryList() {
-      const container = document.getElementById("adminGalleryList");
-      container.innerHTML = APP_STATE.media
+      document.getElementById("adminGalleryList").innerHTML = APP_STATE.media
         .map(
           (m, idx) => `
           <div class="enq-item" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-            <div>
-              <h4>${m.title}</h4>
-              <p>${m.src}</p>
-            </div>
+            <div><h4>${m.title}</h4><p>${m.src}</p></div>
             <button type="button" class="btn btn-danger btn-sm" onclick="removeGalleryItem(${idx})">Delete</button>
           </div>
         `
         )
         .join("");
     }
-
     function addGalleryItem() {
       const type = document.getElementById("newGalType").value;
       const title = document.getElementById("newGalTitle").value.trim();
@@ -1743,18 +2003,10 @@
       const sub = document.getElementById("newGalSub").value.trim();
       if (!title || !src) return;
       APP_STATE.media.unshift({ type, title, src, sub });
-      document.getElementById("newGalTitle").value = "";
-      document.getElementById("newGalSrc").value = "";
-      document.getElementById("newGalSub").value = "";
       saveAllState("admSaveMsg");
     }
+    function removeGalleryItem(index) { APP_STATE.media.splice(index, 1); saveAllState("admSaveMsg"); }
 
-    function removeGalleryItem(index) {
-      APP_STATE.media.splice(index, 1);
-      saveAllState("admSaveMsg");
-    }
-
-    // Admin Auth & Tabs
     function unlockAdmin() {
       const entered = document.getElementById("adminPinInput").value.trim();
       const msg = document.getElementById("adminLockMsg");
@@ -1762,27 +2014,26 @@
         document.getElementById("adminLockCard").style.display = "none";
         document.getElementById("adminPanel").style.display = "block";
         msg.textContent = "";
+        loadAdminChatSessions();
       } else {
         msg.style.color = "#c0392b";
         msg.textContent = "Incorrect PIN. Try again.";
       }
     }
-
     function lockAdmin() {
       document.getElementById("adminPanel").style.display = "none";
       document.getElementById("adminLockCard").style.display = "block";
       document.getElementById("adminPinInput").value = "";
     }
-
     function switchAdminTab(paneId, btn) {
       document.querySelectorAll(".adm-pane").forEach((p) => (p.style.display = "none"));
       document.getElementById(paneId).style.display = "block";
       btn.parentElement.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
       btn.classList.add("active");
+      if (paneId === "adm-livechat") loadAdminChatSessions();
       if (paneId === "adm-orders") loadSupabaseEnquiries();
     }
 
-    // GPS Location Sender
     function captureCurrentLocation(openWhatsAppAfter) {
       const statusEl = document.getElementById("locStatusText");
       if (!navigator.geolocation) {
@@ -1807,9 +2058,7 @@
             window.open(`https://wa.me/${APP_STATE.whatsappPhone}?text=${txt}`, "_blank");
           }
         },
-        () => {
-          statusEl.textContent = "Location permission denied. Please enable GPS.";
-        },
+        () => { statusEl.textContent = "Location permission denied. Please enable GPS."; },
         { enableHighAccuracy: true, timeout: 10000 }
       );
     }
@@ -1853,7 +2102,6 @@
         st.textContent = "Enquiry submitted successfully!";
         document.getElementById("enquiryForm").reset();
         document.getElementById("cMapLink").value = "";
-        document.getElementById("locStatusText").textContent = "📍 Tap below to attach or share your live current location";
       } catch {
         st.style.color = "#c0392b";
         st.textContent = "Save failed. Check Supabase configuration or use Send WhatsApp.";
@@ -1869,10 +2117,7 @@
       box.innerHTML = "<p>Loading enquiries...</p>";
       try {
         const res = await fetch(`${KEYS.SUPABASE_URL}/rest/v1/${KEYS.ENQUIRY_TABLE}?select=*&order=id.desc&limit=30`, {
-          headers: {
-            apikey: KEYS.SUPABASE_ANON_KEY,
-            Authorization: `Bearer ${KEYS.SUPABASE_ANON_KEY}`
-          }
+          headers: { apikey: KEYS.SUPABASE_ANON_KEY, Authorization: `Bearer ${KEYS.SUPABASE_ANON_KEY}` }
         });
         const rows = await res.json();
         if (!Array.isArray(rows) || !rows.length) {
@@ -1892,7 +2137,7 @@
           )
           .join("");
       } catch {
-        box.innerHTML = "<p>Could not load enquiries. Check Supabase table SELECT policy.</p>";
+        box.innerHTML = "<p>Could not load enquiries.</p>";
       }
     }
 
@@ -1911,9 +2156,19 @@
       window.open(`https://wa.me/${APP_STATE.whatsappPhone}?text=${txt}`, "_blank");
     }
 
+    // Background polling every 5 seconds for live human chat & admin badge alerts
+    setInterval(() => {
+      pollCustomerMessages();
+      checkAdminNotifications();
+      if (selectedAdminSessionId && document.getElementById("adminPanel").style.display === "block") {
+        refreshAdminChatMessages();
+      }
+    }, 5000);
+
     renderAllUI();
     setAppLanguage("en");
     syncSettingsFromCloud();
+    if (CUSTOMER_SESSION) showActiveCustomerChat();
   </script>
 </body>
 </html>
