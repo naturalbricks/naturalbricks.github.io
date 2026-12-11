@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#5b2214" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>Natural Mud Bricks &amp; Hollow Block</title>
   <style>
     :root {
@@ -123,7 +122,7 @@
     }
 
     .container {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
     }
 
@@ -161,6 +160,22 @@
       font-size: 0.86rem;
       color: var(--muted);
       margin-bottom: 14px;
+    }
+
+    /* Required Gate Before Chat Starts */
+    .gate-card {
+      background: #ffffff;
+      border: 2px solid var(--wa-header);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 12px 26px rgba(7, 94, 84, 0.12);
+    }
+
+    .gate-card h2 {
+      color: var(--wa-header);
+      font-size: 1.2rem;
+      font-weight: 900;
+      margin-bottom: 6px;
     }
 
     /* WhatsApp Style Chat */
@@ -250,7 +265,7 @@
     .wa-chat-body {
       height: calc(100dvh - 335px);
       min-height: 260px;
-      max-height: 440px;
+      max-height: 450px;
       overflow-y: auto;
       padding: 14px 12px;
       display: flex;
@@ -352,7 +367,57 @@
       flex-shrink: 0;
     }
 
-    /* Gallery, Rules & Forms */
+    /* Full-Page WhatsApp Screen for Admin Live Chat */
+    .fullpage-wa-chat {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1.5px solid #cbd5d0;
+      background: var(--wa-bg);
+      display: flex;
+      flex-direction: column;
+      height: calc(100dvh - 185px);
+      min-height: 390px;
+    }
+
+    .fullpage-wa-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background-color: #efeae2;
+      background-image: radial-gradient(rgba(7, 94, 84, 0.08) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
+    .session-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 8px 10px;
+      background: #e3ddd4;
+      border-bottom: 1px solid #d4cdc3;
+    }
+
+    .sess-chip {
+      border: 1.5px solid var(--wa-header);
+      background: #fff;
+      color: #111b21;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .sess-chip.active {
+      background: var(--wa-header);
+      color: #fff;
+    }
+
+    /* Common Styles */
     .filter-bar,
     .admin-tabs {
       display: flex;
@@ -476,7 +541,7 @@
       cursor: pointer;
       text-decoration: none;
     }
-    .btn-sm { padding: 8px 12px; font-size: 0.82rem; border-radius: 9px; }
+    .btn-sm { padding: 7px 11px; font-size: 0.8rem; border-radius: 9px; }
     .btn-accent { background: var(--accent); color: #fff; }
     .btn-dark { background: var(--accent-dark); color: #fff; }
     .btn-wa { background: var(--wa); color: #fff; }
@@ -505,7 +570,6 @@
       text-decoration: none;
       color: #fff;
       background: var(--accent-dark);
-      box-shadow: 0 3px 8px rgba(34, 23, 19, 0.14);
     }
 
     .loc-share-card {
@@ -534,19 +598,6 @@
       padding: 1px 6px;
       border-radius: 999px;
       margin-left: 3px;
-    }
-
-    .admin-chat-box {
-      height: 240px;
-      overflow-y: auto;
-      background: #efeae2;
-      border: 1.5px solid var(--line);
-      border-radius: 12px;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin: 10px 0;
     }
 
     /* Horizontal Scroll Bottom Navigation */
@@ -620,15 +671,35 @@
   <main class="screen-viewport" id="mainViewport">
     <div class="container">
 
-      <!-- 1. IN-CHAT WELCOME + AI ASSISTANT & DIRECT HUMAN CHAT -->
+      <!-- 1. AI ASSISTANT & DIRECT HUMAN CHAT (STARTS ONLY AFTER NAME, MOBILE & LOCATION) -->
       <section id="scr-ai" class="tab-screen active">
-        <div class="wa-shell">
+        <div class="gate-card" id="chatStartGate">
+          <h2 id="gateHeading">Start Chat</h2>
+          <p class="sec-sub" id="gateSubText">Enter your Name, Mobile Number, and Location to start chatting.</p>
+          <form onsubmit="beginChatSession(event)">
+            <div class="field">
+              <label for="reqName">Name *</label>
+              <input type="text" id="reqName" required placeholder="Your name" />
+            </div>
+            <div class="field">
+              <label for="reqPhone">Mobile Number *</label>
+              <input type="tel" id="reqPhone" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" />
+            </div>
+            <div class="field">
+              <label for="reqLocation">Location *</label>
+              <input type="text" id="reqLocation" required placeholder="Village / City / Area" />
+            </div>
+            <button type="submit" class="btn btn-wa" style="width:100%;">Start Chat</button>
+          </form>
+        </div>
+
+        <div class="wa-shell" id="chatActiveBox" style="display:none;">
           <div class="wa-top">
             <div class="wa-top-left">
               <div class="wa-avatar" id="chatAvatarBox">🧱</div>
               <div>
                 <div style="font-size:1.02rem; font-weight:900;" id="chatHeaderTitle">Natural Mud Bricks &amp; Hollow Block</div>
-                <div style="font-size:0.75rem; color:#b9f6ca; font-weight:700;" id="chatOnlineSub">● Online • AI &amp; Direct Team Chat</div>
+                <div style="font-size:0.75rem; color:#b9f6ca; font-weight:700;" id="chatOnlineSub">● Online</div>
               </div>
             </div>
             <button type="button" class="human-pill" id="humanSwitchBtn" onclick="requestHumanSupport()">
@@ -641,7 +712,7 @@
           <div class="wa-chat-body" id="chatLog"></div>
 
           <div class="wa-footer">
-            <input type="text" id="chatIn" placeholder="Type your name, mobile, location & question..." onkeydown="if(event.key==='Enter') handleCustomerSend()" />
+            <input type="text" id="chatIn" placeholder="Type your message..." onkeydown="if(event.key==='Enter') handleCustomerSend()" />
             <button type="button" class="wa-send-btn" onclick="handleCustomerSend()">➤</button>
           </div>
         </div>
@@ -661,7 +732,7 @@
         </div>
       </section>
 
-      <!-- 3. ENQUIRY SCREEN (ONLY INTERLOCK MUD BRICK & CONSTRUCTION) -->
+      <!-- 3. ENQUIRY SCREEN -->
       <section id="scr-enquiry" class="tab-screen">
         <div class="card">
           <h2 class="sec-title">Enquiry Form</h2>
@@ -740,7 +811,7 @@
         </div>
       </section>
 
-      <!-- 5. COMPANY PROFILE & SOCIAL MEDIA BUTTONS -->
+      <!-- 5. COMPANY PROFILE -->
       <section id="scr-company" class="tab-screen">
         <div class="card">
           <h2 class="sec-title">Company Profile, GST &amp; Bank Details</h2>
@@ -761,7 +832,7 @@
         </div>
       </section>
 
-      <!-- 6. CONTACT TEAM & SOCIAL LINKS -->
+      <!-- 6. CONTACT TEAM -->
       <section id="scr-contact" class="tab-screen">
         <div class="card">
           <h2 class="sec-title">Contact Team &amp; Direct Support</h2>
@@ -769,34 +840,33 @@
           <div id="roleContactsList"></div>
 
           <div style="margin-top:16px; border-top:1.5px solid var(--line); padding-top:12px;">
-            <strong style="font-size:0.92rem; color:var(--accent-dark);">Follow Our Construction &amp; Bricks Pages:</strong>
+            <strong style="font-size:0.92rem; color:var(--accent-dark);">Social Media Links:</strong>
             <div class="social-row" id="contactSocialLinks"></div>
           </div>
         </div>
       </section>
 
-      <!-- 7. ADMIN DASHBOARD -->
+      <!-- 7. ADMIN DASHBOARD (PASSWORD ONLY, NO DEFAULT PASSWORD SHOWN, LOGIN BUTTON, FULL-PAGE WHATSAPP LIVE CHAT) -->
       <section id="scr-admin" class="tab-screen">
         <div class="card" id="adminLockCard">
-          <h2 class="sec-title">Admin Dashboard Login</h2>
-          <p class="sec-sub">Enter Admin PIN to enable browser notifications, manage Live Human Chat, Social Media links &amp; settings.</p>
-          <div class="field">
-            <label for="adminPinInput">Admin PIN (Default: 1234)</label>
-            <input type="password" id="adminPinInput" placeholder="Enter PIN" onkeydown="if(event.key==='Enter') unlockAdmin()" />
+          <h2 class="sec-title">Admin</h2>
+          <div class="field" style="margin-top:12px;">
+            <label for="adminPinInput">Password</label>
+            <input type="password" id="adminPinInput" placeholder="Enter password" onkeydown="if(event.key==='Enter') unlockAdmin()" />
           </div>
-          <button type="button" class="btn btn-dark" style="width:100%;" onclick="unlockAdmin()">Unlock Admin Panel</button>
+          <button type="button" class="btn btn-dark" style="width:100%;" onclick="unlockAdmin()">Login</button>
           <div class="feedback" id="adminLockMsg"></div>
         </div>
 
         <div id="adminPanel" style="display:none;">
-          <div class="card">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
-              <h2 class="sec-title" style="margin:0;">Admin Dashboard</h2>
+          <div class="card" style="padding:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+              <h2 class="sec-title" style="margin:0;">Admin</h2>
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
                 <button type="button" class="btn btn-wa btn-sm" id="notifPermBtn" onclick="requestBrowserNotificationPermission()">
-                  🔔 Enable Notifications
+                  🔔 Notifications
                 </button>
-                <button type="button" class="btn btn-danger btn-sm" onclick="lockAdmin()">Lock</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="lockAdmin()">Logout</button>
               </div>
             </div>
 
@@ -805,32 +875,42 @@
                 💬 Live Chat <span class="badge-dot" id="adminChatTabBadge" style="display:none;">0</span>
               </button>
               <button type="button" class="chip" onclick="switchAdminTab('adm-orders', this)">Enquiries</button>
-              <button type="button" class="chip" onclick="switchAdminTab('adm-company', this)">Company &amp; Gemini Key</button>
-              <button type="button" class="chip" onclick="switchAdminTab('adm-socials', this)">Social Media Links</button>
+              <button type="button" class="chip" onclick="switchAdminTab('adm-company', this)">Company &amp; AI Key</button>
+              <button type="button" class="chip" onclick="switchAdminTab('adm-socials', this)">Social Links</button>
               <button type="button" class="chip" onclick="switchAdminTab('adm-roles', this)">Role Contacts</button>
               <button type="button" class="chip" onclick="switchAdminTab('adm-rules', this)">Buyer Guide</button>
               <button type="button" class="chip" onclick="switchAdminTab('adm-ai', this)">AI Customizer</button>
               <button type="button" class="chip" onclick="switchAdminTab('adm-gallery', this)">Gallery</button>
             </div>
 
-            <!-- Sub-tab 1: LIVE HUMAN CHAT -->
+            <!-- Sub-tab 1: FULL-PAGE WHATSAPP STYLE LIVE CHAT -->
             <div id="adm-livechat" class="adm-pane">
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
-                <strong>Customer Live Chats</strong>
-                <button type="button" class="btn btn-dark btn-sm" onclick="loadAdminChatSessions()">↻ Refresh Chats</button>
-              </div>
-
-              <div id="adminSessionsList"></div>
-
-              <div id="adminActiveChatPane" style="display:none; margin-top:14px; border-top:2px solid var(--line); padding-top:12px;">
-                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
-                  <strong id="adminChatWithLabel" style="color:var(--accent-dark);">Chatting with Customer</strong>
-                  <a id="adminChatWaLink" href="#" target="_blank" class="btn btn-wa btn-sm">Open in WhatsApp</a>
+              <div class="fullpage-wa-chat">
+                <div class="wa-top">
+                  <div class="wa-top-left">
+                    <div class="wa-avatar">👤</div>
+                    <div>
+                      <div style="font-size:1.02rem; font-weight:900;" id="adminLiveChatHeader">Live Customer Chat</div>
+                      <div style="font-size:0.74rem; color:#b9f6ca; font-weight:700;" id="adminLiveChatSub">Select a customer below</div>
+                    </div>
+                  </div>
+                  <div style="display:flex; gap:6px;">
+                    <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.2); color:#fff;" onclick="loadAdminChatSessions()">↻</button>
+                    <a id="adminChatWaLink" href="#" target="_blank" class="btn btn-wa btn-sm">WhatsApp</a>
+                  </div>
                 </div>
-                <div class="admin-chat-box" id="adminChatMessages"></div>
-                <div style="display:flex; gap:8px;">
-                  <input type="text" id="adminReplyInput" placeholder="Type direct reply to customer..." onkeydown="if(event.key==='Enter') sendAdminReply()" />
-                  <button type="button" class="btn btn-accent" onclick="sendAdminReply()">Send</button>
+
+                <div class="session-strip" id="adminSessionsStrip">
+                  <span style="font-size:0.82rem; font-weight:700;">Loading chats...</span>
+                </div>
+
+                <div class="fullpage-wa-body" id="adminChatMessages">
+                  <div class="wa-msg bot">Select a customer chat above to view and reply in real time.<span class="wa-time">Now</span></div>
+                </div>
+
+                <div class="wa-footer">
+                  <input type="text" id="adminReplyInput" placeholder="Type reply..." onkeydown="if(event.key==='Enter') sendAdminReply()" />
+                  <button type="button" class="wa-send-btn" onclick="sendAdminReply()">➤</button>
                 </div>
               </div>
             </div>
@@ -846,7 +926,7 @@
             <!-- Sub-tab 3: Company, Logo, Gemini Key, GST & Bank -->
             <div id="adm-company" class="adm-pane" style="display:none;">
               <div class="field">
-                <label>Gemini AI API Key (From Google AI Studio)</label>
+                <label>Gemini AI API Key</label>
                 <input type="password" id="setGeminiKey" placeholder="AIzaSy..." />
               </div>
 
@@ -897,7 +977,7 @@
                   <input type="text" id="setGst" />
                 </div>
                 <div class="field">
-                  <label>Change Admin PIN</label>
+                  <label>Admin Password</label>
                   <input type="text" id="setNewPin" />
                 </div>
               </div>
@@ -913,14 +993,13 @@
               </div>
 
               <button type="button" class="btn btn-accent" style="width:100%;" onclick="saveAllState('admSaveMsg')">
-                Save Company &amp; Gemini Settings
+                Save Settings
               </button>
               <div class="feedback" id="admSaveMsg"></div>
             </div>
 
-            <!-- Sub-tab 4: MULTIPLE CUSTOM SOCIAL MEDIA LINKS (TITLE + LINK BUTTON) -->
+            <!-- Sub-tab 4: Social Links -->
             <div id="adm-socials" class="adm-pane" style="display:none;">
-              <p class="sec-sub">Add multiple Facebook, Instagram, YouTube pages (e.g. Mud Bricks Page, Construction Page) with custom Title &amp; Link.</p>
               <div id="socialRowsContainer"></div>
               <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:8px;">
                 <button type="button" class="btn btn-dark" style="flex:1;" onclick="addSocialRow()">+ Add Social Link</button>
@@ -996,7 +1075,7 @@
     </div>
   </main>
 
-  <!-- LEFT-RIGHT SCROLLABLE BOTTOM NAVIGATION BAR -->
+  <!-- HORIZONTAL SCROLLABLE BOTTOM NAVIGATION -->
   <nav class="bottom-nav">
     <button type="button" class="nav-item active" onclick="openTab('scr-ai', this)">
       <span class="nav-ico">💬</span>
@@ -1053,9 +1132,8 @@
       socialLinks: [
         { id: "sl1", platform: "WhatsApp", title: "WhatsApp Direct", url: "https://wa.me/919999999999" },
         { id: "sl2", platform: "Instagram", title: "Mud Bricks Instagram", url: "https://instagram.com/" },
-        { id: "sl3", platform: "Instagram", title: "Construction Instagram", url: "https://instagram.com/" },
-        { id: "sl4", platform: "Facebook", title: "Construction Facebook", url: "https://facebook.com/" },
-        { id: "sl5", platform: "YouTube", title: "Construction YouTube", url: "https://youtube.com/" }
+        { id: "sl3", platform: "Facebook", title: "Construction Facebook", url: "https://facebook.com/" },
+        { id: "sl4", platform: "YouTube", title: "Construction YouTube", url: "https://youtube.com/" }
       ],
       roleContacts: [
         { id: "rc1", role: "CEO", name: "Managing Director", phone: "919999999999" },
@@ -1138,21 +1216,15 @@
       media: [
         { type: "projects", title: "Project 01 — Courtyard Residence", sub: "Completed mud brick residential wall", src: "assets/images/image_b33e7a.jpg" },
         { type: "gallery", title: "Gallery 01 — Interlock Bricks", sub: "Uniform compressed mud interlock blocks", src: "assets/images/image_b345da.jpg" },
-        { type: "projects", title: "Project 02 — Compound Wall", sub: "Natural mud block boundary wall", src: "assets/images/project2.jpg" }
+        { type="projects", title: "Project 02 — Compound Wall", sub: "Natural mud block boundary wall", src: "assets/images/project2.jpg" }
       ]
     };
 
-    let APP_STATE = JSON.parse(localStorage.getItem("nmb_app_state_v6")) || structuredClone(DEFAULT_STATE);
+    let APP_STATE = JSON.parse(localStorage.getItem("nmb_app_state_v7")) || structuredClone(DEFAULT_STATE);
     let currentLang = "en";
     let currentFilter = "all";
 
-    let CUSTOMER_SESSION = JSON.parse(localStorage.getItem("nmb_chat_v6")) || {
-      id: "chat_" + Date.now(),
-      name: "",
-      phone: "",
-      location: "",
-      savedToDb: false
-    };
+    let ACTIVE_LEAD = JSON.parse(localStorage.getItem("nmb_lead_v7")) || null;
     let humanModeActive = false;
     let lastRenderedMsgId = 0;
     let selectedAdminSessionId = null;
@@ -1163,25 +1235,17 @@
       return (KEYS.GEMINI_API_KEY || APP_STATE.geminiKey || "").trim();
     }
 
-    // Browser Notification Permission & Trigger
     async function requestBrowserNotificationPermission() {
       const btn = document.getElementById("notifPermBtn");
-      if (!("Notification" in window)) {
-        if (btn) btn.textContent = "Notifications Unsupported";
-        return;
-      }
+      if (!("Notification" in window)) return;
       const perm = await Notification.requestPermission();
-      if (btn) {
-        btn.textContent = perm === "granted" ? "🔔 Notifications ON" : "🔕 Enable Notifications";
-      }
+      if (btn) btn.textContent = perm === "granted" ? "🔔 Notifications ON" : "🔔 Notifications";
     }
 
     function sendBrowserNotification(title, body) {
       playNotificationBeep();
       if ("Notification" in window && Notification.permission === "granted") {
-        try {
-          new Notification(title, { body });
-        } catch {}
+        try { new Notification(title, { body }); } catch {}
       }
     }
 
@@ -1224,94 +1288,40 @@
       document.getElementById("bnCont").textContent = lang === "kn" ? "ಸಂಪರ್ಕ" : "Contact";
       document.getElementById("bnAdm").textContent = lang === "kn" ? "ಅಡ್ಮಿನ್" : "Admin";
 
-      document.getElementById("chatIn").placeholder =
+      document.getElementById("gateHeading").textContent = lang === "kn" ? "ಚಾಟ್ ಆರಂಭಿಸಿ" : "Start Chat";
+      document.getElementById("gateSubText").textContent =
         lang === "kn"
-          ? "ನಿಮ್ಮ ಹೆಸರು, ಮೊಬೈಲ್ ನಂಬರ್, ಸ್ಥಳ ಮತ್ತು ಪ್ರಶ್ನೆಯನ್ನು ಟೈಪ್ ಮಾಡಿ..."
-          : "Enter your mobile number, location & question...";
+          ? "ಚಾಟ್ ಪ್ರಾರಂಭಿಸಲು ನಿಮ್ಮ ಹೆಸರು, ಮೊಬೈಲ್ ನಂಬರ್ ಮತ್ತು ಸ್ಥಳವನ್ನು ನಮೂದಿಸಿ."
+          : "Enter your Name, Mobile Number, and Location to start chatting.";
+
+      document.getElementById("chatIn").placeholder =
+        lang === "kn" ? "ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಇಲ್ಲಿ ಟೈಪ್ ಮಾಡಿ..." : "Type your message...";
 
       renderPromptChips();
       renderCustomerRules();
-      showInChatWelcome();
+      if (ACTIVE_LEAD) renderChatWelcome();
     }
 
-    // Lovely In-Chat Welcome asking Mobile Number, Location & What Info They Need
-    function showInChatWelcome() {
-      const log = document.getElementById("chatLog");
-      log.innerHTML = "";
-      const msg =
-        currentLang === "kn"
-          ? "ನಮಸ್ಕಾರ! 🙏 Natural Mud Bricks & Hollow Block ವತಿಯಿಂದ ನಿಮಗೆ ಆತ್ಮೀಯ ಸ್ವಾಗತ.\n\nದಯವಿಟ್ಟು ನಿಮ್ಮ ಮೊಬೈಲ್ ನಂಬರ್ ಹಾಕಿ, ನಿಮ್ಮ ಸ್ಥಳ ಹಾಕಿ — ನಿಮಗೆ ಯಾವ ಮಾಹಿತಿ ಬೇಕು ಎಂದು ಪ್ರೀತಿಯಿಂದ ತಿಳಿಸಿ! 😊"
-          : "Welcome to Natural Mud Bricks & Hollow Block! 🙏\n\nPlease enter your Mobile Number, enter your Location, and let us know what information you would love to get today! 😊";
-      appendChatBubble(msg, "bot", false);
-    }
+    // Start Chat ONLY after Name, Mobile Number, and Location are filled
+    async function beginChatSession(e) {
+      e.preventDefault();
+      const name = document.getElementById("reqName").value.trim();
+      const phone = document.getElementById("reqPhone").value.trim();
+      const location = document.getElementById("reqLocation").value.trim();
 
-    function extractAndSaveCustomerLead(text) {
-      const phoneMatch = text.match(/(\+91[\s-]?)?[6-9]\d{9}/);
-      if (phoneMatch) {
-        CUSTOMER_SESSION.phone = phoneMatch[0].replace(/\D/g, "").slice(-10);
-      }
-      if (!CUSTOMER_SESSION.name && text.length < 60 && !phoneMatch) {
-        CUSTOMER_SESSION.name = text;
-      } else if (!CUSTOMER_SESSION.location && text.length > 2) {
-        CUSTOMER_SESSION.location = text;
-      }
-      localStorage.setItem("nmb_chat_v6", JSON.stringify(CUSTOMER_SESSION));
+      ACTIVE_LEAD = {
+        id: "chat_" + phone + "_" + Date.now(),
+        name,
+        phone,
+        location
+      };
+      localStorage.setItem("nmb_lead_v7", JSON.stringify(ACTIVE_LEAD));
 
-      if (KEYS.SUPABASE_URL && KEYS.SUPABASE_ANON_KEY) {
-        fetch(`${KEYS.SUPABASE_URL}/rest/v1/chat_sessions`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            apikey: KEYS.SUPABASE_ANON_KEY,
-            Authorization: `Bearer ${KEYS.SUPABASE_ANON_KEY}`,
-            Prefer: "resolution=merge-duplicates"
-          },
-          body: JSON.stringify({
-            id: CUSTOMER_SESSION.id,
-            customer_name: CUSTOMER_SESSION.name || "Chat Visitor",
-            customer_phone: CUSTOMER_SESSION.phone || "Not shared yet",
-            customer_location: CUSTOMER_SESSION.location || text.slice(0, 80),
-            needs_human: humanModeActive,
-            unread_admin: humanModeActive ? 1 : 0,
-            updated_at: new Date().toISOString()
-          })
-        }).catch(() => {});
+      document.getElementById("cName").value = name;
+      document.getElementById("cPhone").value = phone;
+      document.getElementById("cPlace").value = location;
 
-        if (CUSTOMER_SESSION.phone && !CUSTOMER_SESSION.savedToDb) {
-          CUSTOMER_SESSION.savedToDb = true;
-          localStorage.setItem("nmb_chat_v6", JSON.stringify(CUSTOMER_SESSION));
-          fetch(`${KEYS.SUPABASE_URL}/rest/v1/${KEYS.ENQUIRY_TABLE}`, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              apikey: KEYS.SUPABASE_ANON_KEY,
-              Authorization: `Bearer ${KEYS.SUPABASE_ANON_KEY}`,
-              Prefer: "return=minimal"
-            },
-            body: JSON.stringify({
-              name: CUSTOMER_SESSION.name || "Chat Customer",
-              phone: CUSTOMER_SESSION.phone,
-              location: CUSTOMER_SESSION.location || "-",
-              message: `[AI Chat Lead] ${text}`
-            })
-          }).catch(() => {});
-        }
-      }
-    }
-
-    async function requestHumanSupport() {
-      humanModeActive = true;
-      const pill = document.getElementById("humanSwitchBtn");
-      pill.classList.add("active-human");
-      pill.textContent = "🟢 Human Chat Active";
-      document.getElementById("chatOnlineSub").textContent = "● Connected to Direct Human Support";
-
-      const notice =
-        currentLang === "kn"
-          ? "ನಿಮ್ಮ ಚಾಟ್ ಅನ್ನು ನೇರವಾಗಿ ನಮ್ಮ ತಂಡಕ್ಕೆ (Admin) ಕಳುಹಿಸಲಾಗಿದೆ. ದಯವಿಟ್ಟು ನಿಮ್ಮ ಸಂದೇಶ ಕಳುಹಿಸಿ — ತಕ್ಷಣ ಉತ್ತರ ನೀಡುತ್ತೇವೆ."
-          : "You are now connected to direct human support! Send your message below and our team will reply right here.";
-
-      appendChatBubble(notice, "admin", false);
+      showChatWindow();
 
       if (KEYS.SUPABASE_URL && KEYS.SUPABASE_ANON_KEY) {
         try {
@@ -1324,16 +1334,78 @@
               Prefer: "resolution=merge-duplicates"
             },
             body: JSON.stringify({
-              id: CUSTOMER_SESSION.id,
-              customer_name: CUSTOMER_SESSION.name || "Chat Customer",
-              customer_phone: CUSTOMER_SESSION.phone || "Pending",
-              customer_location: CUSTOMER_SESSION.location || "-",
-              needs_human: true,
-              unread_admin: 1,
+              id: ACTIVE_LEAD.id,
+              customer_name: name,
+              customer_phone: phone,
+              customer_location: location,
+              needs_human: false,
+              unread_admin: 0,
               updated_at: new Date().toISOString()
             })
           });
-          await persistChatMessage(CUSTOMER_SESSION.id, "customer", "🔔 [Customer requested Direct Human Chat]");
+
+          await fetch(`${KEYS.SUPABASE_URL}/rest/v1/${KEYS.ENQUIRY_TABLE}`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              apikey: KEYS.SUPABASE_ANON_KEY,
+              Authorization: `Bearer ${KEYS.SUPABASE_ANON_KEY}`,
+              Prefer: "return=minimal"
+            },
+            body: JSON.stringify({
+              name,
+              phone,
+              location,
+              message: "[Chat Started] Customer details recorded"
+            })
+          });
+        } catch {}
+      }
+    }
+
+    function showChatWindow() {
+      if (!ACTIVE_LEAD) return;
+      document.getElementById("chatStartGate").style.display = "none";
+      document.getElementById("chatActiveBox").style.display = "block";
+      renderChatWelcome();
+      pollCustomerMessages();
+    }
+
+    function renderChatWelcome() {
+      const log = document.getElementById("chatLog");
+      const text =
+        currentLang === "kn"
+          ? "ನಮಸ್ಕಾರ! Natural Mud Bricks & Hollow Block ವತಿಯಿಂದ ಸ್ವಾಗತ. 🙏\nನಿಮಗೆ ಹೇಗೆ ಸಹಾಯ ಮಾಡಲಿ? (ಇಟ್ಟಿಗೆ ಅಳತೆ, ದರ, ಸಾಗಣೆ ಅಥವಾ ಕಟ್ಟಡ ವಿವರಗಳ ಕುರಿತು ಕೇಳಬಹುದು.)"
+          : "Welcome to Natural Mud Bricks & Hollow Block! 🙏\nHow can I help you? (Ask about brick sizes, pricing, transport, or construction details.)";
+      log.innerHTML = `<div class="wa-msg bot"><span class="sender-tag">🤖 AI Assistant</span>${text}<span class="wa-time">${getTimeNow()}</span></div>`;
+    }
+
+    async function requestHumanSupport() {
+      if (!ACTIVE_LEAD) return;
+      humanModeActive = true;
+      const pill = document.getElementById("humanSwitchBtn");
+      pill.classList.add("active-human");
+      pill.textContent = "🟢 Human Chat Active";
+
+      const notice =
+        currentLang === "kn"
+          ? "ನೇರ ಮಾತುಕತೆಗಾಗಿ ನಿಮ್ಮ ಮನವಿಯನ್ನು ಕಳುಹಿಸಲಾಗಿದೆ. ದಯವಿಟ್ಟು ನಿಮ್ಮ ಸಂದೇಶ ಬರೆಯಿರಿ."
+          : "Connected to human support. Please type your message below.";
+
+      appendChatBubble(notice, "admin", false);
+
+      if (KEYS.SUPABASE_URL && KEYS.SUPABASE_ANON_KEY) {
+        try {
+          await fetch(`${KEYS.SUPABASE_URL}/rest/v1/chat_sessions?id=eq.${encodeURIComponent(ACTIVE_LEAD.id)}`, {
+            method: "PATCH",
+            headers: {
+              "Content-Type": "application/json",
+              apikey: KEYS.SUPABASE_ANON_KEY,
+              Authorization: `Bearer ${KEYS.SUPABASE_ANON_KEY}`
+            },
+            body: JSON.stringify({ needs_human: true, unread_admin: 1, updated_at: new Date().toISOString() })
+          });
+          await persistChatMessage(ACTIVE_LEAD.id, "customer", "🔔 [Customer requested Human Chat]");
         } catch {}
       }
     }
@@ -1366,14 +1438,14 @@
 
       const badge =
         sender === "admin"
-          ? `<span class="sender-tag">👤 Direct Team Reply</span>`
+          ? `<span class="sender-tag">👤 Team Reply</span>`
           : sender === "bot"
           ? `<span class="sender-tag">🤖 AI Assistant</span>`
           : "";
 
       const escalateHtml =
         sender === "bot" && showEscalateBtn && !humanModeActive
-          ? `<br><button type="button" class="not-satisfied-btn" onclick="requestHumanSupport()">👤 Not satisfied? Chat with Human</button>`
+          ? `<br><button type="button" class="not-satisfied-btn" onclick="requestHumanSupport()">👤 Talk to Human</button>`
           : "";
 
       d.innerHTML = `${badge}${text.replace(/</g, "&lt;")}${escalateHtml}<span class="wa-time">${getTimeNow()}</span>`;
@@ -1387,14 +1459,14 @@
     }
 
     function askByRowId(id) {
+      if (!ACTIVE_LEAD) return;
       const row = (APP_STATE.aiRows || []).find((r) => r.id === id);
       if (!row) return;
       const qText = row.question || row.title;
       appendChatBubble(qText, "user", false);
-      persistChatMessage(CUSTOMER_SESSION.id, "customer", qText);
-
+      persistChatMessage(ACTIVE_LEAD.id, "customer", qText);
       appendChatBubble(row.answer, "bot", true);
-      persistChatMessage(CUSTOMER_SESSION.id, "ai", row.answer);
+      persistChatMessage(ACTIVE_LEAD.id, "ai", row.answer);
     }
 
     function matchBestSavedRow(query) {
@@ -1409,29 +1481,22 @@
         const words = qLower.split(/\s+/).filter((w) => w.length > 2);
         if (words.some((w) => hay.includes(w))) return r.answer;
       }
-
-      if (/(\+91[\s-]?)?[6-9]\d{9}/.test(query)) {
-        return isKn
-          ? "ಧನ್ಯವಾದಗಳು! ನಿಮ್ಮ ನಂಬರ್ ಮತ್ತು ವಿವರ ದಾಖಲಾಗಿದೆ. ಈಗ ನಿಮಗೆ ಯಾವ ಮಾಹಿತಿ ಬೇಕು ಎಂದು ಕೇಳಿ (ಇಟ್ಟಿಗೆ ಅಳತೆ, ಪ್ರಯೋಜನಗಳು, ಲೇಬರ್ ಅಥವಾ ಬೆಲೆ)."
-          : "Thank you! Your details are noted. Please let us know what information you need (brick sizes, benefits, labour, or pricing).";
-      }
-
-      return pool[0]?.answer || (isKn ? "ದಯವಿಟ್ಟು ಕೆಳಗಿನ ಬಟನ್ ಒತ್ತಿ ಅಥವಾ ನೇರವಾಗಿ ಮಾತನಾಡಿ." : "Tap a topic above or click Talk to Human.");
+      return pool[0]?.answer || (isKn ? "ನಿಮಗೆ ಹೇಗೆ ಸಹಾಯ ಮಾಡಲಿ? ದಯವಿಟ್ಟು ವಿವರವಾಗಿ ಕೇಳಿ." : "How can I help you? Please share your question.");
     }
 
     async function handleCustomerSend() {
+      if (!ACTIVE_LEAD) return;
       const inp = document.getElementById("chatIn");
       const q = inp.value.trim();
       if (!q) return;
       inp.value = "";
 
       appendChatBubble(q, "user", false);
-      extractAndSaveCustomerLead(q);
-      await persistChatMessage(CUSTOMER_SESSION.id, "customer", q);
+      await persistChatMessage(ACTIVE_LEAD.id, "customer", q);
 
       if (humanModeActive) {
         if (KEYS.SUPABASE_URL && KEYS.SUPABASE_ANON_KEY) {
-          fetch(`${KEYS.SUPABASE_URL}/rest/v1/chat_sessions?id=eq.${encodeURIComponent(CUSTOMER_SESSION.id)}`, {
+          fetch(`${KEYS.SUPABASE_URL}/rest/v1/chat_sessions?id=eq.${encodeURIComponent(ACTIVE_LEAD.id)}`, {
             method: "PATCH",
             headers: {
               "Content-Type": "application/json",
@@ -1450,11 +1515,11 @@
       if (!geminiKey) {
         const ans = matchBestSavedRow(q);
         appendChatBubble(ans, "bot", true);
-        await persistChatMessage(CUSTOMER_SESSION.id, "ai", ans);
+        await persistChatMessage(ACTIVE_LEAD.id, "ai", ans);
         return;
       }
 
-      const thinking = appendChatBubble(isKn ? "ಉತ್ತರ ಸಿದ್ಧವಾಗುತ್ತಿದೆ..." : "Typing...", "bot", false);
+      const thinking = appendChatBubble(isKn ? "ಉತ್ತರ ಬರುತ್ತಿದೆ..." : "Typing...", "bot", false);
       const context = (APP_STATE.aiRows || [])
         .map((r) => `Topic: ${r.title}\nQuestion: ${r.question}\nAnswer: ${r.answer}`)
         .join("\n\n");
@@ -1467,7 +1532,7 @@
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-              contents: [{ parts: [{ text: `Answer warmly and strictly using saved info for Natural Mud Bricks & Hollow Block:\n${context}\n\n${langRule}\n\nCustomer message: ${q}` }] }]
+              contents: [{ parts: [{ text: `Answer using saved info for Natural Mud Bricks & Hollow Block:\n${context}\n\n${langRule}\n\nQuestion: ${q}` }] }]
             })
           }
         );
@@ -1475,23 +1540,21 @@
         const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || matchBestSavedRow(q);
         thinking.remove();
         appendChatBubble(reply, "bot", true);
-        await persistChatMessage(CUSTOMER_SESSION.id, "ai", reply);
+        await persistChatMessage(ACTIVE_LEAD.id, "ai", reply);
       } catch {
         const fb = matchBestSavedRow(q);
         thinking.remove();
         appendChatBubble(fb, "bot", true);
-        await persistChatMessage(CUSTOMER_SESSION.id, "ai", fb);
+        await persistChatMessage(ACTIVE_LEAD.id, "ai", fb);
       }
     }
 
     async function pollCustomerMessages() {
-      if (!KEYS.SUPABASE_URL || !KEYS.SUPABASE_ANON_KEY) return;
+      if (!ACTIVE_LEAD || !KEYS.SUPABASE_URL || !KEYS.SUPABASE_ANON_KEY) return;
       try {
         const res = await fetch(
-          `${KEYS.SUPABASE_URL}/rest/v1/chat_messages?session_id=eq.${encodeURIComponent(CUSTOMER_SESSION.id)}&id=gt.${lastRenderedMsgId}&order=id.asc`,
-          {
-            headers: { apikey: KEYS.SUPABASE_ANON_KEY, Authorization: `Bearer ${KEYS.SUPABASE_ANON_KEY}` }
-          }
+          `${KEYS.SUPABASE_URL}/rest/v1/chat_messages?session_id=eq.${encodeURIComponent(ACTIVE_LEAD.id)}&id=gt.${lastRenderedMsgId}&order=id.asc`,
+          { headers: { apikey: KEYS.SUPABASE_ANON_KEY, Authorization: `Bearer ${KEYS.SUPABASE_ANON_KEY}` } }
         );
         if (res.ok) {
           const msgs = await res.json();
@@ -1506,17 +1569,13 @@
       } catch {}
     }
 
-    // =========================================================
-    // ADMIN NOTIFICATIONS & LIVE CHAT
-    // =========================================================
+    // Admin Notifications & Full-Page WhatsApp Chat
     async function checkAdminNotifications() {
       if (!KEYS.SUPABASE_URL || !KEYS.SUPABASE_ANON_KEY) return;
       try {
         const res = await fetch(
           `${KEYS.SUPABASE_URL}/rest/v1/chat_sessions?unread_admin=gt.0&select=id,customer_name,customer_phone,unread_admin`,
-          {
-            headers: { apikey: KEYS.SUPABASE_ANON_KEY, Authorization: `Bearer ${KEYS.SUPABASE_ANON_KEY}` }
-          }
+          { headers: { apikey: KEYS.SUPABASE_ANON_KEY, Authorization: `Bearer ${KEYS.SUPABASE_ANON_KEY}` } }
         );
         if (res.ok) {
           const rows = await res.json();
@@ -1531,8 +1590,8 @@
             if (count > lastKnownUnreadCount) {
               const latest = rows[0];
               sendBrowserNotification(
-                "New Customer Human Chat!",
-                `${latest.customer_name || "Customer"} (${latest.customer_phone || ""}) wants to chat.`
+                "New Customer Chat",
+                `${latest.customer_name || "Customer"} (${latest.customer_phone || ""})`
               );
             }
           } else {
@@ -1545,49 +1604,52 @@
     }
 
     async function loadAdminChatSessions() {
-      const box = document.getElementById("adminSessionsList");
+      const strip = document.getElementById("adminSessionsStrip");
       if (!KEYS.SUPABASE_URL || !KEYS.SUPABASE_ANON_KEY) {
-        box.innerHTML = "<p style='font-size:0.86rem; color:var(--muted);'>Add SUPABASE_URL &amp; SUPABASE_ANON_KEY in KEYS to enable Live Human Chat.</p>";
+        strip.innerHTML = "<span style='font-size:0.82rem;'>Configure Supabase keys to load live customer chats.</span>";
         return;
       }
       try {
         const res = await fetch(
           `${KEYS.SUPABASE_URL}/rest/v1/chat_sessions?select=*&order=updated_at.desc&limit=25`,
-          {
-            headers: { apikey: KEYS.SUPABASE_ANON_KEY, Authorization: `Bearer ${KEYS.SUPABASE_ANON_KEY}` }
-          }
+          { headers: { apikey: KEYS.SUPABASE_ANON_KEY, Authorization: `Bearer ${KEYS.SUPABASE_ANON_KEY}` } }
         );
         const sessions = await res.json();
         if (!Array.isArray(sessions) || !sessions.length) {
-          box.innerHTML = "<p style='font-size:0.86rem; color:var(--muted);'>No customer chat sessions yet.</p>";
+          strip.innerHTML = "<span style='font-size:0.82rem;'>No customer chats yet.</span>";
           return;
         }
-        box.innerHTML = sessions
+        strip.innerHTML = sessions
           .map(
             (s) => `
-            <div class="enq-item" style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-              <div>
-                <h4>${s.customer_name} (${s.customer_phone}) ${s.unread_admin > 0 ? '<span class="badge-dot">NEW</span>' : ""}</h4>
-                <p><strong>Location:</strong> ${s.customer_location} • ${s.needs_human ? "🟠 Human Requested" : "🤖 AI Chat"}</p>
-              </div>
-              <button type="button" class="btn btn-dark btn-sm" onclick="openAdminChatThread('${s.id}', '${(s.customer_name || "").replace(/'/g, "")}', '${s.customer_phone || ""}')">
-                Open Chat
-              </button>
-            </div>
+            <button type="button" class="sess-chip ${selectedAdminSessionId === s.id ? "active" : ""}"
+                    onclick="openAdminChatThread('${s.id}', '${(s.customer_name || "").replace(/'/g, "")}', '${s.customer_phone || ""}', '${(s.customer_location || "").replace(/'/g, "")}')">
+              ${s.unread_admin > 0 ? "🔴 " : ""}${s.customer_name} • ${s.customer_phone}
+            </button>
           `
           )
           .join("");
-      } catch {
-        box.innerHTML = "<p>Could not load chat sessions. Run the SQL setup in Supabase first.</p>";
-      }
+
+        if (!selectedAdminSessionId && sessions[0]) {
+          openAdminChatThread(
+            sessions[0].id,
+            sessions[0].customer_name,
+            sessions[0].customer_phone,
+            sessions[0].customer_location
+          );
+        }
+      } catch {}
     }
 
-    async function openAdminChatThread(sessionId, custName, custPhone) {
+    async function openAdminChatThread(sessionId, custName, custPhone, custLoc = "") {
       selectedAdminSessionId = sessionId;
-      document.getElementById("adminActiveChatPane").style.display = "block";
-      document.getElementById("adminChatWithLabel").textContent = `Chatting with ${custName} (${custPhone})`;
+      document.getElementById("adminLiveChatHeader").textContent = `${custName} (${custPhone})`;
+      document.getElementById("adminLiveChatSub").textContent = custLoc || "Customer Chat";
       const digits = String(custPhone).replace(/\D/g, "").slice(-10);
       document.getElementById("adminChatWaLink").href = `https://wa.me/91${digits}`;
+
+      document.querySelectorAll(".sess-chip").forEach((ch) => ch.classList.remove("active"));
+      loadAdminChatSessions();
 
       try {
         await fetch(`${KEYS.SUPABASE_URL}/rest/v1/chat_sessions?id=eq.${encodeURIComponent(sessionId)}`, {
@@ -1611,16 +1673,14 @@
       try {
         const res = await fetch(
           `${KEYS.SUPABASE_URL}/rest/v1/chat_messages?session_id=eq.${encodeURIComponent(selectedAdminSessionId)}&order=id.asc`,
-          {
-            headers: { apikey: KEYS.SUPABASE_ANON_KEY, Authorization: `Bearer ${KEYS.SUPABASE_ANON_KEY}` }
-          }
+          { headers: { apikey: KEYS.SUPABASE_ANON_KEY, Authorization: `Bearer ${KEYS.SUPABASE_ANON_KEY}` } }
         );
         const msgs = await res.json();
         box.innerHTML = (msgs || [])
           .map((m) => {
             const cls = m.sender === "admin" ? "user" : "bot";
-            const label = m.sender === "admin" ? "You (Admin)" : m.sender === "ai" ? "AI" : "Customer";
-            return `<div class="wa-msg ${cls}" style="font-size:0.9rem;"><span class="sender-tag">${label}</span>${m.message.replace(/</g, "&lt;")}</div>`;
+            const label = m.sender === "admin" ? "You" : m.sender === "ai" ? "AI" : "Customer";
+            return `<div class="wa-msg ${cls}"><span class="sender-tag">${label}</span>${m.message.replace(/</g, "&lt;")}</div>`;
           })
           .join("");
         box.scrollTop = box.scrollHeight;
@@ -1636,9 +1696,7 @@
       await refreshAdminChatMessages();
     }
 
-    // =========================================================
-    // CUSTOM SOCIAL MEDIA LINKS (MULTIPLE PAGES WITH TITLE & URL)
-    // =========================================================
+    // Social Links, Roles, Rules, AI & Gallery Renderers
     function getSocialIcon(platform) {
       const p = (platform || "").toLowerCase();
       if (p.includes("whatsapp")) return "💬";
@@ -1647,7 +1705,6 @@
       if (p.includes("you")) return "▶️";
       return "🔗";
     }
-
     function getSocialColor(platform) {
       const p = (platform || "").toLowerCase();
       if (p.includes("whatsapp")) return "#1ea952";
@@ -1656,88 +1713,14 @@
       if (p.includes("you")) return "#ff0000";
       return "#5b2214";
     }
-
     function renderSocialLinkButtons() {
-      const links = APP_STATE.socialLinks || [];
-      const html = links
-        .map(
-          (s) =>
-            `<a href="${s.url}" target="_blank" class="soc-btn" style="background:${getSocialColor(s.platform)};">${getSocialIcon(s.platform)} ${s.title}</a>`
-        )
+      const html = (APP_STATE.socialLinks || [])
+        .map((s) => `<a href="${s.url}" target="_blank" class="soc-btn" style="background:${getSocialColor(s.platform)};">${getSocialIcon(s.platform)} ${s.title}</a>`)
         .join("");
-
-      const compBox = document.getElementById("companySocialLinks");
-      const contBox = document.getElementById("contactSocialLinks");
-      if (compBox) compBox.innerHTML = html;
-      if (contBox) contBox.innerHTML = html;
+      document.getElementById("companySocialLinks").innerHTML = html;
+      document.getElementById("contactSocialLinks").innerHTML = html;
     }
 
-    function renderSocialAdminRows() {
-      const box = document.getElementById("socialRowsContainer");
-      box.innerHTML = (APP_STATE.socialLinks || [])
-        .map(
-          (s, idx) => `
-          <div class="kb-row-card" data-soc-id="${s.id}">
-            <div class="kb-row-head">
-              <strong>Social Link #${idx + 1}</strong>
-              <button type="button" class="btn btn-danger btn-sm" onclick="deleteSocialRow(${idx})">Remove</button>
-            </div>
-            <div class="grid-2">
-              <div class="field">
-                <label>Platform</label>
-                <select class="sl-plat">
-                  <option value="WhatsApp" ${s.platform === "WhatsApp" ? "selected" : ""}>WhatsApp</option>
-                  <option value="Instagram" ${s.platform === "Instagram" ? "selected" : ""}>Instagram</option>
-                  <option value="Facebook" ${s.platform === "Facebook" ? "selected" : ""}>Facebook</option>
-                  <option value="YouTube" ${s.platform === "YouTube" ? "selected" : ""}>YouTube</option>
-                  <option value="Website" ${s.platform === "Website" ? "selected" : ""}>Other Link</option>
-                </select>
-              </div>
-              <div class="field">
-                <label>Button Title (e.g. Construction Instagram)</label>
-                <input type="text" class="sl-title" value="${(s.title || "").replace(/"/g, "&quot;")}" />
-              </div>
-            </div>
-            <div class="field" style="margin-bottom:0;">
-              <label>Page URL / Link</label>
-              <input type="url" class="sl-url" value="${(s.url || "").replace(/"/g, "&quot;")}" placeholder="https://..." />
-            </div>
-          </div>
-        `
-        )
-        .join("");
-    }
-
-    function addSocialRow() {
-      APP_STATE.socialLinks.push({
-        id: "sl_" + Date.now(),
-        platform: "Instagram",
-        title: "Construction Page",
-        url: "https://"
-      });
-      renderSocialAdminRows();
-    }
-
-    function deleteSocialRow(idx) {
-      APP_STATE.socialLinks.splice(idx, 1);
-      renderSocialAdminRows();
-    }
-
-    function saveSocialRows() {
-      const next = [];
-      document.querySelectorAll("#socialRowsContainer .kb-row-card").forEach((c, i) => {
-        const platform = c.querySelector(".sl-plat").value;
-        const title = c.querySelector(".sl-title").value.trim();
-        const url = c.querySelector(".sl-url").value.trim();
-        if (title && url) next.push({ id: c.dataset.socId || "sl_" + i, platform, title, url });
-      });
-      APP_STATE.socialLinks = next;
-      saveAllState("admSocMsg");
-    }
-
-    // =========================================================
-    // UI RENDERING, ROLES, BUYER GUIDE, AI & ENQUIRY
-    // =========================================================
     function renderLogos() {
       const topBox = document.getElementById("topLogoBox");
       const chatBox = document.getElementById("chatAvatarBox");
@@ -1860,17 +1843,51 @@
       };
       reader.readAsDataURL(file);
     }
-
     function removeLogo() { APP_STATE.logoDataUrl = ""; renderLogos(); }
+
+    function renderSocialAdminRows() {
+      document.getElementById("socialRowsContainer").innerHTML = (APP_STATE.socialLinks || [])
+        .map(
+          (s, idx) => `
+          <div class="kb-row-card" data-soc-id="${s.id}">
+            <div class="kb-row-head"><strong>Link #${idx + 1}</strong><button type="button" class="btn btn-danger btn-sm" onclick="deleteSocialRow(${idx})">Remove</button></div>
+            <div class="grid-2">
+              <div class="field"><label>Platform</label>
+                <select class="sl-plat">
+                  <option value="WhatsApp" ${s.platform === "WhatsApp" ? "selected" : ""}>WhatsApp</option>
+                  <option value="Instagram" ${s.platform === "Instagram" ? "selected" : ""}>Instagram</option>
+                  <option value="Facebook" ${s.platform === "Facebook" ? "selected" : ""}>Facebook</option>
+                  <option value="YouTube" ${s.platform === "YouTube" ? "selected" : ""}>YouTube</option>
+                </select>
+              </div>
+              <div class="field"><label>Title</label><input type="text" class="sl-title" value="${(s.title || "").replace(/"/g, "&quot;")}" /></div>
+            </div>
+            <div class="field" style="margin-bottom:0;"><label>URL</label><input type="url" class="sl-url" value="${(s.url || "").replace(/"/g, "&quot;")}" /></div>
+          </div>
+        `
+        )
+        .join("");
+    }
+    function addSocialRow() { APP_STATE.socialLinks.push({ id: "sl_" + Date.now(), platform: "Facebook", title: "Construction Page", url: "https://" }); renderSocialAdminRows(); }
+    function deleteSocialRow(idx) { APP_STATE.socialLinks.splice(idx, 1); renderSocialAdminRows(); }
+    function saveSocialRows() {
+      const next = [];
+      document.querySelectorAll("#socialRowsContainer .kb-row-card").forEach((c, i) => {
+        const platform = c.querySelector(".sl-plat").value;
+        const title = c.querySelector(".sl-title").value.trim();
+        const url = c.querySelector(".sl-url").value.trim();
+        if (title && url) next.push({ id: c.dataset.socId || "sl_" + i, platform, title, url });
+      });
+      APP_STATE.socialLinks = next;
+      saveAllState("admSocMsg");
+    }
 
     function renderRoleAdminRows() {
       document.getElementById("roleRowsContainer").innerHTML = (APP_STATE.roleContacts || [])
         .map(
           (rc, idx) => `
           <div class="kb-row-card" data-role-id="${rc.id}">
-            <div class="kb-row-head"><strong>Contact #${idx + 1}</strong>
-              <button type="button" class="btn btn-danger btn-sm" onclick="deleteRoleRow(${idx})">Remove</button>
-            </div>
+            <div class="kb-row-head"><strong>Contact #${idx + 1}</strong><button type="button" class="btn btn-danger btn-sm" onclick="deleteRoleRow(${idx})">Remove</button></div>
             <div class="grid-2">
               <div class="field"><label>Role (CEO, Engineer, Contractor)</label><input type="text" class="rc-role" value="${(rc.role || "").replace(/"/g, "&quot;")}" /></div>
               <div class="field"><label>Contact Number</label><input type="text" class="rc-phone" value="${(rc.phone || "").replace(/"/g, "&quot;")}" /></div>
@@ -1886,12 +1903,7 @@
     function saveRoleRows() {
       const next = [];
       document.querySelectorAll("#roleRowsContainer .kb-row-card").forEach((c, i) => {
-        next.push({
-          id: c.dataset.roleId || "rc_" + i,
-          role: c.querySelector(".rc-role").value.trim(),
-          phone: c.querySelector(".rc-phone").value.trim(),
-          name: c.querySelector(".rc-name").value.trim()
-        });
+        next.push({ id: c.dataset.roleId || "rc_" + i, role: c.querySelector(".rc-role").value.trim(), phone: c.querySelector(".rc-phone").value.trim(), name: c.querySelector(".rc-name").value.trim() });
       });
       APP_STATE.roleContacts = next;
       saveAllState("admRoleMsg");
@@ -1902,9 +1914,7 @@
         .map(
           (rl, idx) => `
           <div class="kb-row-card" data-rule-id="${rl.id}">
-            <div class="kb-row-head"><strong>Purchase Info #${idx + 1}</strong>
-              <button type="button" class="btn btn-danger btn-sm" onclick="deleteRuleRow(${idx})">Remove</button>
-            </div>
+            <div class="kb-row-head"><strong>Purchase Info #${idx + 1}</strong><button type="button" class="btn btn-danger btn-sm" onclick="deleteRuleRow(${idx})">Remove</button></div>
             <div class="grid-2">
               <div class="field"><label>Heading (English)</label><input type="text" class="rl-ten" value="${(rl.titleEn || "").replace(/"/g, "&quot;")}" /></div>
               <div class="field"><label>ಶೀರ್ಷಿಕೆ (ಕನ್ನಡ)</label><input type="text" class="rl-tkn" value="${(rl.titleKn || "").replace(/"/g, "&quot;")}" /></div>
@@ -1921,13 +1931,7 @@
     function saveRuleRows() {
       const next = [];
       document.querySelectorAll("#ruleRowsContainer .kb-row-card").forEach((c, i) => {
-        next.push({
-          id: c.dataset.ruleId || "rl_" + i,
-          titleEn: c.querySelector(".rl-ten").value.trim(),
-          titleKn: c.querySelector(".rl-tkn").value.trim(),
-          textEn: c.querySelector(".rl-ben").value.trim(),
-          textKn: c.querySelector(".rl-bkn").value.trim()
-        });
+        next.push({ id: c.dataset.ruleId || "rl_" + i, titleEn: c.querySelector(".rl-ten").value.trim(), titleKn: c.querySelector(".rl-tkn").value.trim(), textEn: c.querySelector(".rl-ben").value.trim(), textKn: c.querySelector(".rl-bkn").value.trim() });
       });
       APP_STATE.companyRules = next;
       saveAllState("admRuleMsg");
@@ -1938,9 +1942,7 @@
         .map(
           (row, idx) => `
           <div class="kb-row-card" data-row-id="${row.id}">
-            <div class="kb-row-head"><strong>Row #${idx + 1}</strong>
-              <button type="button" class="btn btn-danger btn-sm" onclick="deleteAiRow(${idx})">Remove</button>
-            </div>
+            <div class="kb-row-head"><strong>Row #${idx + 1}</strong><button type="button" class="btn btn-danger btn-sm" onclick="deleteAiRow(${idx})">Remove</button></div>
             <div class="grid-2">
               <div class="field"><label>Button Title</label><input type="text" class="ai-in-title" value="${(row.title || "").replace(/"/g, "&quot;")}" /></div>
               <div class="field"><label>Language</label>
@@ -1963,13 +1965,7 @@
     function saveAiRows() {
       const next = [];
       document.querySelectorAll("#aiRowsContainer .kb-row-card").forEach((c, i) => {
-        next.push({
-          id: c.dataset.rowId || "row_" + i,
-          title: c.querySelector(".ai-in-title").value.trim(),
-          lang: c.querySelector(".ai-in-lang").value,
-          question: c.querySelector(".ai-in-q").value.trim(),
-          answer: c.querySelector(".ai-in-a").value.trim()
-        });
+        next.push({ id: c.dataset.rowId || "row_" + i, title: c.querySelector(".ai-in-title").value.trim(), lang: c.querySelector(".ai-in-lang").value, question: c.querySelector(".ai-in-q").value.trim(), answer: c.querySelector(".ai-in-a").value.trim() });
       });
       APP_STATE.aiRows = next;
       saveAllState("admAiMsg");
@@ -1985,7 +1981,7 @@
           const rows = await res.json();
           if (rows.length && rows[0].data) {
             APP_STATE = { ...DEFAULT_STATE, ...rows[0].data };
-            localStorage.setItem("nmb_app_state_v6", JSON.stringify(APP_STATE));
+            localStorage.setItem("nmb_app_state_v7", JSON.stringify(APP_STATE));
             renderAllUI();
           }
         }
@@ -2007,16 +2003,16 @@
         APP_STATE.adminPin = document.getElementById("setNewPin").value.trim() || APP_STATE.adminPin;
       }
 
-      localStorage.setItem("nmb_app_state_v6", JSON.stringify(APP_STATE));
+      localStorage.setItem("nmb_app_state_v7", JSON.stringify(APP_STATE));
       renderAllUI();
 
       const msgEl = document.getElementById(msgElementId);
       msgEl.style.color = "#1ea952";
-      msgEl.textContent = "Saved locally!";
+      msgEl.textContent = "Saved!";
 
       if (KEYS.SUPABASE_URL && KEYS.SUPABASE_ANON_KEY) {
         try {
-          const res = await fetch(`${KEYS.SUPABASE_URL}/rest/v1/${KEYS.SETTINGS_TABLE}`, {
+          await fetch(`${KEYS.SUPABASE_URL}/rest/v1/${KEYS.SETTINGS_TABLE}`, {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
@@ -2026,7 +2022,6 @@
             },
             body: JSON.stringify({ id: "main", data: APP_STATE })
           });
-          if (res.ok) msgEl.textContent = "Saved & Synced to Supabase!";
         } catch {}
       }
     }
@@ -2077,7 +2072,6 @@
     }
     function removeGalleryItem(index) { APP_STATE.media.splice(index, 1); saveAllState("admSaveMsg"); }
 
-    // Unlock Admin & Immediately Ask for Browser Notification Access
     async function unlockAdmin() {
       const entered = document.getElementById("adminPinInput").value.trim();
       const msg = document.getElementById("adminLockMsg");
@@ -2090,7 +2084,7 @@
         loadAdminChatSessions();
       } else {
         msg.style.color = "#c0392b";
-        msg.textContent = "Incorrect PIN. Try again.";
+        msg.textContent = "Invalid password.";
       }
     }
 
@@ -2112,10 +2106,7 @@
 
     function captureCurrentLocation(openWhatsAppAfter) {
       const statusEl = document.getElementById("locStatusText");
-      if (!navigator.geolocation) {
-        statusEl.textContent = "GPS is not supported on this browser.";
-        return;
-      }
+      if (!navigator.geolocation) return;
       statusEl.textContent = "Fetching current GPS location...";
       navigator.geolocation.getCurrentPosition(
         (pos) => {
@@ -2134,7 +2125,7 @@
             window.open(`https://wa.me/${APP_STATE.whatsappPhone}?text=${txt}`, "_blank");
           }
         },
-        () => { statusEl.textContent = "Location permission denied. Please enable GPS."; },
+        () => { statusEl.textContent = "Location permission denied."; },
         { enableHighAccuracy: true, timeout: 10000 }
       );
     }
@@ -2155,12 +2146,12 @@
 
       if (!KEYS.SUPABASE_URL || !KEYS.SUPABASE_ANON_KEY) {
         st.style.color = "#9a3b24";
-        st.textContent = "Supabase keys not set yet — click 'Send WhatsApp' to send immediately.";
+        st.textContent = "Supabase keys not set yet — use Send WhatsApp.";
         return;
       }
 
       st.style.color = "#5b2214";
-      st.textContent = "Submitting enquiry...";
+      st.textContent = "Submitting...";
 
       try {
         const res = await fetch(`${KEYS.SUPABASE_URL}/rest/v1/${KEYS.ENQUIRY_TABLE}`, {
@@ -2175,32 +2166,28 @@
         });
         if (!res.ok) throw new Error();
         st.style.color = "#1ea952";
-        st.textContent = "Enquiry submitted successfully!";
+        st.textContent = "Submitted!";
         document.getElementById("enquiryForm").reset();
         document.getElementById("cMapLink").value = "";
       } catch {
         st.style.color = "#c0392b";
-        st.textContent = "Save failed. Check Supabase configuration or use Send WhatsApp.";
+        st.textContent = "Failed to save.";
       }
     }
 
     async function loadSupabaseEnquiries() {
       const box = document.getElementById("ordersList");
       if (!KEYS.SUPABASE_URL || !KEYS.SUPABASE_ANON_KEY) {
-        box.innerHTML = "<p>Add SUPABASE_URL & SUPABASE_ANON_KEY in KEYS to view enquiries here.</p>";
+        box.innerHTML = "<p>Add Supabase keys to view enquiries.</p>";
         return;
       }
-      box.innerHTML = "<p>Loading enquiries...</p>";
+      box.innerHTML = "<p>Loading...</p>";
       try {
         const res = await fetch(`${KEYS.SUPABASE_URL}/rest/v1/${KEYS.ENQUIRY_TABLE}?select=*&order=id.desc&limit=30`, {
           headers: { apikey: KEYS.SUPABASE_ANON_KEY, Authorization: `Bearer ${KEYS.SUPABASE_ANON_KEY}` }
         });
         const rows = await res.json();
-        if (!Array.isArray(rows) || !rows.length) {
-          box.innerHTML = "<p>No enquiries found yet.</p>";
-          return;
-        }
-        box.innerHTML = rows
+        box.innerHTML = (rows || [])
           .map(
             (r) => `
             <div class="enq-item">
@@ -2212,9 +2199,7 @@
           `
           )
           .join("");
-      } catch {
-        box.innerHTML = "<p>Could not load enquiries.</p>";
-      }
+      } catch {}
     }
 
     function sendWhatsApp() {
@@ -2227,7 +2212,7 @@
       const msg = document.getElementById("cMsg").value.trim() || "-";
 
       const txt = encodeURIComponent(
-        `*${APP_STATE.companyName} — Enquiry*\nType: ${type}\nName: ${name}\nPhone: ${phone}\nPIN: ${pin}\nLocation: ${place}\nGPS Location: ${mapUrl}\nDetails: ${msg}`
+        `*${APP_STATE.companyName} — Enquiry*\nType: ${type}\nName: ${name}\nPhone: ${phone}\nPIN: ${pin}\nLocation: ${place}\nGPS: ${mapUrl}\nDetails: ${msg}`
       );
       window.open(`https://wa.me/${APP_STATE.whatsappPhone}?text=${txt}`, "_blank");
     }
@@ -2243,6 +2228,7 @@
     renderAllUI();
     setAppLanguage("en");
     syncSettingsFromCloud();
+    if (ACTIVE_LEAD) showChatWindow();
   </script>
 </body>
 </html>
