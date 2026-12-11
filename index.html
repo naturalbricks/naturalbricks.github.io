@@ -1,270 +1,773 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Natural Mud Bricks — Build Naturally. Build Better.</title>
-  <meta name="description" content="Premium natural mud bricks and interlock mud blocks for strong, sustainable and thermally comfortable buildings.">
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Natural Mud Bricks — Calculator, Gallery, AI &amp; Contact</title>
+  <style>
+    :root {
+      --bg: #f6f1eb;
+      --surface: #ffffff;
+      --ink: #221713;
+      --muted: #66564e;
+      --accent: #9a3b24;
+      --accent-dark: #5b2214;
+      --wa: #1ea952;
+      --line: #e4d6c8;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      padding-bottom: 84px;
+    }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Compact Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 800;
+      color: var(--accent-dark);
+      text-decoration: none;
+      font-size: 1rem;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+    }
+
+    .nav-tabs a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 0.88rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .nav-tabs a:hover {
+      color: var(--accent);
+    }
+
+    .lang-btn {
+      border: 1.5px solid var(--accent);
+      background: #fff;
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* Sections */
+    section {
+      padding: 22px 0;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(91, 34, 20, 0.06);
+    }
+
+    .sec-title {
+      font-size: 1.3rem;
+      color: var(--accent-dark);
+      margin-bottom: 4px;
+    }
+
+    .sec-sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    /* Calculator */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      font-size: 0.94rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .calc-out {
+      background: #fcf7f2;
+      border: 1.5px dashed var(--accent);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .big-num {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.15;
+    }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .mini-stats div {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 0.85rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 11px;
+      padding: 11px 16px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+      width: 100%;
+    }
+
+    .btn-wa {
+      background: var(--wa);
+      color: #fff;
+    }
+
+    /* Projects & Gallery */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .chip {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .g-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .g-media {
+      height: 165px;
+      background: linear-gradient(135deg, #6e2b1b, #bd5c3f);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      overflow: hidden;
+    }
+
+    .g-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .g-info {
+      padding: 12px;
+    }
+
+    .g-info h3 {
+      font-size: 0.96rem;
+      color: var(--accent-dark);
+      margin-bottom: 3px;
+    }
+
+    .g-info p {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    /* AI Chatbot */
+    .chat-log {
+      height: 250px;
+      overflow-y: auto;
+      background: #faf6f2;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 10px;
+    }
+
+    .bubble {
+      max-width: 85%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      white-space: pre-line;
+    }
+
+    .bubble.ai {
+      background: #fff;
+      border: 1px solid var(--line);
+      align-self: flex-start;
+    }
+
+    .bubble.me {
+      background: var(--accent);
+      color: #fff;
+      align-self: flex-end;
+    }
+
+    .chat-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .feedback {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      min-height: 18px;
+    }
+
+    /* Floating Quick Bar */
+    .float-actions {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      z-index: 40;
+      display: flex;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 11px 15px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+    }
+
+    @media (max-width: 800px) {
+      .grid-2,
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
-
-  <!-- HEADER & NAVIGATION -->
-  <header class="site-header">
-    <div class="container nav-wrap">
-      <a href="#home" class="brand">
-        <span class="brand-mark">🧱</span>
-        <div>
-          <strong class="brand-name">Natural Mud Bricks</strong>
-          <small class="brand-tag" data-en="Natural Building Materials" data-kn="ನೈಸರ್ಗಿಕ ನಿರ್ಮಾಣ ಸಾಮಗ್ರಿಗಳು">Natural Building Materials</small>
-        </div>
-      </a>
-
-      <nav class="main-nav">
-        <a href="#about" data-en="About" data-kn="ನಮ್ಮ ಬಗ್ಗೆ">About</a>
-        <a href="#products" data-en="Our Bricks" data-kn="ನಮ್ಮ ಇಟ್ಟಿಗೆಗಳು">Our Bricks</a>
-        <a href="#process" data-en="Process" data-kn="ತಯಾರಿಕೆ">Process</a>
-        <a href="#projects" data-en="Projects" data-kn="ಯೋಜನೆಗಳು">Projects</a>
-        <a href="#blog" data-en="Blog" data-kn="ಬ್ಲಾಗ್">Blog</a>
-        <a href="#order" data-en="Order / Enquiry" data-kn="ಆರ್ಡರ್">Order / Enquiry</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="#calc-sec" class="brand" data-t="brand">Natural Mud Bricks</a>
+      <nav class="nav-tabs">
+        <a href="#calc-sec" data-t="navCalc">Brick Calculator</a>
+        <a href="#gallery-sec" data-t="navGal">Projects &amp; Gallery</a>
+        <a href="#chat-sec" data-t="navChat">AI Chatbot</a>
+        <a href="#contact-sec" data-t="navContact">Contact</a>
       </nav>
-
-      <div class="lang-switch">
-        <button type="button" id="btn-en" class="lang-btn active">English</button>
-        <button type="button" id="btn-kn" class="lang-btn">ಕನ್ನಡ</button>
-      </div>
+      <button type="button" class="lang-btn" id="langBtn" onclick="switchLang()">EN / ಕನ್ನಡ</button>
     </div>
   </header>
 
-  <!-- HERO SECTION -->
-  <section id="home" class="hero">
-    <div class="hero-overlay"></div>
-    <div class="container hero-content">
-      <span class="eyebrow" data-en="NATURAL BUILDING MATERIALS" data-kn="ನೈಸರ್ಗಿಕ ನಿರ್ಮಾಣ ಸಾಮಗ್ರಿಗಳು">NATURAL BUILDING MATERIALS</span>
-      <h1 data-en="Build Naturally. Build Better." data-kn="ನೈಸರ್ಗಿಕವಾಗಿ ನಿರ್ಮಿಸಿ. ಬಲಿಷ್ಠವಾಗಿ ಬೆಳೆಸಿ.">Build Naturally. Build Better.</h1>
-      <p data-en="Premium natural mud bricks and interlock blocks for strong, sustainable and thermally comfortable buildings."
-         data-kn="ಬಲಿಷ್ಠ, ಪರಿಸರ ಸ್ನೇಹಿ ಮತ್ತು ತಂಪಾದ ಮನೆಗಳ ನಿರ್ಮಾಣಕ್ಕಾಗಿ ಉತ್ತಮ ಗುಣಮಟ್ಟದ ನೈಸರ್ಗಿಕ ಮಣ್ಣಿನ ಮತ್ತು ಇಂಟರ್‌ಲಾಕ್ ಇಟ್ಟಿಗೆಗಳು.">
-        Premium natural mud bricks and interlock blocks for strong, sustainable and thermally comfortable buildings.
-      </p>
-      <div class="hero-actions">
-        <a href="#order" class="btn btn-primary" data-en="Order Now" data-kn="ಈಗಲೇ ಆರ್ಡರ್ ಮಾಡಿ">Order Now</a>
-        <a href="#products" class="btn btn-outline" data-en="View Products" data-kn="ಉತ್ಪನ್ನಗಳನ್ನು ನೋಡಿ">View Products</a>
-      </div>
-    </div>
-  </section>
+  <!-- BRICK CALCULATOR -->
+  <section id="calc-sec">
+    <div class="wrap">
+      <div class="card">
+        <h1 class="sec-title" data-t="calcTitle">Brick Calculator</h1>
+        <p class="sec-sub" data-t="calcSub">Enter length and height in feet to calculate required bricks.</p>
 
-  <!-- ABOUT SECTION -->
-  <section id="about" class="section">
-    <div class="container grid-2">
-      <div class="card-media">
-        <img src="assets/images/hero.jpg" alt="Natural Mud Bricks Factory" onerror="this.style.display='none'">
-        <div class="media-fallback">Natural &amp; Interlock Mud Bricks</div>
-      </div>
-      <div>
-        <span class="eyebrow" data-en="ABOUT OUR COMPANY" data-kn="ನಮ್ಮ ಕಂಪನಿಯ ಬಗ್ಗೆ">ABOUT OUR COMPANY</span>
-        <h2 data-en="Natural Building, Made for Modern Living." data-kn="ಆಧುನಿಕ ಜೀವನಕ್ಕೆ ನೈಸರ್ಗಿಕ ನಿರ್ಮಾಣ.">Natural Building, Made for Modern Living.</h2>
-        <p data-en="We manufacture natural mud bricks and interlock blocks designed for practical, durable and sustainable construction."
-           data-kn="ನಾವು ಬಾಳಿಕೆ ಬರುವ, ಪ್ರಾಯೋಗಿಕ ಮತ್ತು ಪರಿಸರ ಸ್ನೇಹಿ ನಿರ್ಮಾಣಕ್ಕಾಗಿ ನೈಸರ್ಗಿಕ ಮಣ್ಣಿನ ಇಟ್ಟಿಗೆಗಳು ಮತ್ತು ಇಂಟರ್‌ಲಾಕ್ ಬ್ಲಾಕ್‌ಗಳನ್ನು ತಯಾರಿಸುತ್ತೇವೆ.">
-          We manufacture natural mud bricks and interlock blocks designed for practical, durable and sustainable construction.
-        </p>
-        <p data-en="Our focus is on quality soil selection, high-pressure compression, and reliable site delivery for homes and commercial projects."
-           data-kn="ಉತ್ತಮ ಮಣ್ಣಿನ ಆಯ್ಕೆ, ನಿಖರವಾದ ಒತ್ತಡದ ತಯಾರಿಕೆ ಮತ್ತು ಮನೆ ಹಾಗೂ ವಾಣಿಜ್ಯ ಯೋಜನೆಗಳಿಗೆ ಸಮಯಕ್ಕೆ ಸರಿಯಾಗಿ ತಲುಪಿಸುವುದು ನಮ್ಮ ಮುಖ್ಯ ಗುರಿಯಾಗಿದೆ.">
-          Our focus is on quality soil selection, high-pressure compression, and reliable site delivery for homes and commercial projects.
-        </p>
-        <a href="#order" class="text-link" data-en="Request a Quote →" data-kn="ದರಪಟ್ಟಿ ಕೇಳಿ →">Request a Quote →</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- PRODUCTS SECTION -->
-  <section id="products" class="section section-alt">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow" data-en="OUR PRODUCT" data-kn="ನಮ್ಮ ಉತ್ಪನ್ನಗಳು">OUR PRODUCT</span>
-        <h2 data-en="Natural Mud Bricks & Interlock Blocks" data-kn="ನೈಸರ್ಗಿಕ ಮಣ್ಣಿನ ಇಟ್ಟಿಗೆಗಳು ಮತ್ತು ಇಂಟರ್‌ಲಾಕ್ ಬ್ಲಾಕ್‌ಗಳು">Natural Mud Bricks &amp; Interlock Blocks</h2>
-      </div>
-
-      <div class="grid-3">
-        <div class="card">
-          <h3>Interlock Mud Brick</h3>
-          <p class="spec">Size: 9 × 4.5 × 3 in / Custom</p>
-          <p data-en="Precision interlocking joints reduce mortar usage, speed up construction, and provide natural thermal insulation."
-             data-kn="ನಿಖರವಾದ ಇಂಟರ್‌ಲಾಕ್ ಜಾಯಿಂಟ್‌ಗಳು ಸಿಮೆಂಟ್ ಬಳಕೆಯನ್ನು ಕಡಿಮೆ ಮಾಡುತ್ತವೆ ಮತ್ತು ಮನೆಯನ್ನು ತಂಪಾಗಿರಿಸುತ್ತವೆ.">
-            Precision interlocking joints reduce mortar usage, speed up construction, and provide natural thermal insulation.
-          </p>
-        </div>
-        <div class="card">
-          <h3>Standard Natural Mud Brick</h3>
-          <p class="spec">Size: 9 × 4 × 3 in</p>
-          <p data-en="High-density earth bricks suitable for load-bearing walls, compound walls, and eco-friendly residences."
-             data-kn="ಮನೆ ಗೋಡೆಗಳು, ಕಾಂಪೌಂಡ್ ಗೋಡೆಗಳು ಮತ್ತು ಪರಿಸರ ಸ್ನೇಹಿ ಕಟ್ಟಡಗಳಿಗೆ ಸೂಕ್ತವಾದ ಬಲಿಷ್ಠ ಮಣ್ಣಿನ ಇಟ್ಟಿಗೆಗಳು.">
-            High-density earth bricks suitable for load-bearing walls, compound walls, and eco-friendly residences.
-          </p>
-        </div>
-        <div class="card">
-          <h3>Hollow Mud Blocks</h3>
-          <p class="spec">Size: 6-inch &amp; 8-inch Blocks</p>
-          <p data-en="Lightweight structural mud blocks offering superior heat resistance and faster wall coverage for large projects."
-             data-kn="ದೊಡ್ಡ ಕಟ್ಟಡಗಳಿಗೆ ವೇಗದ ನಿರ್ಮಾಣ ಮತ್ತು ಉತ್ತಮ ಉಷ್ಣ ನಿರೋಧಕ ಶಕ್ತಿ ನೀಡುವ ಹಾಲೋ ಮಡ್ ಬ್ಲಾಕ್‌ಗಳು.">
-            Lightweight structural mud blocks offering superior heat resistance and faster wall coverage for large projects.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- BENEFITS & PROCESS -->
-  <section id="process" class="section">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow" data-en="WHY CHOOSE OUR BRICKS" data-kn="ನಮ್ಮ ಇಟ್ಟಿಗೆಗಳ ವಿಶೇಷತೆ">WHY CHOOSE OUR BRICKS</span>
-        <h2 data-en="Built Around Natural Advantages" data-kn="ನೈಸರ್ಗಿಕ ಪ್ರಯೋಜನಗಳೊಂದಿಗೆ ನಿರ್ಮಾಣ">Built Around Natural Advantages</h2>
-      </div>
-      <div class="grid-4">
-        <div class="card">
-          <span class="step-num">01</span>
-          <h4 data-en="Natural Material" data-kn="ನೈಸರ್ಗಿಕ ಸಾಮಗ್ರಿ">Natural Material</h4>
-          <p data-en="Earth-based construction with low carbon footprint." data-kn="ಕಡಿಮೆ ಇಂಗಾಲದ ಹೆಜ್ಜೆಗುರುತಿನೊಂದಿಗೆ ನೈಸರ್ಗಿಕ ನಿರ್ಮಾಣ.">Earth-based construction with low carbon footprint.</p>
-        </div>
-        <div class="card">
-          <span class="step-num">02</span>
-          <h4 data-en="Thermal Comfort" data-kn="ತಂಪಾದ ವಾತಾವರಣ">Thermal Comfort</h4>
-          <p data-en="Keeps interiors naturally cooler in summer and warm in winter." data-kn="ಬೇಸಿಗೆಯಲ್ಲಿ ಮನೆಯ ಒಳಭಾಗವನ್ನು ತಂಪಾಗಿರಿಸುತ್ತದೆ.">Keeps interiors naturally cooler in summer and warm in winter.</p>
-        </div>
-        <div class="card">
-          <span class="step-num">03</span>
-          <h4 data-en="Strong & Durable" data-kn="ಬಲಿಷ್ಠ ಮತ್ತು ಬಾಳಿಕೆ">Strong &amp; Durable</h4>
-          <p data-en="Engineered for dependable structural strength." data-kn="ದೀರ್ಘಕಾಲ ಬಾಳಿಕೆ ಬರುವಂತೆ ತಯಾರಿಸಲಾಗಿದೆ.">Engineered for dependable structural strength.</p>
-        </div>
-        <div class="card">
-          <span class="step-num">04</span>
-          <h4 data-en="Cost Effective" data-kn="ವೆಚ್ಚ ಉಳಿತಾಯ">Cost Effective</h4>
-          <p data-en="Less plastering and faster masonry work with interlock design." data-kn="ಇಂಟರ್‌ಲಾಕ್ ವಿನ್ಯಾಸದಿಂದ ಪ್ಲಾಸ್ಟರಿಂಗ್ ವೆಚ್ಚ ಉಳಿತಾಯ.">Less plastering and faster masonry work with interlock design.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- REAL PROJECTS -->
-  <section id="projects" class="section section-alt">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow" data-en="REAL PROJECTS" data-kn="ಪೂರ್ಣಗೊಂಡ ಯೋಜನೆಗಳು">REAL PROJECTS</span>
-        <h2 data-en="See Natural Construction in Action" data-kn="ನೈಸರ್ಗಿಕ ನಿರ್ಮಾಣದ ನೈಜ ಯೋಜನೆಗಳು">See Natural Construction in Action</h2>
-      </div>
-      <div class="grid-3">
-        <div class="card">
-          <span class="badge">Residential</span>
-          <h3>Eco Courtyard Villa</h3>
-          <p>Karnataka • Interlock Mud Bricks</p>
-        </div>
-        <div class="card">
-          <span class="badge">Residential</span>
-          <h3>Modern Farm House</h3>
-          <p>Karnataka • Natural Mud Bricks</p>
-        </div>
-        <div class="card">
-          <span class="badge">Commercial</span>
-          <h3>Heritage Resort Cottages</h3>
-          <p>Karnataka • Hollow Mud Blocks</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- BILINGUAL BLOG SECTION -->
-  <section id="blog" class="section">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow" data-en="LATEST ARTICLES • ಕನ್ನಡ & ENGLISH" data-kn="ಇತ್ತೀಚಿನ ಲೇಖನಗಳು • ಕನ್ನಡ & ENGLISH">LATEST ARTICLES • ಕನ್ನಡ &amp; ENGLISH</span>
-        <h2 data-en="Mud Bricks & Construction Guides" data-kn="ಮಣ್ಣಿನ ಇಟ್ಟಿಗೆ ಮತ್ತು ನಿರ್ಮಾಣ ಮಾರ್ಗದರ್ಶಿ">Mud Bricks &amp; Construction Guides</h2>
-      </div>
-      <div id="bilingual-blog-list" class="grid-2"></div>
-    </div>
-  </section>
-
-  <!-- ORDER & ENQUIRY FORM (SYNCS TO SUPABASE whatsapp_enquiries) -->
-  <section id="order" class="section section-alt">
-    <div class="container grid-2">
-      <div>
-        <span class="eyebrow" data-en="BULK & RETAIL ORDERS" data-kn="ಸಗಟು ಮತ್ತು ಚಿಲ್ಲರೆ ಆರ್ಡರ್">BULK &amp; RETAIL ORDERS</span>
-        <h2 data-en="Order Mud Bricks / Request a Quote" data-kn="ಇಟ್ಟಿಗೆ ಆರ್ಡರ್ ಮಾಡಿ / ದರಪಟ್ಟಿ ಕೇಳಿ">Order Mud Bricks / Request a Quote</h2>
-        <p data-en="Submit your project details below. Our team will contact you with pricing and delivery schedule."
-           data-kn="ನಿಮ್ಮ ಯೋಜನೆಯ ವಿವರಗಳನ್ನು ಕೆಳಗೆ ನಮೂದಿಸಿ. ನಮ್ಮ ತಂಡವು ದರ ಮತ್ತು ವಿತರಣಾ ಮಾಹಿತಿಯೊಂದಿಗೆ ನಿಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸುತ್ತದೆ.">
-          Submit your project details below. Our team will contact you with pricing and delivery schedule.
-        </p>
-        <div class="contact-box">
-          <p><strong>Hours:</strong> Mon - Sat: 9:00 AM - 6:00 PM</p>
-          <p><strong>Email:</strong> admin@naturalbrick.site.je</p>
-        </div>
-      </div>
-
-      <form id="enquiry-form" class="card form-card">
-        <label>
-          <span data-en="Your Name *" data-kn="ನಿಮ್ಮ ಹೆಸರು *">Your Name *</span>
-          <input type="text" id="cust-name" required placeholder="Enter your name">
-        </label>
-        <label>
-          <span data-en="Phone / WhatsApp Number *" data-kn="ಫೋನ್ / ವಾಟ್ಸಾಪ್ ಸಂಖ್ಯೆ *">Phone / WhatsApp Number *</span>
-          <input type="tel" id="cust-phone" required placeholder="Enter 10-digit mobile number">
-        </label>
-        <label>
-          <span data-en="Brick Type" data-kn="ಇಟ್ಟಿಗೆಯ ವಿಧ">Brick Type</span>
-          <select id="cust-item">
-            <option value="Interlock Mud Bricks">Interlock Mud Bricks</option>
-            <option value="Standard Natural Mud Bricks">Standard Natural Mud Bricks</option>
-            <option value="Hollow Mud Blocks">Hollow Mud Blocks</option>
-          </select>
-        </label>
         <div class="grid-2">
-          <label>
-            <span data-en="Quantity (Approx)" data-kn="ಅಂದಾಜು ಸಂಖ್ಯೆ">Quantity (Approx)</span>
-            <input type="text" id="cust-qty" placeholder="e.g. 3000 bricks">
-          </label>
-          <label>
-            <span data-en="Delivery Location" data-kn="ವಿತರಣಾ ಸ್ಥಳ">Delivery Location</span>
-            <input type="text" id="cust-location" placeholder="City / Village">
-          </label>
+          <div>
+            <div class="field">
+              <label for="bType" data-t="lblType">Brick Type</label>
+              <select id="bType" onchange="calcBricks()">
+                <option value="interlock" data-rate="28" data-per="6.5">Interlock Mud Brick (₹28)</option>
+                <option value="mud" data-rate="14" data-per="8.5">Natural Mud Brick (₹14)</option>
+                <option value="hollow" data-rate="36" data-per="4.5">Hollow Mud Block (₹36)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="wLen" data-t="lblLen">Length (Feet)</label>
+              <input type="number" id="wLen" value="30" min="1" step="0.5" oninput="calcBricks()" />
+            </div>
+            <div class="field">
+              <label for="wHei" data-t="lblHei">Height (Feet)</label>
+              <input type="number" id="wHei" value="10" min="1" step="0.5" oninput="calcBricks()" />
+            </div>
+            <div class="field">
+              <label for="wWaste" data-t="lblWaste">Wastage (%)</label>
+              <input type="number" id="wWaste" value="5" min="0" max="30" step="1" oninput="calcBricks()" />
+            </div>
+          </div>
+
+          <div class="calc-out">
+            <div>
+              <small data-t="lblReq">Bricks Required</small>
+              <div class="big-num" id="outCount">2,048</div>
+              <p id="outArea" style="font-size:0.84rem; color:#66564e;">300 sq.ft • 5% wastage</p>
+            </div>
+
+            <div class="mini-stats">
+              <div>
+                <small data-t="lblCost">Est. Cost</small>
+                <strong id="outCost" style="display:block; font-size:1.05rem;">₹57,344</strong>
+              </div>
+              <div>
+                <small data-t="lblRate">Rate</small>
+                <strong id="outRate" style="display:block; font-size:1.05rem;">₹28</strong>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-accent" onclick="sendCalcToForm()" data-t="btnUse">
+              Use in Contact Enquiry ↓
+            </button>
+          </div>
         </div>
-        <label>
-          <span data-en="Notes / Message" data-kn="ಹೆಚ್ಚುವರಿ ಮಾಹಿತಿ">Notes / Message</span>
-          <textarea id="cust-notes" rows="3" placeholder="Any specific size or delivery date..."></textarea>
-        </label>
-        <button type="submit" id="enquiry-submit" class="btn btn-primary" data-en="Submit Order / Enquiry" data-kn="ಆರ್ಡರ್ / ವಿಚಾರಣೆ ಕಳುಹಿಸಿ">Submit Order / Enquiry</button>
-        <p id="enquiry-status" class="status-msg"></p>
-      </form>
+      </div>
     </div>
   </section>
 
-  <!-- FOOTER -->
-  <footer class="site-footer">
-    <div class="container footer-wrap">
-      <p>© 2026 Natural Mud Bricks. All rights reserved.</p>
-      <p>Hosted securely on Cloudflare Pages</p>
-    </div>
-  </footer>
+  <!-- OUR PROJECTS & GALLERY -->
+  <section id="gallery-sec">
+    <div class="wrap">
+      <div class="card">
+        <h2 class="sec-title" data-t="galTitle">Our Projects &amp; Gallery</h2>
+        <p class="sec-sub" data-t="galSub">Upload images to assets/images/ on GitHub to display them here.</p>
 
-  <!-- FLOATING GEMINI AI CHATBOT -->
-  <div id="cbc-chat-wrap">
-    <button type="button" id="cbc-chat-toggle">💬 Natural Mud Bricks AI</button>
-    <div id="cbc-chat-box">
-      <div class="chat-header">
-        <strong>Natural Mud Bricks Assistant</strong>
-        <button type="button" id="cbc-chat-close">×</button>
+        <div class="filter-bar">
+          <button type="button" class="chip active" onclick="setFilter('all', this)">All</button>
+          <button type="button" class="chip" onclick="setFilter('projects', this)">Our Projects</button>
+          <button type="button" class="chip" onclick="setFilter('gallery', this)">Gallery</button>
+        </div>
+
+        <div class="gallery-grid" id="galleryList"></div>
       </div>
-      <div id="cbc-chat-messages">
-        <div class="chat-msg bot">ನಮಸ್ಕಾರ! ಮಡ್ ಬ್ರಿಕ್ಸ್, ಸೈಜ್‌ಗಳು ಅಥವಾ ಆರ್ಡರ್ ಬಗ್ಗೆ ಕನ್ನಡ/English ನಲ್ಲಿ ಕೇಳಿ.</div>
-      </div>
-      <div class="chat-footer">
-        <input type="text" id="cbc-chat-phone" placeholder="Phone (optional, for callback)">
-        <div class="chat-input-row">
-          <input type="text" id="cbc-chat-input" placeholder="Type message...">
-          <button type="button" id="cbc-chat-send">Send</button>
+    </div>
+  </section>
+
+  <!-- AI CHATBOT & CONTACT -->
+  <section id="contact-sec">
+    <div class="wrap grid-2">
+      <!-- AI CHATBOT -->
+      <div class="card" id="chat-sec">
+        <h2 class="sec-title" data-t="chatTitle">AI Chatbot</h2>
+        <p class="sec-sub" data-t="chatSub">Ask about bricks, cooling, interlock walls, or estimates.</p>
+
+        <div class="chat-log" id="chatLog">
+          <div class="bubble ai">Hello! Ask about Interlock Mud Bricks, brick count, or delivery.</div>
+        </div>
+
+        <div class="chat-row">
+          <input type="text" id="chatIn" placeholder="Ask a question..." onkeydown="if(event.key==='Enter') askBot()" />
+          <button type="button" class="btn btn-accent" style="width:auto;" onclick="askBot()" data-t="btnAsk">Send</button>
         </div>
       </div>
+
+      <!-- CONTACT (SUPABASE whatsapp_enquiries + WHATSAPP) -->
+      <div class="card">
+        <h2 class="sec-title" data-t="contactTitle">Contact</h2>
+        <p class="sec-sub" data-t="contactSub">Sends to Supabase (whatsapp_enquiries) or WhatsApp.</p>
+
+        <form id="contactForm" onsubmit="saveEnquiry(event)">
+          <div class="field">
+            <label for="cName" data-t="lblName">Name *</label>
+            <input type="text" id="cName" required placeholder="Your name" />
+          </div>
+          <div class="field">
+            <label for="cPhone" data-t="lblPhone">Phone / WhatsApp *</label>
+            <input type="tel" id="cPhone" required placeholder="10-digit number" />
+          </div>
+          <div class="field">
+            <label for="cPlace" data-t="lblPlace">Location</label>
+            <input type="text" id="cPlace" placeholder="City / Village" />
+          </div>
+          <div class="field">
+            <label for="cMsg" data-t="lblMsg">Message / Brick Requirement</label>
+            <textarea id="cMsg" rows="2" placeholder="Brick quantity or enquiry..."></textarea>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="submit" class="btn btn-accent" style="flex:1;" data-t="btnSave">Save Enquiry</button>
+            <button type="button" class="btn btn-wa" style="flex:1;" onclick="sendWhatsApp()" data-t="btnWa">WhatsApp</button>
+          </div>
+
+          <div class="feedback" id="cStatus"></div>
+        </form>
+      </div>
     </div>
+  </section>
+
+  <div class="float-actions">
+    <a href="#chat-sec" class="pill-btn" style="background:var(--accent-dark);">AI Chat</a>
+    <button type="button" class="pill-btn" style="background:var(--wa);" onclick="sendWhatsApp()">WhatsApp</button>
   </div>
 
-  <script src="app.js"></script>
+  <script>
+    const APP_CFG = {
+      WHATSAPP_PHONE: "919999999999",
+      SUPABASE_URL: "",
+      SUPABASE_ANON_KEY: "",
+      TABLE: "whatsapp_enquiries",
+      GEMINI_API_KEY: ""
+    };
+
+    const MEDIA_ITEMS = [
+      { type: "projects", title: "Project 1 — Mud Brick House", sub: "Completed structural wall work", src: "assets/images/image_b33e7a.jpg", fallback: "Project 1\nassets/images/image_b33e7a.jpg" },
+      { type: "gallery", title: "Gallery 1 — Interlock Bricks", sub: "Uniform interlocking blocks", src: "assets/images/image_b345da.jpg", fallback: "Gallery 1\nassets/images/image_b345da.jpg" },
+      { type: "projects", title: "Project 2 — Boundary Wall", sub: "Natural mud block construction", src: "assets/images/project2.jpg", fallback: "Project 2\nassets/images/project2.jpg" }
+    ];
+
+    const TEXT = {
+      en: {
+        brand: "Natural Mud Bricks",
+        navCalc: "Brick Calculator",
+        navGal: "Projects & Gallery",
+        navChat: "AI Chatbot",
+        navContact: "Contact",
+        calcTitle: "Brick Calculator",
+        calcSub: "Enter length and height in feet to calculate required bricks.",
+        lblType: "Brick Type",
+        lblLen: "Length (Feet)",
+        lblHei: "Height (Feet)",
+        lblWaste: "Wastage (%)",
+        lblReq: "Bricks Required",
+        lblCost: "Est. Cost",
+        lblRate: "Rate",
+        btnUse: "Use in Contact Enquiry ↓",
+        galTitle: "Our Projects & Gallery",
+        galSub: "Upload images to assets/images/ on GitHub to display them here.",
+        chatTitle: "AI Chatbot",
+        chatSub: "Ask about bricks, cooling, interlock walls, or estimates.",
+        btnAsk: "Send",
+        contactTitle: "Contact",
+        contactSub: "Sends to Supabase (whatsapp_enquiries) or WhatsApp.",
+        lblName: "Name *",
+        lblPhone: "Phone / WhatsApp *",
+        lblPlace: "Location",
+        lblMsg: "Message / Brick Requirement",
+        btnSave: "Save Enquiry",
+        btnWa: "WhatsApp"
+      },
+      kn: {
+        brand: "ನ್ಯಾಚುರಲ್ ಮಣ್ಣಿನ ಇಟ್ಟಿಗೆಗಳು",
+        navCalc: "ಇಟ್ಟಿಗೆ ಕ್ಯಾಲ್ಕುಲೇಟರ್",
+        navGal: "ಪ್ರಾಜೆಕ್ಟ್ & ಗ್ಯಾಲರಿ",
+        navChat: "AI ಚಾಟ್‌ಬಾಟ್",
+        navContact: "ಸಂಪರ್ಕ",
+        calcTitle: "ಇಟ್ಟಿಗೆ ಕ್ಯಾಲ್ಕುಲೇಟರ್",
+        calcSub: "ಉದ್ದ ಮತ್ತು ಎತ್ತರವನ್ನು ಅಡಿಗಳಲ್ಲಿ ಹಾಕಿ ಬೇಕಾದ ಇಟ್ಟಿಗೆಗಳನ್ನು ಲೆಕ್ಕ ಹಾಕಿ.",
+        lblType: "ಇಟ್ಟಿಗೆ ವಿಧ",
+        lblLen: "ಉದ್ದ (ಅಡಿಗಳಲ್ಲಿ)",
+        lblHei: "ಎತ್ತರ (ಅಡಿಗಳಲ್ಲಿ)",
+        lblWaste: "ವೇಸ್ಟೇಜ್ (%)",
+        lblReq: "ಬೇಕಾದ ಇಟ್ಟಿಗೆಗಳು",
+        lblCost: "ಅಂದಾಜು ವೆಚ್ಚ",
+        lblRate: "ದರ",
+        btnUse: "ಸಂಪರ್ಕ ಫಾರ್ಮ್‌ಗೆ ಕಳುಹಿಸಿ ↓",
+        galTitle: "ನಮ್ಮ ಪ್ರಾಜೆಕ್ಟ್‌ಗಳು ಮತ್ತು ಗ್ಯಾಲರಿ",
+        galSub: "GitHub ನಲ್ಲಿ assets/images/ ಒಳಗೆ ಫೋಟೋ ಹಾಕಿದರೆ ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.",
+        chatTitle: "AI ಚಾಟ್‌ಬಾಟ್",
+        chatSub: "ಇಟ್ಟಿಗೆ, ಮನೆಯ ತಂಪು, ಇಂಟರ್‌ಲಾಕ್ ಗೋಡೆ ಅಥವಾ ಅಂದಾಜು ಬಗ್ಗೆ ಕೇಳಿ.",
+        btnAsk: "ಕಳುಹಿಸಿ",
+        contactTitle: "ಸಂಪರ್ಕ",
+        contactSub: "Supabase (whatsapp_enquiries) ಅಥವಾ WhatsApp ಗೆ ಕಳುಹಿಸುತ್ತದೆ.",
+        lblName: "ಹೆಸರು *",
+        lblPhone: "ಫೋನ್ / WhatsApp *",
+        lblPlace: "ಸ್ಥಳ",
+        lblMsg: "ಸಂದೇಶ / ಬೇಕಾದ ಇಟ್ಟಿಗೆ ಸಂಖ್ಯೆ",
+        btnSave: "ವಿಚಾರಣೆ ಸೇವ್ ಮಾಡಿ",
+        btnWa: "WhatsApp"
+      }
+    };
+
+    let lang = "en";
+    let calcSummary = "";
+
+    function switchLang() {
+      lang = lang === "en" ? "kn" : "en";
+      document.getElementById("langBtn").classList.toggle("active", lang === "kn");
+      document.querySelectorAll("[data-t]").forEach((el) => {
+        const k = el.getAttribute("data-t");
+        if (TEXT[lang][k]) el.textContent = TEXT[lang][k];
+      });
+      calcBricks();
+    }
+
+    function calcBricks() {
+      const sel = document.getElementById("bType");
+      const opt = sel.options[sel.selectedIndex];
+      const rate = Number(opt.dataset.rate) || 28;
+      const per = Number(opt.dataset.per) || 6.5;
+      const l = Math.max(0, Number(document.getElementById("wLen").value) || 0);
+      const h = Math.max(0, Number(document.getElementById("wHei").value) || 0);
+      const w = Math.max(0, Number(document.getElementById("wWaste").value) || 0);
+
+      const area = l * h;
+      const count = Math.ceil(area * per * (1 + w / 100));
+      const cost = count * rate;
+
+      document.getElementById("outCount").textContent = count.toLocaleString("en-IN");
+      document.getElementById("outCost").textContent = "₹" + cost.toLocaleString("en-IN");
+      document.getElementById("outRate").textContent = "₹" + rate;
+      document.getElementById("outArea").textContent = `${area.toLocaleString("en-IN")} sq.ft • ${w}% wastage`;
+
+      calcSummary = `${opt.text} - ${count} bricks (${l}x${h}ft, ~₹${cost.toLocaleString("en-IN")})`;
+    }
+
+    function sendCalcToForm() {
+      document.getElementById("cMsg").value = calcSummary;
+      document.getElementById("contact-sec").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function drawGallery(filter) {
+      const box = document.getElementById("galleryList");
+      const rows = filter === "all" ? MEDIA_ITEMS : MEDIA_ITEMS.filter((x) => x.type === filter);
+      box.innerHTML = rows
+        .map(
+          (item) => `
+          <div class="g-card">
+            <div class="g-media">
+              <img src="${item.src}" alt="${item.title}"
+                   onload="this.nextElementSibling.style.display='none'"
+                   onerror="this.style.display='none'" />
+              <span style="white-space:pre-line; padding:8px;">${item.fallback}</span>
+            </div>
+            <div class="g-info">
+              <h3>${item.title}</h3>
+              <p>${item.sub}</p>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function setFilter(filter, btn) {
+      document.querySelectorAll(".chip").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      drawGallery(filter);
+    }
+
+    function addBubble(text, who) {
+      const log = document.getElementById("chatLog");
+      const d = document.createElement("div");
+      d.className = `bubble ${who}`;
+      d.textContent = text;
+      log.appendChild(d);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function quickBotReply(q) {
+      const s = q.toLowerCase();
+      if (s.includes("cool") || s.includes("heat") || s.includes("ತಂಪು")) {
+        return "Natural mud bricks provide better indoor thermal comfort compared to conventional walls.";
+      }
+      if (s.includes("interlock") || s.includes("ಇಂಟರ್")) {
+        return "Interlock mud bricks fit together cleanly for aligned stacking. Check the Brick Calculator above for estimates.";
+      }
+      return "Use the Brick Calculator for counts, browse Projects & Gallery, or submit your details in Contact.";
+    }
+
+    async function askBot() {
+      const inp = document.getElementById("chatIn");
+      const q = inp.value.trim();
+      if (!q) return;
+      addBubble(q, "me");
+      inp.value = "";
+
+      if (!APP_CFG.GEMINI_API_KEY) {
+        addBubble(quickBotReply(q), "ai");
+        return;
+      }
+
+      addBubble("...", "ai");
+      const last = document.getElementById("chatLog").lastChild;
+
+      try {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(APP_CFG.GEMINI_API_KEY)}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: `Answer briefly about Natural Mud Bricks in English or Kannada: ${q}` }] }]
+            })
+          }
+        );
+        const data = await res.json();
+        last.textContent = data?.candidates?.[0]?.content?.parts?.[0]?.text || quickBotReply(q);
+      } catch {
+        last.textContent = quickBotReply(q);
+      }
+    }
+
+    async function saveEnquiry(e) {
+      e.preventDefault();
+      const st = document.getElementById("cStatus");
+      const payload = {
+        name: document.getElementById("cName").value.trim(),
+        phone: document.getElementById("cPhone").value.trim(),
+        location: document.getElementById("cPlace").value.trim(),
+        message: document.getElementById("cMsg").value.trim()
+      };
+
+      if (!APP_CFG.SUPABASE_URL || !APP_CFG.SUPABASE_ANON_KEY) {
+        st.style.color = "#9a3b24";
+        st.textContent = "Set SUPABASE_URL & SUPABASE_ANON_KEY in APP_CFG or click WhatsApp.";
+        return;
+      }
+
+      st.style.color = "#5b2214";
+      st.textContent = "Saving...";
+
+      try {
+        const res = await fetch(`${APP_CFG.SUPABASE_URL}/rest/v1/${APP_CFG.TABLE}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: APP_CFG.SUPABASE_ANON_KEY,
+            Authorization: `Bearer ${APP_CFG.SUPABASE_ANON_KEY}`,
+            Prefer: "return=minimal"
+          },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error();
+        st.style.color = "#1ea952";
+        st.textContent = "Saved to whatsapp_enquiries!";
+        document.getElementById("contactForm").reset();
+        calcBricks();
+      } catch {
+        st.style.color = "#b8292f";
+        st.textContent = "Save failed. Check Supabase URL, key, table columns, or RLS.";
+      }
+    }
+
+    function sendWhatsApp() {
+      const name = document.getElementById("cName").value.trim() || "-";
+      const phone = document.getElementById("cPhone").value.trim() || "-";
+      const place = document.getElementById("cPlace").value.trim() || "-";
+      const msg = document.getElementById("cMsg").value.trim() || calcSummary || "-";
+      const txt = encodeURIComponent(`Natural Mud Bricks Enquiry\nName: ${name}\nPhone: ${phone}\nLocation: ${place}\nDetails: ${msg}`);
+      window.open(`https://wa.me/${APP_CFG.WHATSAPP_PHONE}?text=${txt}`, "_blank");
+    }
+
+    calcBricks();
+    drawGallery("all");
+  </script>
 </body>
 </html>
