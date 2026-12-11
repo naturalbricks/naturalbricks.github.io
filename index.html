@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Natural Mud Bricks — Calculator, Gallery, AI &amp; Contact</title>
+  <title>Natural Mud Bricks — Projects, AI Assistant &amp; Contact</title>
   <style>
     :root {
       --bg: #f6f1eb;
@@ -14,7 +14,7 @@
       --accent-dark: #5b2214;
       --wa: #1ea952;
       --line: #e4d6c8;
-      --radius: 16px;
+      --radius: 18px;
     }
 
     * {
@@ -31,46 +31,59 @@
       font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.5;
-      padding-bottom: 84px;
+      line-height: 1.55;
+      padding-bottom: 92px;
     }
 
     .wrap {
-      max-width: 1060px;
+      max-width: 1080px;
       margin: 0 auto;
       padding: 0 16px;
     }
 
-    /* Compact Top Bar */
+    /* Premium Header */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 30;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(8px);
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line);
     }
 
     .topbar-inner {
-      min-height: 60px;
+      min-height: 62px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
     .brand {
-      font-weight: 800;
-      color: var(--accent-dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
       text-decoration: none;
-      font-size: 1rem;
+      color: var(--accent-dark);
+      font-weight: 800;
+      font-size: 1.04rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(154, 59, 36, 0.16);
     }
 
     .nav-tabs {
       display: flex;
-      gap: 12px;
+      gap: 14px;
       overflow-x: auto;
+      padding: 4px 0;
     }
 
     .nav-tabs a {
@@ -79,10 +92,13 @@
       font-size: 0.88rem;
       font-weight: 600;
       white-space: nowrap;
+      padding: 4px 2px;
+      border-bottom: 2px solid transparent;
     }
 
     .nav-tabs a:hover {
       color: var(--accent);
+      border-bottom-color: var(--accent);
     }
 
     .lang-btn {
@@ -90,7 +106,7 @@
       background: #fff;
       color: var(--accent);
       border-radius: 999px;
-      padding: 5px 12px;
+      padding: 6px 13px;
       font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
@@ -101,23 +117,42 @@
       color: #fff;
     }
 
-    /* Sections */
+    /* Sections & Premium Cards */
     section {
-      padding: 22px 0;
+      padding: 24px 0;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: 0 8px 24px rgba(91, 34, 20, 0.06);
+      padding: 22px;
+      box-shadow: 0 12px 28px rgba(91, 34, 20, 0.06);
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
     }
 
     .sec-title {
-      font-size: 1.3rem;
+      font-size: 1.32rem;
       color: var(--accent-dark);
-      margin-bottom: 4px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .pill-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(154, 59, 36, 0.09);
+      padding: 4px 10px;
+      border-radius: 999px;
     }
 
     .sec-sub {
@@ -126,99 +161,71 @@
       margin-bottom: 16px;
     }
 
-    /* Calculator */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
+    /* AI Assistant Spotlight */
+    .ai-card {
+      border-top: 4px solid var(--accent);
     }
 
-    .field {
+    .prompt-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
       margin-bottom: 12px;
     }
 
-    label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin-bottom: 5px;
+    .q-chip {
+      border: 1px solid var(--line);
+      background: #fcf8f4;
+      color: var(--accent-dark);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
     }
 
-    input,
-    select,
-    textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1.5px solid var(--line);
-      border-radius: 10px;
-      font-size: 0.94rem;
-      font-family: inherit;
-      background: #fff;
-      color: var(--ink);
-    }
-
-    input:focus,
-    select:focus,
-    textarea:focus {
-      outline: none;
+    .q-chip:hover {
       border-color: var(--accent);
+      background: #fff;
     }
 
-    .calc-out {
-      background: #fcf7f2;
-      border: 1.5px dashed var(--accent);
+    .chat-log {
+      height: 290px;
+      overflow-y: auto;
+      background: #faf6f2;
+      border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 16px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .big-num {
-      font-size: 2rem;
-      font-weight: 800;
-      color: var(--accent);
-      line-height: 1.15;
-    }
-
-    .mini-stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
       gap: 10px;
+      margin-bottom: 12px;
     }
 
-    .mini-stats div {
+    .bubble {
+      max-width: 86%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      white-space: pre-line;
+      box-shadow: 0 2px 6px rgba(34, 23, 19, 0.04);
+    }
+
+    .bubble.ai {
       background: #fff;
       border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 10px;
-      font-size: 0.85rem;
+      align-self: flex-start;
     }
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      border: none;
-      border-radius: 11px;
-      padding: 11px 16px;
-      font-weight: 700;
-      font-size: 0.92rem;
-      cursor: pointer;
-      text-decoration: none;
-    }
-
-    .btn-accent {
+    .bubble.me {
       background: var(--accent);
       color: #fff;
-      width: 100%;
+      align-self: flex-end;
     }
 
-    .btn-wa {
-      background: var(--wa);
-      color: #fff;
+    .chat-row {
+      display: flex;
+      gap: 8px;
     }
 
     /* Projects & Gallery */
@@ -226,14 +233,14 @@
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .chip {
       border: 1px solid var(--line);
       background: #fff;
       color: var(--ink);
-      padding: 6px 13px;
+      padding: 7px 14px;
       border-radius: 999px;
       font-size: 0.84rem;
       font-weight: 600;
@@ -249,19 +256,25 @@
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
+      gap: 16px;
     }
 
     .g-card {
       border: 1px solid var(--line);
-      border-radius: 14px;
+      border-radius: 16px;
       overflow: hidden;
       background: #fff;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .g-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(91, 34, 20, 0.08);
     }
 
     .g-media {
-      height: 165px;
-      background: linear-gradient(135deg, #6e2b1b, #bd5c3f);
+      height: 175px;
+      background: linear-gradient(135deg, var(--accent-dark), var(--accent));
       color: #fff;
       display: flex;
       align-items: center;
@@ -280,57 +293,101 @@
     }
 
     .g-info {
-      padding: 12px;
+      padding: 13px 14px;
     }
 
     .g-info h3 {
-      font-size: 0.96rem;
+      font-size: 0.98rem;
       color: var(--accent-dark);
-      margin-bottom: 3px;
+      margin-bottom: 4px;
     }
 
     .g-info p {
-      font-size: 0.83rem;
+      font-size: 0.84rem;
       color: var(--muted);
     }
 
-    /* AI Chatbot */
-    .chat-log {
-      height: 250px;
-      overflow-y: auto;
-      background: #faf6f2;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      margin-bottom: 10px;
+    /* Contact */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
     }
 
-    .bubble {
-      max-width: 85%;
-      padding: 9px 12px;
-      border-radius: 12px;
-      font-size: 0.88rem;
-      white-space: pre-line;
+    .field {
+      margin-bottom: 12px;
     }
 
-    .bubble.ai {
+    label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid var(--line);
+      border-radius: 11px;
+      font-size: 0.94rem;
+      font-family: inherit;
       background: #fff;
-      border: 1px solid var(--line);
-      align-self: flex-start;
+      color: var(--ink);
     }
 
-    .bubble.me {
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-accent {
       background: var(--accent);
       color: #fff;
-      align-self: flex-end;
     }
 
-    .chat-row {
+    .btn-wa {
+      background: var(--wa);
+      color: #fff;
+    }
+
+    .info-panel {
+      background: #fcf8f4;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
       display: flex;
-      gap: 8px;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .info-panel h3 {
+      font-size: 1rem;
+      color: var(--accent-dark);
+      margin-bottom: 6px;
+    }
+
+    .info-panel p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 8px;
     }
 
     .feedback {
@@ -353,16 +410,16 @@
     .pill-btn {
       border: none;
       border-radius: 999px;
-      padding: 11px 15px;
+      padding: 11px 16px;
       font-size: 0.85rem;
       font-weight: 700;
       color: #fff;
       text-decoration: none;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 8px 20px rgba(34, 23, 19, 0.2);
     }
 
-    @media (max-width: 800px) {
+    @media (max-width: 820px) {
       .grid-2,
       .gallery-grid {
         grid-template-columns: 1fr;
@@ -373,81 +430,54 @@
 <body>
   <header class="topbar">
     <div class="wrap topbar-inner">
-      <a href="#calc-sec" class="brand" data-t="brand">Natural Mud Bricks</a>
+      <a href="#chat-sec" class="brand">
+        <span class="brand-dot"></span>
+        <span data-t="brand">Natural Mud Bricks</span>
+      </a>
       <nav class="nav-tabs">
-        <a href="#calc-sec" data-t="navCalc">Brick Calculator</a>
+        <a href="#chat-sec" data-t="navChat">AI Assistant</a>
         <a href="#gallery-sec" data-t="navGal">Projects &amp; Gallery</a>
-        <a href="#chat-sec" data-t="navChat">AI Chatbot</a>
         <a href="#contact-sec" data-t="navContact">Contact</a>
       </nav>
       <button type="button" class="lang-btn" id="langBtn" onclick="switchLang()">EN / ಕನ್ನಡ</button>
     </div>
   </header>
 
-  <!-- BRICK CALCULATOR -->
-  <section id="calc-sec">
+  <!-- 1. AI ASSISTANT (SAVED COMPANY KNOWLEDGE: BRICK SIZE, BENEFITS, LABOUR, HISTORY) -->
+  <section id="chat-sec">
     <div class="wrap">
-      <div class="card">
-        <h1 class="sec-title" data-t="calcTitle">Brick Calculator</h1>
-        <p class="sec-sub" data-t="calcSub">Enter length and height in feet to calculate required bricks.</p>
+      <div class="card ai-card">
+        <div class="sec-head">
+          <h1 class="sec-title" data-t="chatTitle">AI Brick &amp; Project Assistant</h1>
+          <span class="pill-tag" data-t="kbBadge">Saved Company Knowledge</span>
+        </div>
+        <p class="sec-sub" data-t="chatSub">Answers from our saved brick sizes, benefits, labour details, and construction history.</p>
 
-        <div class="grid-2">
-          <div>
-            <div class="field">
-              <label for="bType" data-t="lblType">Brick Type</label>
-              <select id="bType" onchange="calcBricks()">
-                <option value="interlock" data-rate="28" data-per="6.5">Interlock Mud Brick (₹28)</option>
-                <option value="mud" data-rate="14" data-per="8.5">Natural Mud Brick (₹14)</option>
-                <option value="hollow" data-rate="36" data-per="4.5">Hollow Mud Block (₹36)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="wLen" data-t="lblLen">Length (Feet)</label>
-              <input type="number" id="wLen" value="30" min="1" step="0.5" oninput="calcBricks()" />
-            </div>
-            <div class="field">
-              <label for="wHei" data-t="lblHei">Height (Feet)</label>
-              <input type="number" id="wHei" value="10" min="1" step="0.5" oninput="calcBricks()" />
-            </div>
-            <div class="field">
-              <label for="wWaste" data-t="lblWaste">Wastage (%)</label>
-              <input type="number" id="wWaste" value="5" min="0" max="30" step="1" oninput="calcBricks()" />
-            </div>
-          </div>
+        <div class="prompt-chips">
+          <button type="button" class="q-chip" onclick="useSampleQuestion('What are your brick sizes and dimensions?')">Brick Sizes</button>
+          <button type="button" class="q-chip" onclick="useSampleQuestion('What are the benefits of your mud and interlock bricks?')">Benefits</button>
+          <button type="button" class="q-chip" onclick="useSampleQuestion('How does labour and wall estimation work?')">Labour &amp; Estimation</button>
+          <button type="button" class="q-chip" onclick="useSampleQuestion('Tell me about your construction history and past projects.')">Construction History</button>
+        </div>
 
-          <div class="calc-out">
-            <div>
-              <small data-t="lblReq">Bricks Required</small>
-              <div class="big-num" id="outCount">2,048</div>
-              <p id="outArea" style="font-size:0.84rem; color:#66564e;">300 sq.ft • 5% wastage</p>
-            </div>
+        <div class="chat-log" id="chatLog">
+          <div class="bubble ai">Namaskara! Ask me about our brick sizes, benefits, labour work, or past construction history.</div>
+        </div>
 
-            <div class="mini-stats">
-              <div>
-                <small data-t="lblCost">Est. Cost</small>
-                <strong id="outCost" style="display:block; font-size:1.05rem;">₹57,344</strong>
-              </div>
-              <div>
-                <small data-t="lblRate">Rate</small>
-                <strong id="outRate" style="display:block; font-size:1.05rem;">₹28</strong>
-              </div>
-            </div>
-
-            <button type="button" class="btn btn-accent" onclick="sendCalcToForm()" data-t="btnUse">
-              Use in Contact Enquiry ↓
-            </button>
-          </div>
+        <div class="chat-row">
+          <input type="text" id="chatIn" placeholder="Ask about brick size, benefits, labour, or projects..." onkeydown="if(event.key==='Enter') askBot()" />
+          <button type="button" class="btn btn-accent" onclick="askBot()" data-t="btnAsk">Ask</button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- OUR PROJECTS & GALLERY -->
+  <!-- 2. OUR PROJECTS & GALLERY -->
   <section id="gallery-sec">
     <div class="wrap">
       <div class="card">
         <h2 class="sec-title" data-t="galTitle">Our Projects &amp; Gallery</h2>
-        <p class="sec-sub" data-t="galSub">Upload images to assets/images/ on GitHub to display them here.</p>
+        <p class="sec-sub" data-t="galSub">Place photos inside assets/images/ on GitHub to display them automatically.</p>
 
         <div class="filter-bar">
           <button type="button" class="chip active" onclick="setFilter('all', this)">All</button>
@@ -460,54 +490,52 @@
     </div>
   </section>
 
-  <!-- AI CHATBOT & CONTACT -->
+  <!-- 3. CONTACT (SUPABASE whatsapp_enquiries + WHATSAPP) -->
   <section id="contact-sec">
-    <div class="wrap grid-2">
-      <!-- AI CHATBOT -->
-      <div class="card" id="chat-sec">
-        <h2 class="sec-title" data-t="chatTitle">AI Chatbot</h2>
-        <p class="sec-sub" data-t="chatSub">Ask about bricks, cooling, interlock walls, or estimates.</p>
-
-        <div class="chat-log" id="chatLog">
-          <div class="bubble ai">Hello! Ask about Interlock Mud Bricks, brick count, or delivery.</div>
-        </div>
-
-        <div class="chat-row">
-          <input type="text" id="chatIn" placeholder="Ask a question..." onkeydown="if(event.key==='Enter') askBot()" />
-          <button type="button" class="btn btn-accent" style="width:auto;" onclick="askBot()" data-t="btnAsk">Send</button>
-        </div>
-      </div>
-
-      <!-- CONTACT (SUPABASE whatsapp_enquiries + WHATSAPP) -->
+    <div class="wrap">
       <div class="card">
-        <h2 class="sec-title" data-t="contactTitle">Contact</h2>
-        <p class="sec-sub" data-t="contactSub">Sends to Supabase (whatsapp_enquiries) or WhatsApp.</p>
+        <h2 class="sec-title" data-t="contactTitle">Contact &amp; Enquiry</h2>
+        <p class="sec-sub" data-t="contactSub">Saves directly to Supabase (whatsapp_enquiries) or connects on WhatsApp.</p>
 
-        <form id="contactForm" onsubmit="saveEnquiry(event)">
-          <div class="field">
-            <label for="cName" data-t="lblName">Name *</label>
-            <input type="text" id="cName" required placeholder="Your name" />
-          </div>
-          <div class="field">
-            <label for="cPhone" data-t="lblPhone">Phone / WhatsApp *</label>
-            <input type="tel" id="cPhone" required placeholder="10-digit number" />
-          </div>
-          <div class="field">
-            <label for="cPlace" data-t="lblPlace">Location</label>
-            <input type="text" id="cPlace" placeholder="City / Village" />
-          </div>
-          <div class="field">
-            <label for="cMsg" data-t="lblMsg">Message / Brick Requirement</label>
-            <textarea id="cMsg" rows="2" placeholder="Brick quantity or enquiry..."></textarea>
-          </div>
+        <div class="grid-2">
+          <form id="contactForm" onsubmit="saveEnquiry(event)">
+            <div class="field">
+              <label for="cName" data-t="lblName">Your Name *</label>
+              <input type="text" id="cName" required placeholder="Enter your name" />
+            </div>
+            <div class="field">
+              <label for="cPhone" data-t="lblPhone">Phone / WhatsApp *</label>
+              <input type="tel" id="cPhone" required placeholder="10-digit mobile number" />
+            </div>
+            <div class="field">
+              <label for="cPlace" data-t="lblPlace">Site Location</label>
+              <input type="text" id="cPlace" placeholder="City / Town / Village" />
+            </div>
+            <div class="field">
+              <label for="cMsg" data-t="lblMsg">Requirement / Question</label>
+              <textarea id="cMsg" rows="3" placeholder="Brick type, approximate count, or project details..."></textarea>
+            </div>
 
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <button type="submit" class="btn btn-accent" style="flex:1;" data-t="btnSave">Save Enquiry</button>
-            <button type="button" class="btn btn-wa" style="flex:1;" onclick="sendWhatsApp()" data-t="btnWa">WhatsApp</button>
-          </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="submit" class="btn btn-accent" style="flex:1;" data-t="btnSave">Save Enquiry</button>
+              <button type="button" class="btn btn-wa" style="flex:1;" onclick="sendWhatsApp()" data-t="btnWa">WhatsApp</button>
+            </div>
 
-          <div class="feedback" id="cStatus"></div>
-        </form>
+            <div class="feedback" id="cStatus"></div>
+          </form>
+
+          <div class="info-panel">
+            <div>
+              <h3 data-t="directTitle">Direct Site Enquiry</h3>
+              <p data-t="directDesc">Share your wall measurements or requirement details and our team will follow up with exact brick availability and delivery options.</p>
+              <p><strong>Email:</strong> admin@naturalbrick.site.je</p>
+              <p><strong>Database:</strong> Supabase (whatsapp_enquiries)</p>
+            </div>
+            <button type="button" class="btn btn-wa" style="width:100%;" onclick="sendWhatsApp()" data-t="btnWaQuick">
+              Chat on WhatsApp Now
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -519,84 +547,84 @@
 
   <script>
     const APP_CFG = {
-      WHATSAPP_PHONE: "919535535003",
+      WHATSAPP_PHONE: "919999999999",
       SUPABASE_URL: "",
       SUPABASE_ANON_KEY: "",
-      TABLE: "whatsapp_enquiries",
+      ENQUIRY_TABLE: "whatsapp_enquiries",
+      KNOWLEDGE_TABLE: "company_knowledge", // Optional Supabase table with (topic, content)
+      KNOWLEDGE_JSON_URL: "company-info.json", // Optional GitHub JSON file
       GEMINI_API_KEY: ""
     };
 
+    // Saved company information (Brick Size, Benefits, Labour, Construction History)
+    // You can edit this directly OR load/update from GitHub (company-info.json) or Supabase (company_knowledge)
+    let COMPANY_KNOWLEDGE = {
+      brickSizes:
+        "Interlock Mud Brick standard dimensions: 11\" length x 6\" height x 8\" width (10 ft wall length = 120\" / 11\" ≈ 11 bricks per row; 10 ft wall height = 120\" / 6\" = 20 rows, or 19 rows if 6\" lintel is deducted).",
+      benefits:
+        "Eco-friendly natural mud and interlock bricks offer better indoor thermal comfort, neat aligned stacking, and reduced mortar/plastering requirements compared to conventional walls.",
+      labour:
+        "Aligned interlocking blocks speed up mason stacking and simplify wall alignment. Lintel deductions (such as 6 inches) and door/window openings adjust the final brick count.",
+      constructionHistory:
+        "Executed residential homes, courtyard walls, and compound boundaries using natural and interlock mud bricks with focus on durable soil compression and clean site execution."
+    };
+
     const MEDIA_ITEMS = [
-      { type: "projects", title: "Project 1 — Mud Brick House", sub: "Completed structural wall work", src: "assets/images/image_b33e7a.jpg", fallback: "Project 1\nassets/images/image_b33e7a.jpg" },
-      { type: "gallery", title: "Gallery 1 — Interlock Bricks", sub: "Uniform interlocking blocks", src: "assets/images/image_b345da.jpg", fallback: "Gallery 1\nassets/images/image_b345da.jpg" },
-      { type: "projects", title: "Project 2 — Boundary Wall", sub: "Natural mud block construction", src: "assets/images/project2.jpg", fallback: "Project 2\nassets/images/project2.jpg" }
+      { type: "projects", title: "Project 01 — Courtyard Residence", sub: "Completed mud brick residential wall work", src: "assets/images/image_b33e7a.jpg", fallback: "Project 01\nassets/images/image_b33e7a.jpg" },
+      { type: "gallery", title: "Gallery 01 — Interlock Bricks", sub: "Uniform compressed mud interlock blocks", src: "assets/images/image_b345da.jpg", fallback: "Gallery 01\nassets/images/image_b345da.jpg" },
+      { type: "projects", title: "Project 02 — Compound & Wall", sub: "Structural boundary masonry", src: "assets/images/project2.jpg", fallback: "Project 02\nassets/images/project2.jpg" }
     ];
 
     const TEXT = {
       en: {
         brand: "Natural Mud Bricks",
-        navCalc: "Brick Calculator",
+        navChat: "AI Assistant",
         navGal: "Projects & Gallery",
-        navChat: "AI Chatbot",
         navContact: "Contact",
-        calcTitle: "Brick Calculator",
-        calcSub: "Enter length and height in feet to calculate required bricks.",
-        lblType: "Brick Type",
-        lblLen: "Length (Feet)",
-        lblHei: "Height (Feet)",
-        lblWaste: "Wastage (%)",
-        lblReq: "Bricks Required",
-        lblCost: "Est. Cost",
-        lblRate: "Rate",
-        btnUse: "Use in Contact Enquiry ↓",
+        chatTitle: "AI Brick & Project Assistant",
+        kbBadge: "Saved Company Knowledge",
+        chatSub: "Answers from our saved brick sizes, benefits, labour details, and construction history.",
+        btnAsk: "Ask",
         galTitle: "Our Projects & Gallery",
-        galSub: "Upload images to assets/images/ on GitHub to display them here.",
-        chatTitle: "AI Chatbot",
-        chatSub: "Ask about bricks, cooling, interlock walls, or estimates.",
-        btnAsk: "Send",
-        contactTitle: "Contact",
-        contactSub: "Sends to Supabase (whatsapp_enquiries) or WhatsApp.",
-        lblName: "Name *",
+        galSub: "Place photos inside assets/images/ on GitHub to display them automatically.",
+        contactTitle: "Contact & Enquiry",
+        contactSub: "Saves directly to Supabase (whatsapp_enquiries) or connects on WhatsApp.",
+        lblName: "Your Name *",
         lblPhone: "Phone / WhatsApp *",
-        lblPlace: "Location",
-        lblMsg: "Message / Brick Requirement",
+        lblPlace: "Site Location",
+        lblMsg: "Requirement / Question",
         btnSave: "Save Enquiry",
-        btnWa: "WhatsApp"
+        btnWa: "WhatsApp",
+        directTitle: "Direct Site Enquiry",
+        directDesc: "Share your wall measurements or requirement details and our team will follow up with exact brick availability and delivery options.",
+        btnWaQuick: "Chat on WhatsApp Now"
       },
       kn: {
         brand: "ನ್ಯಾಚುರಲ್ ಮಣ್ಣಿನ ಇಟ್ಟಿಗೆಗಳು",
-        navCalc: "ಇಟ್ಟಿಗೆ ಕ್ಯಾಲ್ಕುಲೇಟರ್",
+        navChat: "AI ಸಹಾಯಕ",
         navGal: "ಪ್ರಾಜೆಕ್ಟ್ & ಗ್ಯಾಲರಿ",
-        navChat: "AI ಚಾಟ್‌ಬಾಟ್",
         navContact: "ಸಂಪರ್ಕ",
-        calcTitle: "ಇಟ್ಟಿಗೆ ಕ್ಯಾಲ್ಕುಲೇಟರ್",
-        calcSub: "ಉದ್ದ ಮತ್ತು ಎತ್ತರವನ್ನು ಅಡಿಗಳಲ್ಲಿ ಹಾಕಿ ಬೇಕಾದ ಇಟ್ಟಿಗೆಗಳನ್ನು ಲೆಕ್ಕ ಹಾಕಿ.",
-        lblType: "ಇಟ್ಟಿಗೆ ವಿಧ",
-        lblLen: "ಉದ್ದ (ಅಡಿಗಳಲ್ಲಿ)",
-        lblHei: "ಎತ್ತರ (ಅಡಿಗಳಲ್ಲಿ)",
-        lblWaste: "ವೇಸ್ಟೇಜ್ (%)",
-        lblReq: "ಬೇಕಾದ ಇಟ್ಟಿಗೆಗಳು",
-        lblCost: "ಅಂದಾಜು ವೆಚ್ಚ",
-        lblRate: "ದರ",
-        btnUse: "ಸಂಪರ್ಕ ಫಾರ್ಮ್‌ಗೆ ಕಳುಹಿಸಿ ↓",
+        chatTitle: "AI ಇಟ್ಟಿಗೆ ಮತ್ತು ಪ್ರಾಜೆಕ್ಟ್ ಸಹಾಯಕ",
+        kbBadge: "ಸೇವ್ ಮಾಡಿದ ಕಂಪನಿ ಮಾಹಿತಿ",
+        chatSub: "ನಮ್ಮ ಇಟ್ಟಿಗೆ ಅಳತೆ, ಪ್ರಯೋಜನಗಳು, ಲೇಬರ್ ವಿವರ ಮತ್ತು ಕನ್‌ಸ್ಟ್ರಕ್ಷನ್ ಹಿಸ್ಟರಿಯಿಂದ ಉತ್ತರ ನೀಡುತ್ತದೆ.",
+        btnAsk: "ಕೇಳಿ",
         galTitle: "ನಮ್ಮ ಪ್ರಾಜೆಕ್ಟ್‌ಗಳು ಮತ್ತು ಗ್ಯಾಲರಿ",
-        galSub: "GitHub ನಲ್ಲಿ assets/images/ ಒಳಗೆ ಫೋಟೋ ಹಾಕಿದರೆ ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.",
-        chatTitle: "AI ಚಾಟ್‌ಬಾಟ್",
-        chatSub: "ಇಟ್ಟಿಗೆ, ಮನೆಯ ತಂಪು, ಇಂಟರ್‌ಲಾಕ್ ಗೋಡೆ ಅಥವಾ ಅಂದಾಜು ಬಗ್ಗೆ ಕೇಳಿ.",
-        btnAsk: "ಕಳುಹಿಸಿ",
-        contactTitle: "ಸಂಪರ್ಕ",
-        contactSub: "Supabase (whatsapp_enquiries) ಅಥವಾ WhatsApp ಗೆ ಕಳುಹಿಸುತ್ತದೆ.",
-        lblName: "ಹೆಸರು *",
+        galSub: "GitHub ನಲ್ಲಿ assets/images/ ಒಳಗೆ ಫೋಟೋ ಹಾಕಿದರೆ ಇಲ್ಲಿ ನೇರವಾಗಿ ಕಾಣಿಸುತ್ತವೆ.",
+        contactTitle: "ಸಂಪರ್ಕ ಮತ್ತು ವಿಚಾರಣೆ",
+        contactSub: "Supabase (whatsapp_enquiries) ಗೆ ಸೇವ್ ಆಗುತ್ತದೆ ಅಥವಾ WhatsApp ಮೂಲಕ ಸಂಪರ್ಕಿಸಬಹುದು.",
+        lblName: "ನಿಮ್ಮ ಹೆಸರು *",
         lblPhone: "ಫೋನ್ / WhatsApp *",
-        lblPlace: "ಸ್ಥಳ",
-        lblMsg: "ಸಂದೇಶ / ಬೇಕಾದ ಇಟ್ಟಿಗೆ ಸಂಖ್ಯೆ",
+        lblPlace: "ಸ್ಥಳ / ಊರು",
+        lblMsg: "ಅಗತ್ಯ ವಿವರ / ಪ್ರಶ್ನೆ",
         btnSave: "ವಿಚಾರಣೆ ಸೇವ್ ಮಾಡಿ",
-        btnWa: "WhatsApp"
+        btnWa: "WhatsApp",
+        directTitle: "ನೇರ ಸೈಟ್ ವಿಚಾರಣೆ",
+        directDesc: "ನಿಮ್ಮ ಗೋಡೆಯ ಅಳತೆ ಅಥವಾ ಅಗತ್ಯವನ್ನು ಹಂಚಿಕೊಳ್ಳಿ; ನಮ್ಮ ತಂಡ ವಿವರ ಮತ್ತು ಡೆಲಿವರಿ ಮಾಹಿತಿ ನೀಡುತ್ತದೆ.",
+        btnWaQuick: "ಈಗಲೇ WhatsApp ನಲ್ಲಿ ಚಾಟ್ ಮಾಡಿ"
       }
     };
 
     let lang = "en";
-    let calcSummary = "";
 
     function switchLang() {
       lang = lang === "en" ? "kn" : "en";
@@ -605,33 +633,6 @@
         const k = el.getAttribute("data-t");
         if (TEXT[lang][k]) el.textContent = TEXT[lang][k];
       });
-      calcBricks();
-    }
-
-    function calcBricks() {
-      const sel = document.getElementById("bType");
-      const opt = sel.options[sel.selectedIndex];
-      const rate = Number(opt.dataset.rate) || 28;
-      const per = Number(opt.dataset.per) || 6.5;
-      const l = Math.max(0, Number(document.getElementById("wLen").value) || 0);
-      const h = Math.max(0, Number(document.getElementById("wHei").value) || 0);
-      const w = Math.max(0, Number(document.getElementById("wWaste").value) || 0);
-
-      const area = l * h;
-      const count = Math.ceil(area * per * (1 + w / 100));
-      const cost = count * rate;
-
-      document.getElementById("outCount").textContent = count.toLocaleString("en-IN");
-      document.getElementById("outCost").textContent = "₹" + cost.toLocaleString("en-IN");
-      document.getElementById("outRate").textContent = "₹" + rate;
-      document.getElementById("outArea").textContent = `${area.toLocaleString("en-IN")} sq.ft • ${w}% wastage`;
-
-      calcSummary = `${opt.text} - ${count} bricks (${l}x${h}ft, ~₹${cost.toLocaleString("en-IN")})`;
-    }
-
-    function sendCalcToForm() {
-      document.getElementById("cMsg").value = calcSummary;
-      document.getElementById("contact-sec").scrollIntoView({ behavior: "smooth" });
     }
 
     function drawGallery(filter) {
@@ -663,6 +664,62 @@
       drawGallery(filter);
     }
 
+    // Optional: Load extra knowledge from GitHub JSON or Supabase table
+    async function loadExternalKnowledge() {
+      if (APP_CFG.KNOWLEDGE_JSON_URL) {
+        try {
+          const r = await fetch(APP_CFG.KNOWLEDGE_JSON_URL, { cache: "no-store" });
+          if (r.ok) {
+            const j = await r.json();
+            COMPANY_KNOWLEDGE = { ...COMPANY_KNOWLEDGE, ...j };
+          }
+        } catch {}
+      }
+
+      if (APP_CFG.SUPABASE_URL && APP_CFG.SUPABASE_ANON_KEY && APP_CFG.KNOWLEDGE_TABLE) {
+        try {
+          const r = await fetch(`${APP_CFG.SUPABASE_URL}/rest/v1/${APP_CFG.KNOWLEDGE_TABLE}?select=topic,content`, {
+            headers: {
+              apikey: APP_CFG.SUPABASE_ANON_KEY,
+              Authorization: `Bearer ${APP_CFG.SUPABASE_ANON_KEY}`
+            }
+          });
+          if (r.ok) {
+            const rows = await r.json();
+            if (Array.isArray(rows) && rows.length) {
+              COMPANY_KNOWLEDGE.supabaseNotes = rows.map((x) => `${x.topic}: ${x.content}`).join("\n");
+            }
+          }
+        } catch {}
+      }
+    }
+
+    function getKnowledgeContextText() {
+      return Object.entries(COMPANY_KNOWLEDGE)
+        .map(([k, v]) => `[${k}]\n${v}`)
+        .join("\n\n");
+    }
+
+    function answerFromSavedKnowledge(q) {
+      const s = q.toLowerCase();
+      if (s.includes("size") || s.includes("dimension") || s.includes("inch") || s.includes("ಅಳತೆ") || s.includes("ಇಂಚು")) {
+        return COMPANY_KNOWLEDGE.brickSizes;
+      }
+      if (s.includes("benefit") || s.includes("cool") || s.includes("advantage") || s.includes("ಲಾಭ") || s.includes("ತಂಪು")) {
+        return COMPANY_KNOWLEDGE.benefits;
+      }
+      if (s.includes("labour") || s.includes("labor") || s.includes("mason") || s.includes("lintel") || s.includes("ಲೇಬರ್")) {
+        return COMPANY_KNOWLEDGE.labour;
+      }
+      if (s.includes("history") || s.includes("project") || s.includes("past") || s.includes("ಹಿಸ್ಟರಿ") || s.includes("ಪ್ರಾಜೆಕ್ಟ್")) {
+        return COMPANY_KNOWLEDGE.constructionHistory;
+      }
+      if (COMPANY_KNOWLEDGE.supabaseNotes) {
+        return COMPANY_KNOWLEDGE.supabaseNotes;
+      }
+      return `${COMPANY_KNOWLEDGE.brickSizes}\n\n${COMPANY_KNOWLEDGE.benefits}`;
+    }
+
     function addBubble(text, who) {
       const log = document.getElementById("chatLog");
       const d = document.createElement("div");
@@ -672,15 +729,9 @@
       log.scrollTop = log.scrollHeight;
     }
 
-    function quickBotReply(q) {
-      const s = q.toLowerCase();
-      if (s.includes("cool") || s.includes("heat") || s.includes("ತಂಪು")) {
-        return "Natural mud bricks provide better indoor thermal comfort compared to conventional walls.";
-      }
-      if (s.includes("interlock") || s.includes("ಇಂಟರ್")) {
-        return "Interlock mud bricks fit together cleanly for aligned stacking. Check the Brick Calculator above for estimates.";
-      }
-      return "Use the Brick Calculator for counts, browse Projects & Gallery, or submit your details in Contact.";
+    function useSampleQuestion(text) {
+      document.getElementById("chatIn").value = text;
+      askBot();
     }
 
     async function askBot() {
@@ -691,12 +742,13 @@
       inp.value = "";
 
       if (!APP_CFG.GEMINI_API_KEY) {
-        addBubble(quickBotReply(q), "ai");
+        addBubble(answerFromSavedKnowledge(q), "ai");
         return;
       }
 
       addBubble("...", "ai");
       const last = document.getElementById("chatLog").lastChild;
+      const contextBlock = getKnowledgeContextText();
 
       try {
         const res = await fetch(
@@ -705,14 +757,22 @@
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-              contents: [{ parts: [{ text: `Answer briefly about Natural Mud Bricks in English or Kannada: ${q}` }] }]
+              contents: [
+                {
+                  parts: [
+                    {
+                      text: `Answer strictly using the saved company knowledge below. If something is not in the saved knowledge, say clearly that it is not listed in saved company info and invite them to contact us.\n\nSAVED COMPANY KNOWLEDGE:\n${contextBlock}\n\nCUSTOMER QUESTION:\n${q}`
+                    }
+                  ]
+                }
+              ]
             })
           }
         );
         const data = await res.json();
-        last.textContent = data?.candidates?.[0]?.content?.parts?.[0]?.text || quickBotReply(q);
+        last.textContent = data?.candidates?.[0]?.content?.parts?.[0]?.text || answerFromSavedKnowledge(q);
       } catch {
-        last.textContent = quickBotReply(q);
+        last.textContent = answerFromSavedKnowledge(q);
       }
     }
 
@@ -728,15 +788,15 @@
 
       if (!APP_CFG.SUPABASE_URL || !APP_CFG.SUPABASE_ANON_KEY) {
         st.style.color = "#9a3b24";
-        st.textContent = "Set SUPABASE_URL & SUPABASE_ANON_KEY in APP_CFG or click WhatsApp.";
+        st.textContent = "Add SUPABASE_URL & SUPABASE_ANON_KEY in APP_CFG or use WhatsApp.";
         return;
       }
 
       st.style.color = "#5b2214";
-      st.textContent = "Saving...";
+      st.textContent = "Saving enquiry...";
 
       try {
-        const res = await fetch(`${APP_CFG.SUPABASE_URL}/rest/v1/${APP_CFG.TABLE}`, {
+        const res = await fetch(`${APP_CFG.SUPABASE_URL}/rest/v1/${APP_CFG.ENQUIRY_TABLE}`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -748,12 +808,11 @@
         });
         if (!res.ok) throw new Error();
         st.style.color = "#1ea952";
-        st.textContent = "Saved to whatsapp_enquiries!";
+        st.textContent = "Saved to Supabase (whatsapp_enquiries)!";
         document.getElementById("contactForm").reset();
-        calcBricks();
       } catch {
         st.style.color = "#b8292f";
-        st.textContent = "Save failed. Check Supabase URL, key, table columns, or RLS.";
+        st.textContent = "Could not save to Supabase. Check URL, anon key, table columns, or RLS.";
       }
     }
 
@@ -761,13 +820,15 @@
       const name = document.getElementById("cName").value.trim() || "-";
       const phone = document.getElementById("cPhone").value.trim() || "-";
       const place = document.getElementById("cPlace").value.trim() || "-";
-      const msg = document.getElementById("cMsg").value.trim() || calcSummary || "-";
-      const txt = encodeURIComponent(`Natural Mud Bricks Enquiry\nName: ${name}\nPhone: ${phone}\nLocation: ${place}\nDetails: ${msg}`);
+      const msg = document.getElementById("cMsg").value.trim() || "-";
+      const txt = encodeURIComponent(
+        `Natural Mud Bricks Enquiry\nName: ${name}\nPhone: ${phone}\nLocation: ${place}\nDetails: ${msg}`
+      );
       window.open(`https://wa.me/${APP_CFG.WHATSAPP_PHONE}?text=${txt}`, "_blank");
     }
 
-    calcBricks();
     drawGallery("all");
+    loadExternalKnowledge();
   </script>
 </body>
 </html>
