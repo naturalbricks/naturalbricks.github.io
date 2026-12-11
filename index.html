@@ -44,7 +44,7 @@
     .appbar {
       background: linear-gradient(135deg, var(--accent-dark), var(--accent));
       color: #fff;
-      padding: 11px 15px;
+      padding: 11px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -79,14 +79,14 @@
     }
 
     .appbar h1 {
-      font-size: 1.06rem;
+      font-size: 1.05rem;
       font-weight: 900;
       line-height: 1.2;
     }
 
     .appbar small {
       display: block;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       opacity: 0.92;
       font-weight: 600;
     }
@@ -115,11 +115,12 @@
       color: var(--accent-dark);
     }
 
-    /* Main Viewport */
+    /* Main Scrollable Area */
     .screen-viewport {
       flex: 1;
       overflow-y: auto;
-      padding: 13px 13px 24px;
+      scroll-behavior: smooth;
+      padding: 13px 13px 26px;
     }
 
     .container {
@@ -137,7 +138,7 @@
     }
 
     @keyframes fadeSlide {
-      from { opacity: 0.4; transform: translateY(5px); }
+      from { opacity: 0.45; transform: translateY(5px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -151,19 +152,19 @@
     }
 
     .sec-title {
-      font-size: 1.26rem;
+      font-size: 1.24rem;
       font-weight: 900;
       color: var(--accent-dark);
       margin-bottom: 4px;
     }
 
     .sec-sub {
-      font-size: 0.87rem;
+      font-size: 0.86rem;
       color: var(--muted);
       margin-bottom: 14px;
     }
 
-    /* WhatsApp Style AI Screen */
+    /* WhatsApp Style AI Chat */
     .wa-shell {
       border-radius: 20px;
       overflow: hidden;
@@ -176,13 +177,6 @@
       background: var(--wa-header);
       color: #fff;
       padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .wa-top-left {
       display: flex;
       align-items: center;
       gap: 10px;
@@ -321,7 +315,7 @@
       color: var(--ink);
       padding: 7px 14px;
       border-radius: 999px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 800;
       cursor: pointer;
     }
@@ -379,7 +373,66 @@
       color: var(--muted);
     }
 
-    /* Forms & Lists */
+    /* Bold Company Rules Cards */
+    .rules-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rule-box {
+      background: #fcf7f2;
+      border: 1.5px solid var(--accent);
+      border-radius: 14px;
+      padding: 13px 14px;
+    }
+
+    .rule-box h4 {
+      font-size: 1.02rem;
+      font-weight: 900;
+      color: var(--accent-dark);
+      margin-bottom: 4px;
+    }
+
+    .rule-box p {
+      font-size: 0.98rem;
+      font-weight: 800; /* Bold rules for customers */
+      color: #1f1410;
+      white-space: pre-line;
+    }
+
+    /* Role Contact Cards */
+    .role-card {
+      background: #fcf8f4;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 13px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .role-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    .role-phone {
+      font-size: 1.02rem;
+      font-weight: 900;
+      color: var(--accent-dark);
+    }
+
+    /* Forms & Inputs */
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -482,7 +535,6 @@
       background: var(--accent-dark);
     }
 
-    /* Location Box without Map Image */
     .loc-share-card {
       background: #f2fbf5;
       border: 1.5px solid #bce6cb;
@@ -497,7 +549,6 @@
       margin-top: 8px;
     }
 
-    /* Admin Rows */
     .admin-tabs {
       display: flex;
       gap: 8px;
@@ -505,12 +556,13 @@
       margin-bottom: 14px;
     }
 
-    .kb-row-card {
+    .kb-row-card,
+    .enq-item {
       background: #fcf8f4;
       border: 1.5px solid var(--line);
       border-radius: 14px;
       padding: 13px;
-      margin-bottom: 12px;
+      margin-bottom: 11px;
     }
 
     .kb-row-head {
@@ -520,26 +572,6 @@
       margin-bottom: 8px;
     }
 
-    .enq-item {
-      background: #fcf8f4;
-      border: 1.5px solid var(--line);
-      border-radius: 14px;
-      padding: 13px;
-      margin-bottom: 10px;
-    }
-
-    .enq-item h4 {
-      color: var(--accent-dark);
-      font-size: 1rem;
-      font-weight: 900;
-      margin-bottom: 4px;
-    }
-
-    .enq-item p {
-      font-size: 0.86rem;
-      margin-bottom: 4px;
-    }
-
     .feedback {
       margin-top: 8px;
       font-size: 0.88rem;
@@ -547,13 +579,13 @@
       min-height: 18px;
     }
 
-    /* Bottom Navigation */
+    /* 6-Tab Bottom Navigation Bar (Admin at the end) */
     .bottom-nav {
       background: #ffffff;
       border-top: 1.5px solid var(--line);
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 6px 4px;
+      grid-template-columns: repeat(6, 1fr);
+      padding: 5px 2px;
       box-shadow: 0 -6px 18px rgba(34, 23, 19, 0.08);
       z-index: 40;
       flex-shrink: 0;
@@ -566,22 +598,22 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
-      padding: 6px 2px;
-      border-radius: 12px;
+      gap: 2px;
+      padding: 6px 1px;
+      border-radius: 11px;
       color: var(--muted);
-      font-size: 0.78rem;
+      font-size: 0.7rem;
       font-weight: 800;
       cursor: pointer;
     }
 
     .nav-item .nav-ico {
-      font-size: 1.25rem;
+      font-size: 1.15rem;
       line-height: 1;
     }
 
     .nav-item.active {
-      background: rgba(154, 59, 36, 0.11);
+      background: rgba(154, 59, 36, 0.12);
       color: var(--accent);
     }
 
@@ -610,24 +642,21 @@
     </div>
   </header>
 
-  <!-- MAIN APP SCREENS -->
-  <main class="screen-viewport">
+  <!-- MAIN SCROLLABLE VIEWPORT -->
+  <main class="screen-viewport" id="mainViewport">
     <div class="container">
 
-      <!-- SCREEN 1: WHATSAPP STYLE AI ASSISTANT -->
+      <!-- 1. AI CHAT SCREEN -->
       <section id="scr-ai" class="tab-screen active">
         <div class="wa-shell">
           <div class="wa-top">
-            <div class="wa-top-left">
-              <div class="wa-avatar" id="chatAvatarBox">🧱</div>
-              <div>
-                <div style="font-size:1.05rem; font-weight:900;" id="chatHeaderTitle">Natural Mud Bricks AI</div>
-                <div style="font-size:0.78rem; color:#b9f6ca; font-weight:700;" id="chatOnlineSub">● Online • Ask in English or ಕನ್ನಡ</div>
-              </div>
+            <div class="wa-avatar" id="chatAvatarBox">🧱</div>
+            <div>
+              <div style="font-size:1.05rem; font-weight:900;" id="chatHeaderTitle">Natural Mud Bricks AI</div>
+              <div style="font-size:0.78rem; color:#b9f6ca; font-weight:700;" id="chatOnlineSub">● Online • Ask in English or ಕನ್ನಡ</div>
             </div>
           </div>
 
-          <!-- Dynamic Question Chips from Admin AI Customizer -->
           <div class="wa-chips" id="dynamicPromptChips"></div>
 
           <div class="wa-chat-body" id="chatLog"></div>
@@ -639,11 +668,11 @@
         </div>
       </section>
 
-      <!-- SCREEN 2: OUR PROJECTS & GALLERY -->
+      <!-- 2. PROJECTS & GALLERY SCREEN -->
       <section id="scr-gallery" class="tab-screen">
         <div class="card">
-          <h2 class="sec-title" data-t="galTitle">Our Projects &amp; Gallery</h2>
-          <p class="sec-sub" data-t="galSub">Completed structures and natural mud brick photos.</p>
+          <h2 class="sec-title" id="galHeading">Our Projects &amp; Gallery</h2>
+          <p class="sec-sub" id="galSub">Completed structures and natural mud brick photos.</p>
 
           <div class="filter-bar">
             <button type="button" class="chip active" onclick="setFilter('all', this)">All</button>
@@ -655,33 +684,13 @@
         </div>
       </section>
 
-      <!-- SCREEN 3: CONTACT, COMPANY DETAILS (WITH GST & BANK ACCOUNT) & ORDER FORM -->
-      <section id="scr-contact" class="tab-screen">
+      <!-- 3. ENQUIRY SCREEN (RENAMED FROM ORDER) -->
+      <section id="scr-enquiry" class="tab-screen">
         <div class="card">
-          <h2 class="sec-title" data-t="compDetailsTitle">Company Details &amp; Bank Info</h2>
-          <ul class="detail-list">
-            <li><strong>Company:</strong> <span id="dispCompName">Natural Mud Bricks</span></li>
-            <li><strong>Phone / WhatsApp:</strong> <a href="tel:+919999999999" id="dispPhone">+91 99999 99999</a></li>
-            <li><strong>Email ID:</strong> <a href="mailto:admin@naturalbrick.site.je" id="dispEmail">admin@naturalbrick.site.je</a></li>
-            <li><strong>Website:</strong> <a href="https://naturalbricks.github.io/" target="_blank" id="dispWeb">https://naturalbricks.github.io/</a></li>
-            <li><strong>Address:</strong> <span id="dispAddr">Natural Mud Bricks Unit, Karnataka, India</span></li>
-            <li><strong>GST Number:</strong> <span id="dispGst">-</span></li>
-            <li><strong>Bank Account Details:</strong> <span id="dispBank" style="white-space:pre-line;">-</span></li>
-          </ul>
+          <h2 class="sec-title" id="enqHeading">Enquiry Form</h2>
+          <p class="sec-sub" id="enqSub">Enter PIN code &amp; send your current GPS location like WhatsApp.</p>
 
-          <div class="social-row">
-            <a href="#" target="_blank" class="soc-btn" style="background:var(--wa);" id="socWa">WhatsApp</a>
-            <a href="#" target="_blank" class="soc-btn" id="socIg">Instagram</a>
-            <a href="#" target="_blank" class="soc-btn" id="socFb">Facebook</a>
-            <a href="#" target="_blank" class="soc-btn" id="socYt">YouTube</a>
-          </div>
-        </div>
-
-        <div class="card">
-          <h2 class="sec-title" data-t="orderFormTitle">Order &amp; Enquiry Form</h2>
-          <p class="sec-sub" data-t="orderFormSub">Enter PIN code &amp; send your current GPS location like WhatsApp.</p>
-
-          <form id="contactForm" onsubmit="saveEnquiry(event)">
+          <form id="enquiryForm" onsubmit="saveEnquiry(event)">
             <div class="grid-2">
               <div class="field">
                 <label for="cName">Customer Name *</label>
@@ -699,10 +708,10 @@
                 <input type="text" id="cPin" required maxlength="6" pattern="[0-9]{6}" placeholder="e.g. 574201" />
               </div>
               <div class="field">
-                <label for="cType">Order / Enquiry Type</label>
+                <label for="cType">Enquiry Type</label>
                 <select id="cType">
-                  <option value="Interlock Mud Bricks Order">Interlock Mud Bricks Order</option>
-                  <option value="Natural Mud Bricks Order">Natural Mud Bricks Order</option>
+                  <option value="Interlock Mud Bricks Enquiry">Interlock Mud Bricks Enquiry</option>
+                  <option value="Natural Mud Bricks Enquiry">Natural Mud Bricks Enquiry</option>
                   <option value="Site Visit / Quotation">Site Visit / Quotation</option>
                 </select>
               </div>
@@ -713,7 +722,6 @@
               <input type="text" id="cPlace" placeholder="Village, Taluk, District" />
             </div>
 
-            <!-- Simple WhatsApp-Style Current Location Sender (No Map Image) -->
             <div class="field">
               <label>Delivery Location (GPS)</label>
               <div class="loc-share-card">
@@ -747,11 +755,49 @@
         </div>
       </section>
 
-      <!-- SCREEN 4: ADMIN DASHBOARD -->
+      <!-- 4. COMPANY SCREEN (RENAMED FROM CONTACT + BOLD COMPANY RULES IN EN & KN) -->
+      <section id="scr-company" class="tab-screen">
+        <div class="card">
+          <h2 class="sec-title" id="compRulesTitle">Company Rules (Transportation, Construction, Loading / Unloading)</h2>
+          <p class="sec-sub" id="compRulesSub">Important rules shown in bold for customers.</p>
+          <div class="rules-list" id="customerRulesList"></div>
+        </div>
+
+        <div class="card">
+          <h2 class="sec-title">Company Profile, GST &amp; Bank Details</h2>
+          <ul class="detail-list">
+            <li><strong>Company:</strong> <span id="dispCompName">Natural Mud Bricks</span></li>
+            <li><strong>Phone / WhatsApp:</strong> <a href="tel:+919999999999" id="dispPhone">+91 99999 99999</a></li>
+            <li><strong>Email ID:</strong> <a href="mailto:admin@naturalbrick.site.je" id="dispEmail">admin@naturalbrick.site.je</a></li>
+            <li><strong>Website:</strong> <a href="https://naturalbricks.github.io/" target="_blank" id="dispWeb">https://naturalbricks.github.io/</a></li>
+            <li><strong>Address:</strong> <span id="dispAddr">Natural Mud Bricks Unit, Karnataka, India</span></li>
+            <li><strong>GST Number:</strong> <span id="dispGst">-</span></li>
+            <li><strong>Bank Account Details:</strong> <span id="dispBank" style="white-space:pre-line;">-</span></li>
+          </ul>
+
+          <div class="social-row">
+            <a href="#" target="_blank" class="soc-btn" style="background:var(--wa);" id="socWa">WhatsApp</a>
+            <a href="#" target="_blank" class="soc-btn" id="socIg">Instagram</a>
+            <a href="#" target="_blank" class="soc-btn" id="socFb">Facebook</a>
+            <a href="#" target="_blank" class="soc-btn" id="socYt">YouTube</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. CONTACT PAGE SCREEN (ROLE-BASED CONTACTS: CEO, ENGINEER, CONTRACTOR, ETC.) -->
+      <section id="scr-contact" class="tab-screen">
+        <div class="card">
+          <h2 class="sec-title" id="contactPageTitle">Contact Team &amp; Direct Support</h2>
+          <p class="sec-sub" id="contactPageSub">Call or WhatsApp our team directly by role.</p>
+          <div id="roleContactsList"></div>
+        </div>
+      </section>
+
+      <!-- 6. ADMIN DASHBOARD (AT THE END) -->
       <section id="scr-admin" class="tab-screen">
         <div class="card" id="adminLockCard">
           <h2 class="sec-title">Admin Dashboard Login</h2>
-          <p class="sec-sub">Enter Admin PIN to customize Logo, Company &amp; GST/Bank info, AI Q&amp;A rows, Gallery &amp; Orders.</p>
+          <p class="sec-sub">Enter Admin PIN to customize Company, Roles &amp; Numbers, Company Rules, AI Q&amp;A, Gallery &amp; Enquiries.</p>
           <div class="field">
             <label for="adminPinInput">Admin PIN (Default: 1234)</label>
             <input type="password" id="adminPinInput" placeholder="Enter PIN" onkeydown="if(event.key==='Enter') unlockAdmin()" />
@@ -768,16 +814,18 @@
             </div>
 
             <div class="admin-tabs">
-              <button type="button" class="chip active" onclick="switchAdminTab('adm-company', this)">Company, GST &amp; Logo</button>
-              <button type="button" class="chip" onclick="switchAdminTab('adm-ai', this)">AI Customizer (+ Add Row)</button>
-              <button type="button" class="chip" onclick="switchAdminTab('adm-gallery', this)">Gallery Items</button>
-              <button type="button" class="chip" onclick="switchAdminTab('adm-orders', this)">Orders / Enquiries</button>
+              <button type="button" class="chip active" onclick="switchAdminTab('adm-company', this)">Company &amp; Logo</button>
+              <button type="button" class="chip" onclick="switchAdminTab('adm-roles', this)">Role Contacts</button>
+              <button type="button" class="chip" onclick="switchAdminTab('adm-rules', this)">Company Rules</button>
+              <button type="button" class="chip" onclick="switchAdminTab('adm-ai', this)">AI Customizer</button>
+              <button type="button" class="chip" onclick="switchAdminTab('adm-gallery', this)">Gallery</button>
+              <button type="button" class="chip" onclick="switchAdminTab('adm-orders', this)">Enquiries</button>
             </div>
 
-            <!-- Sub-tab 1: Company, Logo, GST, Bank Account & Socials -->
+            <!-- Sub-tab 1: Company, Logo, GST, Bank & Socials -->
             <div id="adm-company" class="adm-pane">
               <div class="field">
-                <label>Upload Company Logo (Square image recommended)</label>
+                <label>Upload Company Logo</label>
                 <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
                   <input type="file" id="logoFileInput" accept="image/*" onchange="handleLogoUpload(event)" style="flex:1;" />
                   <button type="button" class="btn btn-danger btn-sm" onclick="removeLogo()">Remove Logo</button>
@@ -820,7 +868,7 @@
               <div class="grid-2">
                 <div class="field">
                   <label>GST Number</label>
-                  <input type="text" id="setGst" placeholder="e.g. 29ABCDE1234F1Z5" />
+                  <input type="text" id="setGst" />
                 </div>
                 <div class="field">
                   <label>Change Admin PIN</label>
@@ -830,7 +878,7 @@
 
               <div class="field">
                 <label>Bank Account Number &amp; IFSC Details</label>
-                <textarea id="setBank" rows="2" placeholder="Account Name, Bank, A/C No, IFSC..."></textarea>
+                <textarea id="setBank" rows="2"></textarea>
               </div>
 
               <div class="field">
@@ -854,29 +902,46 @@
                 <input type="text" id="setYt" />
               </div>
 
-              <button type="button" class="btn btn-accent" style="width:100%;" onclick="saveAdminSettings()">
-                Save All Company &amp; Bank Settings
+              <button type="button" class="btn btn-accent" style="width:100%;" onclick="saveAllState('admSaveMsg')">
+                Save Company Settings
               </button>
               <div class="feedback" id="admSaveMsg"></div>
             </div>
 
-            <!-- Sub-tab 2: Dynamic AI Customizer (+ Add Row with Custom Title, Question & Answer) -->
-            <div id="adm-ai" class="adm-pane" style="display:none;">
-              <p class="sec-sub">Add custom rows with your own Button Title, Question, and Answer (in English or ಕನ್ನಡ).</p>
-              <div id="aiRowsContainer"></div>
-
+            <!-- Sub-tab 2: Role Contacts (CEO, Engineer, Contractor, Custom Roles) -->
+            <div id="adm-roles" class="adm-pane" style="display:none;">
+              <p class="sec-sub">Add or edit roles (e.g., CEO, Engineer, Contractor) and their contact numbers.</p>
+              <div id="roleRowsContainer"></div>
               <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:8px;">
-                <button type="button" class="btn btn-dark" style="flex:1;" onclick="addAiRow()">
-                  + Add Row
-                </button>
-                <button type="button" class="btn btn-accent" style="flex:1;" onclick="saveAiRows()">
-                  Save AI Customizer
-                </button>
+                <button type="button" class="btn btn-dark" style="flex:1;" onclick="addRoleRow()">+ Add Role Contact</button>
+                <button type="button" class="btn btn-accent" style="flex:1;" onclick="saveRoleRows()">Save Role Contacts</button>
+              </div>
+              <div class="feedback" id="admRoleMsg"></div>
+            </div>
+
+            <!-- Sub-tab 3: Company Rules (Transportation, Construction, Loading/Unloading + Add More in EN & KN) -->
+            <div id="adm-rules" class="adm-pane" style="display:none;">
+              <p class="sec-sub">Customize rules in English and ಕನ್ನಡ. Shown in bold on the Company screen.</p>
+              <div id="ruleRowsContainer"></div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:8px;">
+                <button type="button" class="btn btn-dark" style="flex:1;" onclick="addRuleRow()">+ Add Rule</button>
+                <button type="button" class="btn btn-accent" style="flex:1;" onclick="saveRuleRows()">Save Company Rules</button>
+              </div>
+              <div class="feedback" id="admRuleMsg"></div>
+            </div>
+
+            <!-- Sub-tab 4: Dynamic AI Customizer -->
+            <div id="adm-ai" class="adm-pane" style="display:none;">
+              <p class="sec-sub">Add custom rows with Button Title, Question &amp; Answer in English or ಕನ್ನಡ.</p>
+              <div id="aiRowsContainer"></div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:8px;">
+                <button type="button" class="btn btn-dark" style="flex:1;" onclick="addAiRow()">+ Add Row</button>
+                <button type="button" class="btn btn-accent" style="flex:1;" onclick="saveAiRows()">Save AI Customizer</button>
               </div>
               <div class="feedback" id="admAiMsg"></div>
             </div>
 
-            <!-- Sub-tab 3: Gallery Manager -->
+            <!-- Sub-tab 5: Gallery Manager -->
             <div id="adm-gallery" class="adm-pane" style="display:none;">
               <div class="grid-2">
                 <div class="field">
@@ -907,13 +972,13 @@
               <div id="adminGalleryList"></div>
             </div>
 
-            <!-- Sub-tab 4: Customer Enquiries from Supabase -->
+            <!-- Sub-tab 6: Customer Enquiries from Supabase -->
             <div id="adm-orders" class="adm-pane" style="display:none;">
               <button type="button" class="btn btn-dark btn-sm" style="margin-bottom:12px;" onclick="loadSupabaseEnquiries()">
-                ↻ Refresh Orders from Supabase
+                ↻ Refresh Enquiries from Supabase
               </button>
               <div id="ordersList">
-                <p style="font-size:0.88rem; color:var(--muted);">Click Refresh to load orders from whatsapp_enquiries.</p>
+                <p style="font-size:0.88rem; color:var(--muted);">Click Refresh to load enquiries from whatsapp_enquiries.</p>
               </div>
             </div>
           </div>
@@ -923,23 +988,31 @@
     </div>
   </main>
 
-  <!-- BOTTOM NAVIGATION -->
+  <!-- 6-TAB BOTTOM NAVIGATION (AI Chat, Projects, Enquiry, Company, Contact, Admin at end) -->
   <nav class="bottom-nav">
-    <button type="button" class="nav-item active" onclick="openTab('scr-ai', this)">
+    <button type="button" class="nav-item active" data-tab="scr-ai" onclick="openTab('scr-ai', this)">
       <span class="nav-ico">💬</span>
-      <span data-t="navAi">AI Chat</span>
+      <span id="bnAi">AI Chat</span>
     </button>
-    <button type="button" class="nav-item" onclick="openTab('scr-gallery', this)">
+    <button type="button" class="nav-item" data-tab="scr-gallery" onclick="openTab('scr-gallery', this)">
       <span class="nav-ico">🏗️</span>
-      <span data-t="navProj">Projects</span>
+      <span id="bnProj">Projects</span>
     </button>
-    <button type="button" class="nav-item" onclick="openTab('scr-contact', this)">
+    <button type="button" class="nav-item" data-tab="scr-enquiry" onclick="openTab('scr-enquiry', this)">
+      <span class="nav-ico">📝</span>
+      <span id="bnEnq">Enquiry</span>
+    </button>
+    <button type="button" class="nav-item" data-tab="scr-company" onclick="openTab('scr-company', this)">
+      <span class="nav-ico">🏢</span>
+      <span id="bnComp">Company</span>
+    </button>
+    <button type="button" class="nav-item" data-tab="scr-contact" onclick="openTab('scr-contact', this)">
       <span class="nav-ico">📞</span>
-      <span data-t="navOrd">Order</span>
+      <span id="bnCont">Contact</span>
     </button>
-    <button type="button" class="nav-item" onclick="openTab('scr-admin', this)">
+    <button type="button" class="nav-item" data-tab="scr-admin" onclick="openTab('scr-admin', this)">
       <span class="nav-ico">⚙️</span>
-      <span data-t="navAdm">Admin</span>
+      <span id="bnAdm">Admin</span>
     </button>
   </nav>
 
@@ -967,6 +1040,34 @@
       instagram: "https://instagram.com/",
       facebook: "https://facebook.com/",
       youtube: "https://youtube.com/",
+      roleContacts: [
+        { id: "rc1", role: "CEO", name: "Managing Director", phone: "919999999999" },
+        { id: "rc2", role: "Engineer", name: "Site & Technical Engineer", phone: "919999999998" },
+        { id: "rc3", role: "Contractor", name: "Construction & Mason Lead", phone: "919999999997" }
+      ],
+      companyRules: [
+        {
+          id: "rule_transport",
+          titleEn: "Transportation Charge",
+          titleKn: "ಸಾರಿಗೆ ಶುಲ್ಕ (Transportation Charge)",
+          textEn: "Transportation charges are calculated based on distance from the unit and vehicle load capacity.",
+          textKn: "ಸಾರಿಗೆ ಶುಲ್ಕವನ್ನು ಕಾರ್ಖಾನೆಯಿಂದ ಇರುವ ದೂರ ಮತ್ತು ವಾಹನದ ಲೋಡ್ ಸಾಮರ್ಥ್ಯಕ್ಕೆ ಅನುಗುಣವಾಗಿ ಲೆಕ್ಕ ಹಾಕಲಾಗುತ್ತದೆ."
+        },
+        {
+          id: "rule_construction",
+          titleEn: "Construction Guidelines",
+          titleKn: "ಕಟ್ಟಡ ನಿಯಮಗಳು (Construction Rules)",
+          textEn: "Wall alignment, lintel deductions, and door/window openings are planned as per site drawings before stacking.",
+          textKn: "ಗೋಡೆ ಕಟ್ಟುವ ಮುನ್ನ ಸೈಟ್ ಅಳತೆ, ಲಿಂಟೆಲ್ ಕಡಿತ ಮತ್ತು ಕಿಟಕಿ-ಬಾಗಿಲು ಜಾಗಗಳನ್ನು ಸ್ಪಷ್ಟವಾಗಿ ನಿಗದಿಪಡಿಸಲಾಗುತ್ತದೆ."
+        },
+        {
+          id: "rule_loading",
+          titleEn: "Loading & Unloading",
+          titleKn: "ಲೋಡಿಂಗ್ ಮತ್ತು ಅನ್‌ಲೋಡಿಂಗ್ (Loading & Unloading)",
+          textEn: "Vehicle approach road must be accessible to the site; loading/unloading terms apply as agreed per order.",
+          textKn: "ವಾಹನ ಸೈಟ್ ಹತ್ತಿರ ಬರಲು ರಸ್ತೆ ಸರಿಯಾಗಿರಬೇಕು; ಲೋಡಿಂಗ್ ಮತ್ತು ಅನ್‌ಲೋಡಿಂಗ್ ನಿಯಮಗಳು ಆರ್ಡರ್‌ಗೆ ಅನುಗುಣವಾಗಿ ಅನ್ವಯಿಸುತ್ತವೆ."
+        }
+      ],
       aiRows: [
         {
           id: "row1",
@@ -1024,31 +1125,20 @@
       ]
     };
 
-    let APP_STATE = JSON.parse(localStorage.getItem("nmb_app_state_v2")) || structuredClone(DEFAULT_STATE);
+    let APP_STATE = JSON.parse(localStorage.getItem("nmb_app_state_v3")) || structuredClone(DEFAULT_STATE);
     let currentLang = "en";
     let currentFilter = "all";
 
-    function setupDynamicPWA() {
-      const manifest = {
-        name: APP_STATE.companyName,
-        short_name: "Mud Bricks",
-        start_url: "./",
-        display: "standalone",
-        background_color: "#f6f1eb",
-        theme_color: "#5b2214"
-      };
-      const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
-      const link = document.createElement("link");
-      link.rel = "manifest";
-      link.href = URL.createObjectURL(blob);
-      document.head.appendChild(link);
-    }
-
     function openTab(screenId, btnEl) {
       document.querySelectorAll(".tab-screen").forEach((s) => s.classList.remove("active"));
-      document.getElementById(screenId).classList.add("active");
+      const targetScreen = document.getElementById(screenId);
+      targetScreen.classList.add("active");
+
       document.querySelectorAll(".nav-item").forEach((b) => b.classList.remove("active"));
       if (btnEl) btnEl.classList.add("active");
+
+      // Smoothly scroll viewport to top/section
+      document.getElementById("mainViewport").scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function setAppLanguage(lang) {
@@ -1056,15 +1146,31 @@
       document.getElementById("btnLangEn").classList.toggle("active", lang === "en");
       document.getElementById("btnLangKn").classList.toggle("active", lang === "kn");
 
+      document.getElementById("bnAi").textContent = lang === "kn" ? "AI ಚಾಟ್" : "AI Chat";
+      document.getElementById("bnProj").textContent = lang === "kn" ? "ಪ್ರಾಜೆಕ್ಟ್" : "Projects";
+      document.getElementById("bnEnq").textContent = lang === "kn" ? "ವಿಚಾರಣೆ" : "Enquiry";
+      document.getElementById("bnComp").textContent = lang === "kn" ? "ಕಂಪನಿ" : "Company";
+      document.getElementById("bnCont").textContent = lang === "kn" ? "ಸಂಪರ್ಕ" : "Contact";
+      document.getElementById("bnAdm").textContent = lang === "kn" ? "ಅಡ್ಮಿನ್" : "Admin";
+
       document.getElementById("chatOnlineSub").textContent =
-        lang === "kn"
-          ? "● ಆನ್‌ಲೈನ್ • ಕನ್ನಡದಲ್ಲಿ ಪ್ರಶ್ನೆ ಕೇಳಿ"
-          : "● Online • Ask in English or ಕನ್ನಡ";
+        lang === "kn" ? "● ಆನ್‌ಲೈನ್ • ಕನ್ನಡದಲ್ಲಿ ಪ್ರಶ್ನೆ ಕೇಳಿ" : "● Online • Ask in English or ಕನ್ನಡ";
 
       document.getElementById("chatIn").placeholder =
         lang === "kn" ? "ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಇಲ್ಲಿ ಟೈಪ್ ಮಾಡಿ..." : "Type your question...";
 
+      document.getElementById("compRulesTitle").textContent =
+        lang === "kn"
+          ? "ಕಂಪನಿ ನಿಯಮಗಳು (ಸಾರಿಗೆ, ಕಟ್ಟಡ, ಲೋಡಿಂಗ್ / ಅನ್‌ಲೋಡಿಂಗ್)"
+          : "Company Rules (Transportation, Construction, Loading / Unloading)";
+
+      document.getElementById("compRulesSub").textContent =
+        lang === "kn"
+          ? "ಗ್ರಾಹಕರಿಗಾಗಿ ಪ್ರಮುಖ ನಿಯಮಗಳು (ಬೋಲ್ಡ್ ಅಕ್ಷರಗಳಲ್ಲಿ)"
+          : "Important rules shown in bold for customers";
+
       renderPromptChips();
+      renderCustomerRules();
       resetWelcomeMessage();
     }
 
@@ -1087,6 +1193,47 @@
         topBox.textContent = "🧱";
         chatBox.textContent = "🧱";
       }
+    }
+
+    function renderCustomerRules() {
+      const box = document.getElementById("customerRulesList");
+      const rules = APP_STATE.companyRules || [];
+      box.innerHTML = rules
+        .map((r) => {
+          const heading = currentLang === "kn" ? (r.titleKn || r.titleEn) : (r.titleEn || r.titleKn);
+          const bodyText = currentLang === "kn" ? (r.textKn || r.textEn) : (r.textEn || r.textKn);
+          return `
+            <div class="rule-box">
+              <h4>${heading}</h4>
+              <p>${bodyText}</p>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function renderRoleContacts() {
+      const box = document.getElementById("roleContactsList");
+      const list = APP_STATE.roleContacts || [];
+      box.innerHTML = list
+        .map((item) => {
+          const digits = String(item.phone || "").replace(/\D/g, "");
+          const waDigits = digits.length === 10 ? "91" + digits : digits;
+          return `
+            <div class="role-card">
+              <div>
+                <span class="role-badge">${item.role || "Team"}</span>
+                <div style="font-weight:800; font-size:0.98rem;">${item.name || ""}</div>
+                <div class="role-phone">${item.phone || ""}</div>
+              </div>
+              <div style="display:flex; gap:8px;">
+                ${digits ? `<a href="tel:+${waDigits}" class="btn btn-dark btn-sm">📞 Call</a>` : ""}
+                ${waDigits ? `<a href="https://wa.me/${waDigits}" target="_blank" class="btn btn-wa btn-sm">WhatsApp</a>` : ""}
+              </div>
+            </div>
+          `;
+        })
+        .join("");
     }
 
     function renderAllUI() {
@@ -1118,6 +1265,8 @@
       document.getElementById("socYt").href = APP_STATE.youtube;
 
       renderPromptChips();
+      renderCustomerRules();
+      renderRoleContacts();
       drawGallery(currentFilter);
       fillAdminInputs();
     }
@@ -1127,10 +1276,7 @@
       const rows = (APP_STATE.aiRows || []).filter((r) => !r.lang || r.lang === currentLang || r.lang === "both");
       const listToShow = rows.length ? rows : APP_STATE.aiRows || [];
       wrap.innerHTML = listToShow
-        .map(
-          (r) =>
-            `<button type="button" class="q-chip" onclick="askByRowId('${r.id}')">${r.title || r.question}</button>`
-        )
+        .map((r) => `<button type="button" class="q-chip" onclick="askByRowId('${r.id}')">${r.title || r.question}</button>`)
         .join("");
     }
 
@@ -1149,11 +1295,12 @@
       document.getElementById("setYt").value = APP_STATE.youtube;
       document.getElementById("setNewPin").value = APP_STATE.adminPin;
 
+      renderRoleAdminRows();
+      renderRuleAdminRows();
       renderAiAdminRows();
       renderAdminGalleryList();
     }
 
-    // Logo Upload Handler
     function handleLogoUpload(event) {
       const file = event.target.files?.[0];
       if (!file) return;
@@ -1162,11 +1309,9 @@
         const img = new Image();
         img.onload = function () {
           const canvas = document.createElement("canvas");
-          const size = 160;
-          canvas.width = size;
-          canvas.height = size;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, size, size);
+          canvas.width = 160;
+          canvas.height = 160;
+          canvas.getContext("2d").drawImage(img, 0, 0, 160, 160);
           APP_STATE.logoDataUrl = canvas.toDataURL("image/png", 0.9);
           renderLogos();
         };
@@ -1180,7 +1325,130 @@
       renderLogos();
     }
 
-    // Dynamic AI Rows in Admin
+    // Admin Role Contacts CRUD
+    function renderRoleAdminRows() {
+      const box = document.getElementById("roleRowsContainer");
+      box.innerHTML = (APP_STATE.roleContacts || [])
+        .map(
+          (rc, idx) => `
+          <div class="kb-row-card" data-role-id="${rc.id}">
+            <div class="kb-row-head">
+              <strong>Contact #${idx + 1}</strong>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteRoleRow(${idx})">Remove</button>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label>Role (e.g. CEO, Engineer, Contractor)</label>
+                <input type="text" class="rc-role" value="${(rc.role || "").replace(/"/g, "&quot;")}" placeholder="CEO / Engineer / Contractor" />
+              </div>
+              <div class="field">
+                <label>Contact Number</label>
+                <input type="text" class="rc-phone" value="${(rc.phone || "").replace(/"/g, "&quot;")}" placeholder="919876543210" />
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label>Person / Desk Name (Optional)</label>
+              <input type="text" class="rc-name" value="${(rc.name || "").replace(/"/g, "&quot;")}" placeholder="Name or department" />
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function addRoleRow() {
+      APP_STATE.roleContacts.push({ id: "rc_" + Date.now(), role: "Engineer", name: "", phone: "" });
+      renderRoleAdminRows();
+    }
+
+    function deleteRoleRow(idx) {
+      APP_STATE.roleContacts.splice(idx, 1);
+      renderRoleAdminRows();
+    }
+
+    function saveRoleRows() {
+      const cards = document.querySelectorAll("#roleRowsContainer .kb-row-card");
+      const nextList = [];
+      cards.forEach((c, i) => {
+        const id = c.getAttribute("data-role-id") || "rc_" + i;
+        const role = c.querySelector(".rc-role").value.trim();
+        const phone = c.querySelector(".rc-phone").value.trim();
+        const name = c.querySelector(".rc-name").value.trim();
+        if (role || phone || name) nextList.push({ id, role, name, phone });
+      });
+      APP_STATE.roleContacts = nextList;
+      saveAllState("admRoleMsg");
+    }
+
+    // Admin Company Rules CRUD (English + Kannada)
+    function renderRuleAdminRows() {
+      const box = document.getElementById("ruleRowsContainer");
+      box.innerHTML = (APP_STATE.companyRules || [])
+        .map(
+          (rl, idx) => `
+          <div class="kb-row-card" data-rule-id="${rl.id}">
+            <div class="kb-row-head">
+              <strong>Rule #${idx + 1}</strong>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteRuleRow(${idx})">Remove</button>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label>Title (English)</label>
+                <input type="text" class="rl-ten" value="${(rl.titleEn || "").replace(/"/g, "&quot;")}" />
+              </div>
+              <div class="field">
+                <label>ಶೀರ್ಷಿಕೆ (ಕನ್ನಡ)</label>
+                <input type="text" class="rl-tkn" value="${(rl.titleKn || "").replace(/"/g, "&quot;")}" />
+              </div>
+            </div>
+            <div class="field">
+              <label>Rule Details (English — shown in Bold)</label>
+              <textarea class="rl-ben" rows="2">${rl.textEn || ""}</textarea>
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label>ನಿಯಮ ವಿವರ (ಕನ್ನಡ — ಬೋಲ್ಡ್ ಅಕ್ಷರಗಳಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ)</label>
+              <textarea class="rl-bkn" rows="2">${rl.textKn || ""}</textarea>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function addRuleRow() {
+      APP_STATE.companyRules.push({
+        id: "rl_" + Date.now(),
+        titleEn: "Additional Rule",
+        titleKn: "ಹೆಚ್ಚುವರಿ ನಿಯಮ",
+        textEn: "",
+        textKn: ""
+      });
+      renderRuleAdminRows();
+    }
+
+    function deleteRuleRow(idx) {
+      APP_STATE.companyRules.splice(idx, 1);
+      renderRuleAdminRows();
+    }
+
+    function saveRuleRows() {
+      const cards = document.querySelectorAll("#ruleRowsContainer .kb-row-card");
+      const nextRules = [];
+      cards.forEach((c, i) => {
+        const id = c.getAttribute("data-rule-id") || "rl_" + i;
+        const titleEn = c.querySelector(".rl-ten").value.trim();
+        const titleKn = c.querySelector(".rl-tkn").value.trim();
+        const textEn = c.querySelector(".rl-ben").value.trim();
+        const textKn = c.querySelector(".rl-bkn").value.trim();
+        if (titleEn || titleKn || textEn || textKn) {
+          nextRules.push({ id, titleEn, titleKn, textEn, textKn });
+        }
+      });
+      APP_STATE.companyRules = nextRules;
+      saveAllState("admRuleMsg");
+    }
+
+    // Admin AI Customizer CRUD
     function renderAiAdminRows() {
       const container = document.getElementById("aiRowsContainer");
       container.innerHTML = (APP_STATE.aiRows || [])
@@ -1188,13 +1456,13 @@
           (row, idx) => `
           <div class="kb-row-card" data-row-id="${row.id}">
             <div class="kb-row-head">
-              <strong style="color:var(--accent-dark);">Row #${idx + 1}</strong>
+              <strong>Row #${idx + 1}</strong>
               <button type="button" class="btn btn-danger btn-sm" onclick="deleteAiRow(${idx})">Remove</button>
             </div>
             <div class="grid-2">
               <div class="field">
-                <label>Button Title (Short label)</label>
-                <input type="text" class="ai-in-title" value="${(row.title || "").replace(/"/g, "&quot;")}" placeholder="e.g. 📏 Brick Size" />
+                <label>Button Title</label>
+                <input type="text" class="ai-in-title" value="${(row.title || "").replace(/"/g, "&quot;")}" />
               </div>
               <div class="field">
                 <label>Language</label>
@@ -1206,12 +1474,12 @@
               </div>
             </div>
             <div class="field">
-              <label>Question (Custom Question)</label>
-              <input type="text" class="ai-in-q" value="${(row.question || "").replace(/"/g, "&quot;")}" placeholder="Enter question..." />
+              <label>Question</label>
+              <input type="text" class="ai-in-q" value="${(row.question || "").replace(/"/g, "&quot;")}" />
             </div>
             <div class="field" style="margin-bottom:0;">
-              <label>Answer (Shown in Bold in AI Chat)</label>
-              <textarea class="ai-in-a" rows="3" placeholder="Enter exact answer...">${row.answer || ""}</textarea>
+              <label>Answer (Bold in AI Chat)</label>
+              <textarea class="ai-in-a" rows="3">${row.answer || ""}</textarea>
             </div>
           </div>
         `
@@ -1244,12 +1512,10 @@
         const lang = c.querySelector(".ai-in-lang").value;
         const question = c.querySelector(".ai-in-q").value.trim();
         const answer = c.querySelector(".ai-in-a").value.trim();
-        if (title || question || answer) {
-          updated.push({ id, lang, title: title || question, question, answer });
-        }
+        if (title || question || answer) updated.push({ id, lang, title: title || question, question, answer });
       });
       APP_STATE.aiRows = updated;
-      saveAdminSettings(true);
+      saveAllState("admAiMsg");
     }
 
     async function syncSettingsFromCloud() {
@@ -1265,15 +1531,15 @@
           const rows = await res.json();
           if (rows.length && rows[0].data) {
             APP_STATE = { ...DEFAULT_STATE, ...rows[0].data };
-            localStorage.setItem("nmb_app_state_v2", JSON.stringify(APP_STATE));
+            localStorage.setItem("nmb_app_state_v3", JSON.stringify(APP_STATE));
             renderAllUI();
           }
         }
       } catch {}
     }
 
-    async function saveAdminSettings(fromAi = false) {
-      if (!fromAi) {
+    async function saveAllState(msgElementId = "admSaveMsg") {
+      if (msgElementId === "admSaveMsg") {
         APP_STATE.companyName = document.getElementById("setCompName").value.trim() || APP_STATE.companyName;
         APP_STATE.tagline = document.getElementById("setTagline").value.trim();
         APP_STATE.whatsappPhone = document.getElementById("setWaNum").value.trim().replace(/\D/g, "") || APP_STATE.whatsappPhone;
@@ -1289,12 +1555,12 @@
         APP_STATE.adminPin = document.getElementById("setNewPin").value.trim() || APP_STATE.adminPin;
       }
 
-      localStorage.setItem("nmb_app_state_v2", JSON.stringify(APP_STATE));
+      localStorage.setItem("nmb_app_state_v3", JSON.stringify(APP_STATE));
       renderAllUI();
 
-      const targetMsg = document.getElementById(fromAi ? "admAiMsg" : "admSaveMsg");
-      targetMsg.style.color = "#1ea952";
-      targetMsg.textContent = "Saved locally!";
+      const msgEl = document.getElementById(msgElementId);
+      msgEl.style.color = "#1ea952";
+      msgEl.textContent = "Saved locally!";
 
       if (KEYS.SUPABASE_URL && KEYS.SUPABASE_ANON_KEY) {
         try {
@@ -1308,12 +1574,12 @@
             },
             body: JSON.stringify({ id: "main", data: APP_STATE })
           });
-          if (res.ok) targetMsg.textContent = "Saved & Synced to Supabase!";
+          if (res.ok) msgEl.textContent = "Saved & Synced to Supabase!";
         } catch {}
       }
     }
 
-    // AI Chat Logic (Auto-detects Kannada script or selected language)
+    // AI Chat Logic
     function getTimeNow() {
       return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
     }
@@ -1343,19 +1609,15 @@
       const isKn = hasKannadaScript(query) || currentLang === "kn";
       const qLower = query.toLowerCase();
       const rows = APP_STATE.aiRows || [];
-
-      // Prefer matching language rows first
       const langRows = rows.filter((r) => (isKn ? r.lang === "kn" : r.lang === "en") || r.lang === "both");
       const pool = langRows.length ? langRows : rows;
 
       for (const r of pool) {
         const hay = `${r.title} ${r.question} ${r.answer}`.toLowerCase();
         const words = qLower.split(/\s+/).filter((w) => w.length > 2);
-        if (words.some((w) => hay.includes(w))) {
-          return r.answer;
-        }
+        if (words.some((w) => hay.includes(w))) return r.answer;
       }
-      return pool[0]?.answer || (isKn ? "ದಯವಿಟ್ಟು ಕೆಳಗಿನ ಬಟನ್‌ಗಳನ್ನು ಒತ್ತಿ ಮಾಹಿತಿ ಪಡೆಯಿರಿ." : "Please tap one of the quick topic buttons above.");
+      return pool[0]?.answer || (isKn ? "ದಯವಿಟ್ಟು ಪ್ರಶ್ನೆ ಬಟನ್ ಒತ್ತಿ." : "Please tap a topic button above.");
     }
 
     async function askBot() {
@@ -1376,10 +1638,7 @@
       const context = (APP_STATE.aiRows || [])
         .map((r) => `Topic: ${r.title}\nQuestion: ${r.question}\nAnswer: ${r.answer}`)
         .join("\n\n");
-
-      const langRule = isKn
-        ? "Reply ONLY in Kannada script."
-        : "Reply ONLY in English.";
+      const langRule = isKn ? "Reply strictly in Kannada script." : "Reply strictly in English.";
 
       try {
         const res = await fetch(
@@ -1388,15 +1647,7 @@
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-              contents: [
-                {
-                  parts: [
-                    {
-                      text: `Answer strictly using the saved company info below. ${langRule}\n\nSAVED INFO:\n${context}\n\nQUESTION:\n${q}`
-                    }
-                  ]
-                }
-              ]
+              contents: [{ parts: [{ text: `Answer strictly using saved info:\n${context}\n\n${langRule}\n\nQuestion: ${q}` }] }]
             })
           }
         );
@@ -1404,8 +1655,7 @@
         const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || matchBestSavedRow(q);
         thinking.innerHTML = `${reply.replace(/</g, "&lt;")}<span class="wa-time">${getTimeNow()}</span>`;
       } catch {
-        const fb = matchBestSavedRow(q);
-        thinking.innerHTML = `${fb.replace(/</g, "&lt;")}<span class="wa-time">${getTimeNow()}</span>`;
+        thinking.innerHTML = `${matchBestSavedRow(q).replace(/</g, "&lt;")}<span class="wa-time">${getTimeNow()}</span>`;
       }
     }
 
@@ -1467,12 +1717,12 @@
       document.getElementById("newGalTitle").value = "";
       document.getElementById("newGalSrc").value = "";
       document.getElementById("newGalSub").value = "";
-      saveAdminSettings(false);
+      saveAllState("admSaveMsg");
     }
 
     function removeGalleryItem(index) {
       APP_STATE.media.splice(index, 1);
-      saveAdminSettings(false);
+      saveAllState("admSaveMsg");
     }
 
     // Admin Auth & Tabs
@@ -1503,7 +1753,7 @@
       if (paneId === "adm-orders") loadSupabaseEnquiries();
     }
 
-    // WhatsApp-style Current GPS Location (No Map Image)
+    // GPS Location Sender
     function captureCurrentLocation(openWhatsAppAfter) {
       const statusEl = document.getElementById("locStatusText");
       if (!navigator.geolocation) {
@@ -1529,7 +1779,7 @@
           }
         },
         () => {
-          statusEl.textContent = "Location permission denied. Please enable GPS in browser settings.";
+          statusEl.textContent = "Location permission denied. Please enable GPS.";
         },
         { enableHighAccuracy: true, timeout: 10000 }
       );
@@ -1556,7 +1806,7 @@
       }
 
       st.style.color = "#5b2214";
-      st.textContent = "Submitting...";
+      st.textContent = "Submitting enquiry...";
 
       try {
         const res = await fetch(`${KEYS.SUPABASE_URL}/rest/v1/${KEYS.ENQUIRY_TABLE}`, {
@@ -1572,7 +1822,7 @@
         if (!res.ok) throw new Error();
         st.style.color = "#1ea952";
         st.textContent = "Enquiry submitted successfully!";
-        document.getElementById("contactForm").reset();
+        document.getElementById("enquiryForm").reset();
         document.getElementById("cMapLink").value = "";
         document.getElementById("locStatusText").textContent = "📍 Tap below to attach or share your live current location";
       } catch {
@@ -1584,10 +1834,10 @@
     async function loadSupabaseEnquiries() {
       const box = document.getElementById("ordersList");
       if (!KEYS.SUPABASE_URL || !KEYS.SUPABASE_ANON_KEY) {
-        box.innerHTML = "<p>Add SUPABASE_URL & SUPABASE_ANON_KEY in KEYS to view orders here.</p>";
+        box.innerHTML = "<p>Add SUPABASE_URL & SUPABASE_ANON_KEY in KEYS to view enquiries here.</p>";
         return;
       }
-      box.innerHTML = "<p>Loading orders...</p>";
+      box.innerHTML = "<p>Loading enquiries...</p>";
       try {
         const res = await fetch(`${KEYS.SUPABASE_URL}/rest/v1/${KEYS.ENQUIRY_TABLE}?select=*&order=id.desc&limit=30`, {
           headers: {
@@ -1613,7 +1863,7 @@
           )
           .join("");
       } catch {
-        box.innerHTML = "<p>Could not load orders. Check Supabase table SELECT policy.</p>";
+        box.innerHTML = "<p>Could not load enquiries. Check Supabase table SELECT policy.</p>";
       }
     }
 
@@ -1627,12 +1877,11 @@
       const msg = document.getElementById("cMsg").value.trim() || "-";
 
       const txt = encodeURIComponent(
-        `*${APP_STATE.companyName} — Order / Enquiry*\nType: ${type}\nName: ${name}\nPhone: ${phone}\nPIN: ${pin}\nLocation: ${place}\nGPS Location: ${mapUrl}\nDetails: ${msg}`
+        `*${APP_STATE.companyName} — Enquiry*\nType: ${type}\nName: ${name}\nPhone: ${phone}\nPIN: ${pin}\nLocation: ${place}\nGPS Location: ${mapUrl}\nDetails: ${msg}`
       );
       window.open(`https://wa.me/${APP_STATE.whatsappPhone}?text=${txt}`, "_blank");
     }
 
-    setupDynamicPWA();
     renderAllUI();
     setAppLanguage("en");
     syncSettingsFromCloud();
