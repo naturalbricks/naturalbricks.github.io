@@ -2008,18 +2008,17 @@
       const masterContext = await loadMasterKnowledgeFromSources();
       const langRule = isKn ? "Reply strictly in Kannada script." : "Reply strictly in English.";
 
-      const isVertexKey = geminiKey.startsWith("AQ.");
-      const apiUrl = isVertexKey
-        ? `https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiKey)}`
-        : `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiKey)}`;
+      const apiUrl = "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent";
 
       try {
         const res = await fetch(apiUrl, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            "Content-Type": "application/json",
+            "X-goog-api-key": geminiKey
+          },
           body: JSON.stringify({
             contents: [{
-              role: "user",
               parts: [{
                 text:
                   `You are the AI assistant for Natural Mud Bricks & Hollow Block. Use the AI Customizer Q&A and Saved Knowledge below to answer accurately. ` +
