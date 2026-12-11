@@ -2,9 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Natural Mud Bricks — AI Assistant, Projects &amp; Order</title>
-  <!-- Free OpenStreetMap / Leaflet CSS & JS for Interactive Location Picker -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#5b2214" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Natural Mud Bricks App</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
@@ -12,7 +14,7 @@
       --bg: #f6f1eb;
       --surface: #ffffff;
       --ink: #221713;
-      --muted: #5f4f47;
+      --muted: #66564e;
       --accent: #9a3b24;
       --accent-dark: #5b2214;
       --wa: #1ea952;
@@ -27,242 +29,182 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
       font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.55;
-      padding-bottom: 94px;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
     }
 
-    .wrap {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0 14px;
-    }
-
-    /* Header */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-      border-bottom: 1.5px solid var(--line);
-    }
-
-    .topbar-inner {
-      min-height: 62px;
+    /* App Bar (Flutter Scaffold AppBar style) */
+    .appbar {
+      background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+      color: #fff;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      box-shadow: 0 4px 14px rgba(91, 34, 20, 0.22);
+      z-index: 30;
+      flex-shrink: 0;
     }
 
-    .brand {
-      display: inline-flex;
+    .appbar-title {
+      display: flex;
       align-items: center;
       gap: 10px;
-      text-decoration: none;
-      color: var(--accent-dark);
-      font-weight: 900;
-      font-size: 1.15rem;
     }
 
-    .brand-badge {
+    .app-logo {
       width: 38px;
       height: 38px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-      color: #fff;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.18);
       display: grid;
       place-items: center;
-      font-size: 1.15rem;
+      font-size: 1.2rem;
     }
 
-    .lang-btn {
-      border: 2px solid var(--accent);
-      background: #fff;
-      color: var(--accent);
+    .appbar h1 {
+      font-size: 1.08rem;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+
+    .appbar small {
+      display: block;
+      font-size: 0.74rem;
+      opacity: 0.9;
+      font-weight: 600;
+    }
+
+    .lang-pill {
+      border: 1.5px solid rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
       border-radius: 999px;
-      padding: 7px 14px;
-      font-size: 0.88rem;
+      padding: 6px 12px;
+      font-size: 0.8rem;
       font-weight: 800;
       cursor: pointer;
     }
 
-    .lang-btn.active {
-      background: var(--accent);
-      color: #fff;
+    /* Main Scrollable Screen Body */
+    .screen-viewport {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 14px 24px;
     }
 
-    /* BIG BOLD MOBILE ACTION BUTTONS */
-    .hero-nav-strip {
-      padding: 16px 0 6px;
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
     }
 
-    .big-nav-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+    .tab-screen {
+      display: none;
+      animation: fadeSlide 0.18s ease;
     }
 
-    .big-nav-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 6px;
-      padding: 16px 10px;
-      border-radius: 16px;
-      text-decoration: none;
-      font-weight: 900;
-      font-size: 1.02rem;
-      letter-spacing: -0.01em;
-      box-shadow: 0 8px 20px rgba(91, 34, 20, 0.12);
-      transition: transform 0.15s ease;
+    .tab-screen.active {
+      display: block;
     }
 
-    .big-nav-btn:active {
-      transform: scale(0.97);
+    @keyframes fadeSlide {
+      from { opacity: 0.4; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    .big-nav-btn .ico {
-      font-size: 1.5rem;
-      line-height: 1;
-    }
-
-    .nav-ai {
-      background: linear-gradient(135deg, #075e54, #128c7e);
-      color: #fff;
-    }
-
-    .nav-gal {
-      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-      color: #fff;
-    }
-
-    .nav-con {
-      background: #ffffff;
-      color: var(--accent-dark);
-      border: 2.5px solid var(--accent);
-    }
-
-    section {
-      padding: 18px 0;
-    }
-
+    /* Cards & Typography */
     .card {
       background: var(--surface);
       border: 1.5px solid var(--line);
       border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: 0 12px 28px rgba(91, 34, 20, 0.06);
+      padding: 18px;
+      box-shadow: 0 8px 22px rgba(91, 34, 20, 0.06);
+      margin-bottom: 14px;
     }
 
     .sec-title {
-      font-size: 1.42rem;
-      color: var(--accent-dark);
+      font-size: 1.28rem;
       font-weight: 900;
+      color: var(--accent-dark);
       margin-bottom: 4px;
     }
 
     .sec-sub {
-      font-size: 0.94rem;
+      font-size: 0.88rem;
       color: var(--muted);
       margin-bottom: 14px;
-      font-weight: 500;
     }
 
-    /* WHATSAPP STYLE AI CHAT SCREEN */
+    /* WhatsApp Style AI Screen */
     .wa-shell {
       border-radius: 20px;
       overflow: hidden;
-      border: 2px solid #cfd8d3;
-      box-shadow: 0 14px 30px rgba(7, 94, 84, 0.14);
+      border: 1.5px solid #cbd5d0;
+      box-shadow: 0 12px 26px rgba(7, 94, 84, 0.14);
       background: var(--wa-bg);
     }
 
     .wa-top {
       background: var(--wa-header);
       color: #fff;
-      padding: 14px 16px;
+      padding: 12px 14px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 10px;
     }
 
-    .wa-profile {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
     .wa-avatar {
-      width: 44px;
-      height: 44px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       background: #25d366;
       color: #075e54;
       font-weight: 900;
-      font-size: 1.25rem;
       display: grid;
       place-items: center;
-    }
-
-    .wa-name {
-      font-size: 1.12rem;
-      font-weight: 900;
-      line-height: 1.2;
-    }
-
-    .wa-status {
-      font-size: 0.82rem;
-      color: #b9f6ca;
-      font-weight: 700;
+      font-size: 1.15rem;
     }
 
     .wa-chips {
       background: #e3ddd4;
-      padding: 10px 12px;
+      padding: 9px 10px;
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      border-bottom: 1px solid #d5cec4;
+      border-bottom: 1px solid #d4cdc3;
     }
 
     .q-chip {
-      border: 1.5px solid #075e54;
-      background: #ffffff;
-      color: #075e54;
-      padding: 8px 14px;
+      border: 1.5px solid var(--wa-header);
+      background: #fff;
+      color: var(--wa-header);
+      padding: 7px 13px;
       border-radius: 999px;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       font-weight: 800;
       white-space: nowrap;
       cursor: pointer;
     }
 
-    .q-chip:active {
-      background: #075e54;
-      color: #fff;
-    }
-
     .wa-chat-body {
-      height: 360px;
+      height: calc(100dvh - 335px);
+      min-height: 250px;
+      max-height: 420px;
       overflow-y: auto;
-      padding: 16px 14px;
+      padding: 14px 12px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
       background-color: #efeae2;
       background-image: radial-gradient(rgba(7, 94, 84, 0.08) 1px, transparent 1px);
       background-size: 16px 16px;
@@ -270,21 +212,20 @@
 
     .wa-msg {
       max-width: 88%;
-      padding: 12px 15px;
+      padding: 11px 14px;
       border-radius: 16px;
-      font-size: 1.06rem; /* Larger readable font */
-      line-height: 1.5;
+      font-size: 1.04rem;
+      line-height: 1.48;
       box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
-      position: relative;
       white-space: pre-line;
     }
 
     .wa-msg.bot {
-      background: #ffffff;
+      background: #fff;
       color: #111b21;
       align-self: flex-start;
       border-top-left-radius: 4px;
-      font-weight: 800; /* Bold AI answers as requested */
+      font-weight: 800;
     }
 
     .wa-msg.user {
@@ -298,15 +239,15 @@
     .wa-time {
       display: block;
       text-align: right;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 600;
       color: #667781;
-      margin-top: 4px;
+      margin-top: 3px;
     }
 
     .wa-footer {
       background: #f0f2f5;
-      padding: 10px 12px;
+      padding: 9px 10px;
       display: flex;
       gap: 8px;
       align-items: center;
@@ -316,28 +257,25 @@
       flex: 1;
       border: none;
       border-radius: 999px;
-      padding: 13px 16px;
-      font-size: 1rem;
-      background: #ffffff;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      padding: 12px 15px;
+      font-size: 0.98rem;
+      background: #fff;
     }
 
     .wa-send-btn {
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
       border: none;
       background: var(--wa-header);
       color: #fff;
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: 900;
       cursor: pointer;
-      display: grid;
-      place-items: center;
       flex-shrink: 0;
     }
 
-    /* Projects & Gallery */
+    /* Gallery Grid */
     .filter-bar {
       display: flex;
       gap: 8px;
@@ -349,9 +287,9 @@
       border: 1.5px solid var(--line);
       background: #fff;
       color: var(--ink);
-      padding: 8px 16px;
+      padding: 7px 14px;
       border-radius: 999px;
-      font-size: 0.92rem;
+      font-size: 0.86rem;
       font-weight: 800;
       cursor: pointer;
     }
@@ -365,7 +303,7 @@
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
+      gap: 14px;
     }
 
     .g-card {
@@ -376,7 +314,7 @@
     }
 
     .g-media {
-      height: 185px;
+      height: 170px;
       background: linear-gradient(135deg, var(--accent-dark), var(--accent));
       color: #fff;
       display: flex;
@@ -384,7 +322,7 @@
       justify-content: center;
       text-align: center;
       font-weight: 800;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       overflow: hidden;
     }
 
@@ -392,62 +330,98 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
     }
 
     .g-info {
-      padding: 14px;
+      padding: 12px;
     }
 
     .g-info h3 {
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 800;
       color: var(--accent-dark);
-      margin-bottom: 4px;
     }
 
     .g-info p {
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       color: var(--muted);
     }
 
-    /* Contact + Company Info + Order Form + Map Picker */
-    .contact-grid {
+    /* Forms & Inputs */
+    .grid-2 {
       display: grid;
-      grid-template-columns: 0.95fr 1.05fr;
-      gap: 20px;
-    }
-
-    .company-box {
-      background: #fcf8f4;
-      border: 1.5px solid var(--line);
-      border-radius: 16px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      grid-template-columns: 1fr 1fr;
       gap: 14px;
     }
 
-    .company-box h3 {
-      font-size: 1.2rem;
-      font-weight: 900;
-      color: var(--accent-dark);
-      margin-bottom: 8px;
+    .field {
+      margin-bottom: 11px;
     }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-sm {
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      border-radius: 9px;
+    }
+
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-dark { background: var(--accent-dark); color: #fff; }
+    .btn-wa { background: var(--wa); color: #fff; }
+    .btn-danger { background: #c0392b; color: #fff; }
 
     .detail-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      font-size: 0.95rem;
+      gap: 8px;
+      font-size: 0.92rem;
     }
 
     .detail-list li {
-      background: #fff;
+      background: #fcf8f4;
       border: 1px solid var(--line);
-      border-radius: 12px;
+      border-radius: 11px;
       padding: 10px 12px;
       font-weight: 600;
     }
@@ -462,66 +436,27 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 6px;
+      margin-top: 10px;
     }
 
     .soc-btn {
-      padding: 9px 14px;
+      padding: 8px 13px;
       border-radius: 10px;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 800;
       text-decoration: none;
       color: #fff;
       background: var(--accent-dark);
     }
 
-    .field {
-      margin-bottom: 12px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.9rem;
-      font-weight: 800;
-      margin-bottom: 5px;
-      color: var(--ink);
-    }
-
-    input,
-    select,
-    textarea {
-      width: 100%;
-      padding: 12px 13px;
-      border: 1.5px solid var(--line);
-      border-radius: 12px;
-      font-size: 0.98rem;
-      font-family: inherit;
-      background: #fff;
-      color: var(--ink);
-    }
-
-    input:focus,
-    select:focus,
-    textarea:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
-    .two-col-inputs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
     .map-box {
       border: 1.5px solid var(--line);
       border-radius: 14px;
       overflow: hidden;
-      margin-top: 6px;
     }
 
     #siteMap {
-      height: 210px;
+      height: 195px;
       width: 100%;
       z-index: 1;
     }
@@ -535,399 +470,630 @@
       border-top: 1px solid var(--line);
     }
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      border: none;
-      border-radius: 12px;
-      padding: 13px 16px;
-      font-weight: 800;
-      font-size: 0.96rem;
-      cursor: pointer;
-      text-decoration: none;
+    /* Admin Dashboard Sub-Tabs & Enquiries */
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
     }
 
-    .btn-sm {
-      padding: 8px 12px;
-      font-size: 0.84rem;
-      border-radius: 9px;
+    .enq-item {
+      background: #fcf8f4;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 13px;
+      margin-bottom: 10px;
     }
 
-    .btn-accent {
-      background: var(--accent);
-      color: #fff;
+    .enq-item h4 {
+      color: var(--accent-dark);
+      font-size: 1rem;
+      font-weight: 900;
+      margin-bottom: 4px;
     }
 
-    .btn-dark {
-      background: var(--accent-dark);
-      color: #fff;
-    }
-
-    .btn-wa {
-      background: var(--wa);
-      color: #fff;
+    .enq-item p {
+      font-size: 0.86rem;
+      color: var(--ink);
+      margin-bottom: 4px;
     }
 
     .feedback {
-      margin-top: 10px;
-      font-size: 0.92rem;
+      margin-top: 8px;
+      font-size: 0.88rem;
       font-weight: 800;
-      min-height: 20px;
+      min-height: 18px;
     }
 
-    /* Floating Bar */
-    .float-actions {
-      position: fixed;
-      right: 14px;
-      bottom: 14px;
-      z-index: 45;
-      display: flex;
-      gap: 8px;
+    /* Flutter BottomNavigationBar */
+    .bottom-nav {
+      background: #ffffff;
+      border-top: 1.5px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 4px;
+      box-shadow: 0 -6px 18px rgba(34, 23, 19, 0.08);
+      z-index: 40;
+      flex-shrink: 0;
     }
 
-    .pill-btn {
+    .nav-item {
       border: none;
-      border-radius: 999px;
-      padding: 12px 17px;
-      font-size: 0.9rem;
-      font-weight: 900;
-      color: #fff;
-      text-decoration: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 2px;
+      border-radius: 12px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
     }
 
-    @media (max-width: 820px) {
-      .gallery-grid,
-      .contact-grid {
-        grid-template-columns: 1fr;
-      }
+    .nav-item .nav-ico {
+      font-size: 1.25rem;
+      line-height: 1;
+    }
 
-      .big-nav-btn {
-        font-size: 0.92rem;
-        padding: 14px 6px;
+    .nav-item.active {
+      background: rgba(154, 59, 36, 0.11);
+      color: var(--accent);
+    }
+
+    @media (max-width: 780px) {
+      .grid-2,
+      .gallery-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="wrap topbar-inner">
-      <a href="#chat-sec" class="brand">
-        <span class="brand-badge">🧱</span>
-        <span data-t="brand">Natural Mud Bricks</span>
-      </a>
-      <button type="button" class="lang-btn" id="langBtn" onclick="switchLang()">EN / ಕನ್ನಡ</button>
+  <!-- TOP APP BAR -->
+  <header class="appbar">
+    <div class="appbar-title">
+      <div class="app-logo">🧱</div>
+      <div>
+        <h1 id="topCompanyName">Natural Mud Bricks</h1>
+        <small id="topTagline">Interlock &amp; Natural Building Materials</small>
+      </div>
     </div>
+    <button type="button" class="lang-pill" id="langBtn" onclick="switchLang()">EN / ಕನ್ನಡ</button>
   </header>
 
-  <!-- BIG BOLD MOBILE BUTTONS -->
-  <div class="hero-nav-strip">
-    <div class="wrap">
-      <div class="big-nav-grid">
-        <a href="#chat-sec" class="big-nav-btn nav-ai">
-          <span class="ico">💬</span>
-          <span data-t="navChat">AI Assistant</span>
-        </a>
-        <a href="#gallery-sec" class="big-nav-btn nav-gal">
-          <span class="ico">🏗️</span>
-          <span data-t="navGal">Projects &amp; Gallery</span>
-        </a>
-        <a href="#contact-sec" class="big-nav-btn nav-con">
-          <span class="ico">📞</span>
-          <span data-t="navContact">Contact &amp; Order</span>
-        </a>
-      </div>
-    </div>
-  </div>
+  <!-- MAIN APP SCREENS -->
+  <main class="screen-viewport">
+    <div class="container">
 
-  <!-- 1. WHATSAPP STYLE AI ASSISTANT -->
-  <section id="chat-sec">
-    <div class="wrap">
-      <div class="wa-shell">
-        <div class="wa-top">
-          <div class="wa-profile">
+      <!-- SCREEN 1: AI ASSISTANT (WHATSAPP CHAT STYLE) -->
+      <section id="scr-ai" class="tab-screen active">
+        <div class="wa-shell">
+          <div class="wa-top">
             <div class="wa-avatar">🧱</div>
             <div>
-              <div class="wa-name" data-t="chatTitle">Natural Mud Bricks AI</div>
-              <div class="wa-status" data-t="chatStatus">● Online • Brick Size, Benefits, Labour &amp; History</div>
+              <div style="font-size:1.06rem; font-weight:900;" id="chatHeaderTitle">Natural Mud Bricks AI</div>
+              <div style="font-size:0.78rem; color:#b9f6ca; font-weight:700;">● Online • Brick Size, Benefits, Labour &amp; History</div>
             </div>
           </div>
-        </div>
 
-        <div class="wa-chips">
-          <button type="button" class="q-chip" onclick="useSampleQuestion('What are your brick sizes and wall calculation?')">📏 Brick Size</button>
-          <button type="button" class="q-chip" onclick="useSampleQuestion('What are the main benefits of your mud bricks?')">🌿 Benefits</button>
-          <button type="button" class="q-chip" onclick="useSampleQuestion('Tell me about labour work and lintel deduction.')">👷 Labour</button>
-          <button type="button" class="q-chip" onclick="useSampleQuestion('Share your construction history and projects.')">🏠 History</button>
-        </div>
-
-        <div class="wa-chat-body" id="chatLog">
-          <div class="wa-msg bot">
-            Namaskara! Ask me about our brick sizes (11" × 6" × 8"), benefits, labour work, or past construction history.
-            <span class="wa-time">Now</span>
+          <div class="wa-chips">
+            <button type="button" class="q-chip" onclick="useSampleQuestion('What are your brick sizes and dimensions?')">📏 Brick Size</button>
+            <button type="button" class="q-chip" onclick="useSampleQuestion('What are the benefits of your mud bricks?')">🌿 Benefits</button>
+            <button type="button" class="q-chip" onclick="useSampleQuestion('How does labour and lintel work?')">👷 Labour</button>
+            <button type="button" class="q-chip" onclick="useSampleQuestion('Share your construction history.')">🏠 History</button>
           </div>
-        </div>
 
-        <div class="wa-footer">
-          <input type="text" id="chatIn" placeholder="Type your message..." onkeydown="if(event.key==='Enter') askBot()" />
-          <button type="button" class="wa-send-btn" onclick="askBot()" aria-label="Send">➤</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2. OUR PROJECTS & GALLERY -->
-  <section id="gallery-sec">
-    <div class="wrap">
-      <div class="card">
-        <h2 class="sec-title" data-t="galTitle">Our Projects &amp; Gallery</h2>
-        <p class="sec-sub" data-t="galSub">Upload photos to assets/images/ on GitHub to display them here.</p>
-
-        <div class="filter-bar">
-          <button type="button" class="chip active" onclick="setFilter('all', this)">All</button>
-          <button type="button" class="chip" onclick="setFilter('projects', this)">Our Projects</button>
-          <button type="button" class="chip" onclick="setFilter('gallery', this)">Gallery</button>
-        </div>
-
-        <div class="gallery-grid" id="galleryList"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. CONTACT, COMPANY DETAILS & ORDER / ENQUIRY WITH MAP PICKER -->
-  <section id="contact-sec">
-    <div class="wrap">
-      <div class="card">
-        <h2 class="sec-title" data-t="contactTitle">Contact, Order &amp; Enquiry</h2>
-        <p class="sec-sub" data-t="contactSub">Reach our company directly or submit your order enquiry with PIN code &amp; map location.</p>
-
-        <div class="contact-grid">
-          <!-- Company Details & Social Media -->
-          <div class="company-box">
-            <div>
-              <h3 data-t="compHeading">Company Details</h3>
-              <ul class="detail-list">
-                <li><strong>Company:</strong> <span id="dispCompName">Natural Mud Bricks</span></li>
-                <li><strong>Phone / WhatsApp:</strong> <a href="tel:+919999999999" id="dispPhone">+91 99999 99999</a></li>
-                <li><strong>Email ID:</strong> <a href="mailto:admin@naturalbrick.site.je" id="dispEmail">admin@naturalbrick.site.je</a></li>
-                <li><strong>Website:</strong> <a href="https://naturalbricks.github.io/" target="_blank" id="dispWeb">https://naturalbricks.github.io/</a></li>
-                <li><strong>Address:</strong> <span id="dispAddr">Natural Mud Bricks Unit, Karnataka, India</span></li>
-              </ul>
-
-              <div style="margin-top:14px;">
-                <strong style="font-size:0.9rem; color:var(--accent-dark);">Social Media Links:</strong>
-                <div class="social-row">
-                  <a href="https://wa.me/919999999999" target="_blank" class="soc-btn" style="background:var(--wa);" id="socWa">WhatsApp</a>
-                  <a href="https://instagram.com/" target="_blank" class="soc-btn" id="socIg">Instagram</a>
-                  <a href="https://facebook.com/" target="_blank" class="soc-btn" id="socFb">Facebook</a>
-                  <a href="https://youtube.com/" target="_blank" class="soc-btn" id="socYt">YouTube</a>
-                </div>
-              </div>
+          <div class="wa-chat-body" id="chatLog">
+            <div class="wa-msg bot">
+              Namaskara! Ask me about our brick sizes, benefits, labour details, or construction history.
+              <span class="wa-time">Now</span>
             </div>
-
-            <button type="button" class="btn btn-wa" style="width:100%;" onclick="sendWhatsApp()" data-t="btnWaQuick">
-              Chat on WhatsApp Now
-            </button>
           </div>
 
-          <!-- Order & Enquiry Form with PIN Code & Map Picker -->
+          <div class="wa-footer">
+            <input type="text" id="chatIn" placeholder="Ask a question..." onkeydown="if(event.key==='Enter') askBot()" />
+            <button type="button" class="wa-send-btn" onclick="askBot()">➤</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 2: OUR PROJECTS & GALLERY -->
+      <section id="scr-gallery" class="tab-screen">
+        <div class="card">
+          <h2 class="sec-title">Our Projects &amp; Gallery</h2>
+          <p class="sec-sub">Completed structures and natural mud brick photos.</p>
+
+          <div class="filter-bar">
+            <button type="button" class="chip active" onclick="setFilter('all', this)">All</button>
+            <button type="button" class="chip" onclick="setFilter('projects', this)">Our Projects</button>
+            <button type="button" class="chip" onclick="setFilter('gallery', this)">Gallery</button>
+          </div>
+
+          <div class="gallery-grid" id="galleryList"></div>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: CONTACT, COMPANY DETAILS & ORDER ENQUIRY -->
+      <section id="scr-contact" class="tab-screen">
+        <div class="card">
+          <h2 class="sec-title">Company Contact &amp; Socials</h2>
+          <ul class="detail-list">
+            <li><strong>Company:</strong> <span id="dispCompName">Natural Mud Bricks</span></li>
+            <li><strong>Phone / WhatsApp:</strong> <a href="tel:+919999999999" id="dispPhone">+91 99999 99999</a></li>
+            <li><strong>Email ID:</strong> <a href="mailto:admin@naturalbrick.site.je" id="dispEmail">admin@naturalbrick.site.je</a></li>
+            <li><strong>Website:</strong> <a href="https://naturalbricks.github.io/" target="_blank" id="dispWeb">https://naturalbricks.github.io/</a></li>
+            <li><strong>Address:</strong> <span id="dispAddr">Natural Mud Bricks Unit, Karnataka, India</span></li>
+          </ul>
+
+          <div class="social-row">
+            <a href="#" target="_blank" class="soc-btn" style="background:var(--wa);" id="socWa">WhatsApp</a>
+            <a href="#" target="_blank" class="soc-btn" id="socIg">Instagram</a>
+            <a href="#" target="_blank" class="soc-btn" id="socFb">Facebook</a>
+            <a href="#" target="_blank" class="soc-btn" id="socYt">YouTube</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="sec-title">Order &amp; Enquiry Form</h2>
+          <p class="sec-sub">Enter PIN code &amp; pick delivery location on the map.</p>
+
           <form id="contactForm" onsubmit="saveEnquiry(event)">
-            <div class="two-col-inputs">
+            <div class="grid-2">
               <div class="field">
-                <label for="cName" data-t="lblName">Customer Name *</label>
-                <input type="text" id="cName" required placeholder="Your full name" />
+                <label for="cName">Customer Name *</label>
+                <input type="text" id="cName" required placeholder="Full name" />
               </div>
               <div class="field">
-                <label for="cPhone" data-t="lblPhone">Phone / WhatsApp *</label>
-                <input type="tel" id="cPhone" required placeholder="10-digit mobile number" />
+                <label for="cPhone">Phone / WhatsApp *</label>
+                <input type="tel" id="cPhone" required placeholder="10-digit number" />
               </div>
             </div>
 
-            <div class="two-col-inputs">
+            <div class="grid-2">
               <div class="field">
-                <label for="cPin" data-t="lblPin">PIN Code *</label>
-                <input type="text" id="cPin" required maxlength="6" pattern="[0-9]{6}" placeholder="e.g. 570001" />
+                <label for="cPin">PIN Code *</label>
+                <input type="text" id="cPin" required maxlength="6" pattern="[0-9]{6}" placeholder="e.g. 574201" />
               </div>
               <div class="field">
-                <label for="cType" data-t="lblOrderType">Order / Enquiry Type</label>
+                <label for="cType">Order / Enquiry Type</label>
                 <select id="cType">
                   <option value="Interlock Mud Bricks Order">Interlock Mud Bricks Order</option>
                   <option value="Natural Mud Bricks Order">Natural Mud Bricks Order</option>
-                  <option value="Site Visit / Quotation Enquiry">Site Visit / Quotation Enquiry</option>
+                  <option value="Site Visit / Quotation">Site Visit / Quotation</option>
                 </select>
               </div>
             </div>
 
             <div class="field">
-              <label for="cPlace" data-t="lblPlace">Site Address / Village / City</label>
-              <input type="text" id="cPlace" placeholder="Enter address or pick location on map below" />
+              <label for="cPlace">Site Address / Village / City</label>
+              <input type="text" id="cPlace" placeholder="Village, Taluk, District" />
             </div>
 
-            <!-- Interactive Map Picker -->
             <div class="field">
-              <label data-t="lblMap">Pick Delivery Location on Map (Tap map or use GPS)</label>
+              <label>Pin Delivery Location on Map</label>
               <div class="map-box">
                 <div id="siteMap"></div>
                 <div class="map-toolbar">
                   <button type="button" class="btn btn-dark btn-sm" onclick="useCurrentGPS()">📍 My Current Location</button>
-                  <button type="button" class="btn btn-wa btn-sm" onclick="sharePickedMapOnWhatsApp()">Share Map Link on WhatsApp</button>
+                  <button type="button" class="btn btn-wa btn-sm" onclick="sharePickedMapOnWhatsApp()">Share Map on WhatsApp</button>
                 </div>
               </div>
               <input type="hidden" id="cMapLink" value="" />
               <small id="mapCoordLabel" style="display:block; margin-top:4px; color:var(--muted); font-weight:700;">
-                Tap anywhere on the map to pin exact delivery site.
+                Tap map to select delivery spot.
               </small>
             </div>
 
             <div class="field">
-              <label for="cMsg" data-t="lblMsg">Brick Quantity / Wall Size / Notes</label>
-              <textarea id="cMsg" rows="2" placeholder="e.g. Need 2500 interlock bricks..."></textarea>
+              <label for="cMsg">Brick Quantity / Wall Details</label>
+              <textarea id="cMsg" rows="2" placeholder="Number of bricks or wall size..."></textarea>
             </div>
 
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
-              <button type="submit" class="btn btn-accent" style="flex:1;" data-t="btnSave">Submit Order / Enquiry</button>
-              <button type="button" class="btn btn-wa" style="flex:1;" onclick="sendWhatsApp()" data-t="btnWa">Send on WhatsApp</button>
+              <button type="submit" class="btn btn-accent" style="flex:1;">Submit Enquiry</button>
+              <button type="button" class="btn btn-wa" style="flex:1;" onclick="sendWhatsApp()">Send WhatsApp</button>
             </div>
 
             <div class="feedback" id="cStatus"></div>
           </form>
         </div>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <div class="float-actions">
-    <a href="#chat-sec" class="pill-btn" style="background:var(--wa-header);">💬 AI Chat</a>
-    <button type="button" class="pill-btn" style="background:var(--wa);" onclick="sendWhatsApp()">WhatsApp</button>
-  </div>
+      <!-- SCREEN 4: ADMIN DASHBOARD -->
+      <section id="scr-admin" class="tab-screen">
+        <!-- Admin PIN Lock -->
+        <div class="card" id="adminLockCard">
+          <h2 class="sec-title">Admin Dashboard Login</h2>
+          <p class="sec-sub">Enter Admin PIN to customize company details, contact numbers, social links, AI info &amp; view orders.</p>
+          <div class="field">
+            <label for="adminPinInput">Admin PIN (Default: 1234 — change inside Admin Settings)</label>
+            <input type="password" id="adminPinInput" placeholder="Enter PIN" onkeydown="if(event.key==='Enter') unlockAdmin()" />
+          </div>
+          <button type="button" class="btn btn-dark" style="width:100%;" onclick="unlockAdmin()">Unlock Admin Panel</button>
+          <div class="feedback" id="adminLockMsg"></div>
+        </div>
+
+        <!-- Unlocked Admin Panel -->
+        <div id="adminPanel" style="display:none;">
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+              <h2 class="sec-title" style="margin:0;">Admin Customizer</h2>
+              <button type="button" class="btn btn-danger btn-sm" onclick="lockAdmin()">Lock</button>
+            </div>
+
+            <div class="admin-tabs">
+              <button type="button" class="chip active" onclick="switchAdminTab('adm-company', this)">Company &amp; Socials</button>
+              <button type="button" class="chip" onclick="switchAdminTab('adm-ai', this)">AI Knowledge</button>
+              <button type="button" class="chip" onclick="switchAdminTab('adm-gallery', this)">Gallery Items</button>
+              <button type="button" class="chip" onclick="switchAdminTab('adm-orders', this)">Orders / Enquiries</button>
+            </div>
+
+            <!-- Sub-tab 1: Company Details & Social Media -->
+            <div id="adm-company" class="adm-pane">
+              <div class="grid-2">
+                <div class="field">
+                  <label>Company Name</label>
+                  <input type="text" id="setCompName" />
+                </div>
+                <div class="field">
+                  <label>Tagline</label>
+                  <input type="text" id="setTagline" />
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label>WhatsApp Number (91 + 10 digits, no +)</label>
+                  <input type="text" id="setWaNum" />
+                </div>
+                <div class="field">
+                  <label>Display Phone Number</label>
+                  <input type="text" id="setDispPhone" />
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label>Email ID</label>
+                  <input type="email" id="setEmail" />
+                </div>
+                <div class="field">
+                  <label>Website URL</label>
+                  <input type="text" id="setWeb" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label>Factory / Office Address</label>
+                <input type="text" id="setAddr" />
+              </div>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label>Instagram Link</label>
+                  <input type="text" id="setIg" />
+                </div>
+                <div class="field">
+                  <label>Facebook Link</label>
+                  <input type="text" id="setFb" />
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label>YouTube Link</label>
+                  <input type="text" id="setYt" />
+                </div>
+                <div class="field">
+                  <label>Change Admin PIN</label>
+                  <input type="text" id="setNewPin" />
+                </div>
+              </div>
+
+              <button type="button" class="btn btn-accent" style="width:100%;" onclick="saveAdminSettings()">
+                Save Company &amp; Social Settings
+              </button>
+              <div class="feedback" id="admSaveMsg"></div>
+            </div>
+
+            <!-- Sub-tab 2: AI Knowledge Editor -->
+            <div id="adm-ai" class="adm-pane" style="display:none;">
+              <div class="field">
+                <label>Brick Sizes &amp; Wall Calculation Rules</label>
+                <textarea id="setKbSize" rows="3"></textarea>
+              </div>
+              <div class="field">
+                <label>Benefits of Natural &amp; Interlock Mud Bricks</label>
+                <textarea id="setKbBenefits" rows="3"></textarea>
+              </div>
+              <div class="field">
+                <label>Labour &amp; Lintel Details</label>
+                <textarea id="setKbLabour" rows="3"></textarea>
+              </div>
+              <div class="field">
+                <label>Construction History &amp; Experience</label>
+                <textarea id="setKbHistory" rows="3"></textarea>
+              </div>
+              <button type="button" class="btn btn-accent" style="width:100%;" onclick="saveAdminSettings()">
+                Save AI Knowledge
+              </button>
+              <div class="feedback" id="admAiMsg"></div>
+            </div>
+
+            <!-- Sub-tab 3: Gallery Manager -->
+            <div id="adm-gallery" class="adm-pane" style="display:none;">
+              <div class="grid-2">
+                <div class="field">
+                  <label>Category</label>
+                  <select id="newGalType">
+                    <option value="projects">Our Projects</option>
+                    <option value="gallery">Gallery</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Title</label>
+                  <input type="text" id="newGalTitle" placeholder="e.g. Modern Mud Brick Villa" />
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="field">
+                  <label>Image Path / URL</label>
+                  <input type="text" id="newGalSrc" placeholder="assets/images/photo1.jpg" />
+                </div>
+                <div class="field">
+                  <label>Short Description</label>
+                  <input type="text" id="newGalSub" placeholder="Location or brief detail" />
+                </div>
+              </div>
+              <button type="button" class="btn btn-dark" style="width:100%; margin-bottom:14px;" onclick="addGalleryItem()">
+                + Add Project / Gallery Card
+              </button>
+              <div id="adminGalleryList"></div>
+            </div>
+
+            <!-- Sub-tab 4: Customer Enquiries from Supabase -->
+            <div id="adm-orders" class="adm-pane" style="display:none;">
+              <button type="button" class="btn btn-dark btn-sm" style="margin-bottom:12px;" onclick="loadSupabaseEnquiries()">
+                ↻ Refresh Orders from Supabase
+              </button>
+              <div id="ordersList">
+                <p style="font-size:0.88rem; color:var(--muted);">Click Refresh to load orders from whatsapp_enquiries.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- FLUTTER-STYLE BOTTOM NAVIGATION BAR -->
+  <nav class="bottom-nav">
+    <button type="button" class="nav-item active" onclick="openTab('scr-ai', this)">
+      <span class="nav-ico">💬</span>
+      <span>AI Chat</span>
+    </button>
+    <button type="button" class="nav-item" onclick="openTab('scr-gallery', this)">
+      <span class="nav-ico">🏗️</span>
+      <span>Projects</span>
+    </button>
+    <button type="button" class="nav-item" onclick="openTab('scr-contact', this)">
+      <span class="nav-ico">📞</span>
+      <span>Order</span>
+    </button>
+    <button type="button" class="nav-item" onclick="openTab('scr-admin', this)">
+      <span class="nav-ico">⚙️</span>
+      <span>Admin</span>
+    </button>
+  </nav>
 
   <script>
     // =========================================================
-    // EDIT YOUR COMPANY DETAILS, KEYS & SOCIAL LINKS HERE
+    // SUPABASE & GEMINI KEYS (Only keys go here; everything else
+    // can be customized live inside the Admin tab!)
     // =========================================================
-    const APP_CFG = {
-      COMPANY_NAME: "Natural Mud Bricks",
-      WHATSAPP_PHONE: "919999999999", // Country code + 10-digit number (no + or spaces)
-      DISPLAY_PHONE: "+91 99999 99999",
-      EMAIL_ID: "admin@naturalbrick.site.je",
-      WEBSITE_URL: "https://naturalbricks.github.io/",
-      COMPANY_ADDRESS: "Natural Mud Bricks Unit, Karnataka, India",
-      SOCIAL_INSTAGRAM: "https://instagram.com/",
-      SOCIAL_FACEBOOK: "https://facebook.com/",
-      SOCIAL_YOUTUBE: "https://youtube.com/",
-
+    const KEYS = {
       SUPABASE_URL: "",
       SUPABASE_ANON_KEY: "",
       ENQUIRY_TABLE: "whatsapp_enquiries",
-      KNOWLEDGE_TABLE: "company_knowledge",
-      KNOWLEDGE_JSON_URL: "company-info.json",
+      SETTINGS_TABLE: "app_settings",
       GEMINI_API_KEY: ""
     };
 
-    let COMPANY_KNOWLEDGE = {
-      brickSizes:
-        "Our Interlock Mud Brick size is 11\" length x 6\" height x 8\" width. For a 10 ft (120\") wall length: 120\" / 11\" ≈ 11 bricks per row. For 10 ft (120\") height: 120\" / 6\" = 20 rows (or 19 rows with 6\" lintel deduction).",
-      benefits:
-        "Natural & Interlock Mud Bricks keep rooms noticeably cooler, align cleanly with interlocking joints, reduce mortar/plastering usage, and provide durable eco-friendly walls.",
-      labour:
-        "Interlocking design speeds up mason alignment and reduces mortar work. Wall calculations account for 6\" lintel deductions as well as door and window openings.",
-      constructionHistory:
-        "We have supplied and built eco-friendly residential homes, courtyard walls, and boundary structures using high-compression natural and interlock mud bricks."
-    };
-
-    const MEDIA_ITEMS = [
-      { type: "projects", title: "Project 01 — Courtyard Residence", sub: "Completed mud brick residential wall work", src: "assets/images/image_b33e7a.jpg", fallback: "Project 01\nassets/images/image_b33e7a.jpg" },
-      { type: "gallery", title: "Gallery 01 — Interlock Bricks", sub: "Uniform compressed mud interlock blocks", src: "assets/images/image_b345da.jpg", fallback: "Gallery 01\nassets/images/image_b345da.jpg" },
-      { type: "projects", title: "Project 02 — Compound & Wall", sub: "Structural boundary masonry", src: "assets/images/project2.jpg", fallback: "Project 02\nassets/images/project2.jpg" }
-    ];
-
-    const TEXT = {
-      en: {
-        brand: "Natural Mud Bricks",
-        navChat: "AI Assistant",
-        navGal: "Projects & Gallery",
-        navContact: "Contact & Order",
-        chatTitle: "Natural Mud Bricks AI",
-        chatStatus: "● Online • Brick Size, Benefits, Labour & History",
-        galTitle: "Our Projects & Gallery",
-        galSub: "Upload photos to assets/images/ on GitHub to display them here.",
-        contactTitle: "Contact, Order & Enquiry",
-        contactSub: "Reach our company directly or submit your order enquiry with PIN code & map location.",
-        compHeading: "Company Details",
-        btnWaQuick: "Chat on WhatsApp Now",
-        lblName: "Customer Name *",
-        lblPhone: "Phone / WhatsApp *",
-        lblPin: "PIN Code *",
-        lblOrderType: "Order / Enquiry Type",
-        lblPlace: "Site Address / Village / City",
-        lblMap: "Pick Delivery Location on Map (Tap map or use GPS)",
-        lblMsg: "Brick Quantity / Wall Size / Notes",
-        btnSave: "Submit Order / Enquiry",
-        btnWa: "Send on WhatsApp"
+    const DEFAULT_STATE = {
+      adminPin: "1234",
+      companyName: "Natural Mud Bricks",
+      tagline: "Interlock & Natural Building Materials",
+      whatsappPhone: "919999999999",
+      displayPhone: "+91 99999 99999",
+      email: "admin@naturalbrick.site.je",
+      website: "https://naturalbricks.github.io/",
+      address: "Natural Mud Bricks Unit, Karnataka, India",
+      instagram: "https://instagram.com/",
+      facebook: "https://facebook.com/",
+      youtube: "https://youtube.com/",
+      knowledge: {
+        brickSizes:
+          "Interlock Mud Brick size is 11\" length x 6\" height x 8\" width. For 10 ft (120\") wall length: 120\" / 11\" ≈ 11 bricks per row. For 10 ft (120\") height: 120\" / 6\" = 20 rows (19 rows if 6\" lintel is deducted).",
+        benefits:
+          "Eco-friendly natural & interlock mud bricks keep indoor rooms cooler, align neatly, reduce mortar usage, and deliver strong walls.",
+        labour:
+          "Interlocking blocks speed up mason alignment and simplify wall construction. Lintel deductions (6\") and window/door openings adjust total brick count.",
+        constructionHistory:
+          "Supplied and executed eco-friendly homes, courtyard walls, and compound boundaries using natural compressed mud bricks."
       },
-      kn: {
-        brand: "ನ್ಯಾಚುರಲ್ ಮಣ್ಣಿನ ಇಟ್ಟಿಗೆಗಳು",
-        navChat: "AI ಸಹಾಯಕ",
-        navGal: "ಪ್ರಾಜೆಕ್ಟ್ & ಗ್ಯಾಲರಿ",
-        navContact: "ಸಂಪರ್ಕ & ಆರ್ಡರ್",
-        chatTitle: "ನ್ಯಾಚುರಲ್ ಮಣ್ಣಿನ ಇಟ್ಟಿಗೆ AI",
-        chatStatus: "● ಆನ್‌ಲೈನ್ • ಇಟ್ಟಿಗೆ ಅಳತೆ, ಪ್ರಯೋಜನ, ಲೇಬರ್ & ಹಿಸ್ಟರಿ",
-        galTitle: "ನಮ್ಮ ಪ್ರಾಜೆಕ್ಟ್‌ಗಳು ಮತ್ತು ಗ್ಯಾಲರಿ",
-        galSub: "GitHub ನಲ್ಲಿ assets/images/ ಒಳಗೆ ಫೋಟೋ ಹಾಕಿದರೆ ಇಲ್ಲಿ ನೇರವಾಗಿ ಕಾಣಿಸುತ್ತವೆ.",
-        contactTitle: "ಸಂಪರ್ಕ, ಆರ್ಡರ್ ಮತ್ತು ವಿಚಾರಣೆ",
-        contactSub: "ಕಂಪನಿಯನ್ನು ನೇರವಾಗಿ ಸಂಪರ್ಕಿಸಿ ಅಥವಾ PIN code ಮತ್ತು Map ಲೊಕೇಶನ್‌ನೊಂದಿಗೆ ಆರ್ಡರ್ ಕಳುಹಿಸಿ.",
-        compHeading: "ಕಂಪನಿ ವಿವರಗಳು",
-        btnWaQuick: "ಈಗಲೇ WhatsApp ನಲ್ಲಿ ಚಾಟ್ ಮಾಡಿ",
-        lblName: "ಗ್ರಾಹಕರ ಹೆಸರು *",
-        lblPhone: "ಫೋನ್ / WhatsApp *",
-        lblPin: "PIN ಕೋಡ್ *",
-        lblOrderType: "ಆರ್ಡರ್ / ವಿಚಾರಣೆ ವಿಧ",
-        lblPlace: "ಸ್ಥಳದ ವಿಳಾಸ / ಊರು / ನಗರ",
-        lblMap: "ನಕ್ಷೆಯಲ್ಲಿ (Map) ಡೆಲಿವರಿ ಜಾಗವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
-        lblMsg: "ಬೇಕಾದ ಇಟ್ಟಿಗೆ ಸಂಖ್ಯೆ / ಗೋಡೆ ಅಳತೆ",
-        btnSave: "ಆರ್ಡರ್ / ವಿಚಾರಣೆ ಸೇವ್ ಮಾಡಿ",
-        btnWa: "WhatsApp ಗೆ ಕಳುಹಿಸಿ"
-      }
+      media: [
+        { type: "projects", title: "Project 01 — Courtyard Residence", sub: "Completed mud brick residential wall", src: "assets/images/image_b33e7a.jpg" },
+        { type: "gallery", title: "Gallery 01 — Interlock Bricks", sub: "Uniform compressed mud interlock blocks", src: "assets/images/image_b345da.jpg" },
+        { type: "projects", title: "Project 02 — Compound Wall", sub: "Natural mud block boundary wall", src: "assets/images/project2.jpg" }
+      ]
     };
 
-    let lang = "en";
+    let APP_STATE = JSON.parse(localStorage.getItem("nmb_app_state")) || structuredClone(DEFAULT_STATE);
+    let currentFilter = "all";
+    let mapInstance = null;
+    let mapMarker = null;
 
-    function applyCompanyDetails() {
-      document.getElementById("dispCompName").textContent = APP_CFG.COMPANY_NAME;
+    // Generate PWA Manifest dynamically so "Add to Home Screen" opens full-screen like a Flutter app
+    function setupDynamicPWA() {
+      const manifest = {
+        name: APP_STATE.companyName,
+        short_name: "Mud Bricks",
+        start_url: "./",
+        display: "standalone",
+        background_color: "#f6f1eb",
+        theme_color: "#5b2214"
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+      const link = document.createElement("link");
+      link.rel = "manifest";
+      link.href = URL.createObjectURL(blob);
+      document.head.appendChild(link);
+    }
+
+    // Bottom Navigation Switcher
+    function openTab(screenId, btnEl) {
+      document.querySelectorAll(".tab-screen").forEach((s) => s.classList.remove("active"));
+      document.getElementById(screenId).classList.add("active");
+
+      document.querySelectorAll(".nav-item").forEach((b) => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+
+      if (screenId === "scr-contact") {
+        setTimeout(() => {
+          if (!mapInstance) initMapPicker();
+          else mapInstance.invalidateSize();
+        }, 120);
+      }
+    }
+
+    function renderAllUI() {
+      document.getElementById("topCompanyName").textContent = APP_STATE.companyName;
+      document.getElementById("topTagline").textContent = APP_STATE.tagline;
+      document.getElementById("chatHeaderTitle").textContent = `${APP_STATE.companyName} AI`;
+
+      document.getElementById("dispCompName").textContent = APP_STATE.companyName;
       const ph = document.getElementById("dispPhone");
-      ph.textContent = APP_CFG.DISPLAY_PHONE;
-      ph.href = `tel:+${APP_CFG.WHATSAPP_PHONE}`;
+      ph.textContent = APP_STATE.displayPhone;
+      ph.href = `tel:+${APP_STATE.whatsappPhone}`;
 
       const em = document.getElementById("dispEmail");
-      em.textContent = APP_CFG.EMAIL_ID;
-      em.href = `mailto:${APP_CFG.EMAIL_ID}`;
+      em.textContent = APP_STATE.email;
+      em.href = `mailto:${APP_STATE.email}`;
 
       const wb = document.getElementById("dispWeb");
-      wb.textContent = APP_CFG.WEBSITE_URL;
-      wb.href = APP_CFG.WEBSITE_URL;
+      wb.textContent = APP_STATE.website;
+      wb.href = APP_STATE.website;
 
-      document.getElementById("dispAddr").textContent = APP_CFG.COMPANY_ADDRESS;
-      document.getElementById("socWa").href = `https://wa.me/${APP_CFG.WHATSAPP_PHONE}`;
-      document.getElementById("socIg").href = APP_CFG.SOCIAL_INSTAGRAM;
-      document.getElementById("socFb").href = APP_CFG.SOCIAL_FACEBOOK;
-      document.getElementById("socYt").href = APP_CFG.SOCIAL_YOUTUBE;
+      document.getElementById("dispAddr").textContent = APP_STATE.address;
+      document.getElementById("socWa").href = `https://wa.me/${APP_STATE.whatsappPhone}`;
+      document.getElementById("socIg").href = APP_STATE.instagram;
+      document.getElementById("socFb").href = APP_STATE.facebook;
+      document.getElementById("socYt").href = APP_STATE.youtube;
+
+      drawGallery(currentFilter);
+      fillAdminInputs();
     }
 
-    function switchLang() {
-      lang = lang === "en" ? "kn" : "en";
-      document.getElementById("langBtn").classList.toggle("active", lang === "kn");
-      document.querySelectorAll("[data-t]").forEach((el) => {
-        const k = el.getAttribute("data-t");
-        if (TEXT[lang][k]) el.textContent = TEXT[lang][k];
-      });
+    function fillAdminInputs() {
+      document.getElementById("setCompName").value = APP_STATE.companyName;
+      document.getElementById("setTagline").value = APP_STATE.tagline;
+      document.getElementById("setWaNum").value = APP_STATE.whatsappPhone;
+      document.getElementById("setDispPhone").value = APP_STATE.displayPhone;
+      document.getElementById("setEmail").value = APP_STATE.email;
+      document.getElementById("setWeb").value = APP_STATE.website;
+      document.getElementById("setAddr").value = APP_STATE.address;
+      document.getElementById("setIg").value = APP_STATE.instagram;
+      document.getElementById("setFb").value = APP_STATE.facebook;
+      document.getElementById("setYt").value = APP_STATE.youtube;
+      document.getElementById("setNewPin").value = APP_STATE.adminPin;
+
+      document.getElementById("setKbSize").value = APP_STATE.knowledge.brickSizes;
+      document.getElementById("setKbBenefits").value = APP_STATE.knowledge.benefits;
+      document.getElementById("setKbLabour").value = APP_STATE.knowledge.labour;
+      document.getElementById("setKbHistory").value = APP_STATE.knowledge.constructionHistory;
+
+      renderAdminGalleryList();
     }
 
+    // Load live settings from Supabase if configured
+    async function syncSettingsFromCloud() {
+      if (!KEYS.SUPABASE_URL || !KEYS.SUPABASE_ANON_KEY) return;
+      try {
+        const res = await fetch(`${KEYS.SUPABASE_URL}/rest/v1/${KEYS.SETTINGS_TABLE}?id=eq.main&select=data`, {
+          headers: {
+            apikey: KEYS.SUPABASE_ANON_KEY,
+            Authorization: `Bearer ${KEYS.SUPABASE_ANON_KEY}`
+          }
+        });
+        if (res.ok) {
+          const rows = await res.json();
+          if (rows.length && rows[0].data) {
+            APP_STATE = { ...DEFAULT_STATE, ...rows[0].data };
+            localStorage.setItem("nmb_app_state", JSON.stringify(APP_STATE));
+            renderAllUI();
+          }
+        }
+      } catch {}
+    }
+
+    async function saveAdminSettings() {
+      APP_STATE.companyName = document.getElementById("setCompName").value.trim() || APP_STATE.companyName;
+      APP_STATE.tagline = document.getElementById("setTagline").value.trim();
+      APP_STATE.whatsappPhone = document.getElementById("setWaNum").value.trim().replace(/\D/g, "") || APP_STATE.whatsappPhone;
+      APP_STATE.displayPhone = document.getElementById("setDispPhone").value.trim();
+      APP_STATE.email = document.getElementById("setEmail").value.trim();
+      APP_STATE.website = document.getElementById("setWeb").value.trim();
+      APP_STATE.address = document.getElementById("setAddr").value.trim();
+      APP_STATE.instagram = document.getElementById("setIg").value.trim();
+      APP_STATE.facebook = document.getElementById("setFb").value.trim();
+      APP_STATE.youtube = document.getElementById("setYt").value.trim();
+      APP_STATE.adminPin = document.getElementById("setNewPin").value.trim() || APP_STATE.adminPin;
+
+      APP_STATE.knowledge.brickSizes = document.getElementById("setKbSize").value.trim();
+      APP_STATE.knowledge.benefits = document.getElementById("setKbBenefits").value.trim();
+      APP_STATE.knowledge.labour = document.getElementById("setKbLabour").value.trim();
+      APP_STATE.knowledge.constructionHistory = document.getElementById("setKbHistory").value.trim();
+
+      localStorage.setItem("nmb_app_state", JSON.stringify(APP_STATE));
+      renderAllUI();
+
+      const msg1 = document.getElementById("admSaveMsg");
+      const msg2 = document.getElementById("admAiMsg");
+      msg1.style.color = "#1ea952";
+      msg2.style.color = "#1ea952";
+      msg1.textContent = "Saved locally!";
+      msg2.textContent = "AI Knowledge updated!";
+
+      if (KEYS.SUPABASE_URL && KEYS.SUPABASE_ANON_KEY) {
+        try {
+          const res = await fetch(`${KEYS.SUPABASE_URL}/rest/v1/${KEYS.SETTINGS_TABLE}`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              apikey: KEYS.SUPABASE_ANON_KEY,
+              Authorization: `Bearer ${KEYS.SUPABASE_ANON_KEY}`,
+              Prefer: "resolution=merge-duplicates"
+            },
+            body: JSON.stringify({ id: "main", data: APP_STATE })
+          });
+          if (res.ok) {
+            msg1.textContent = "Saved & Synced to Supabase for all users!";
+            msg2.textContent = "AI Knowledge Synced to Supabase!";
+          }
+        } catch {}
+      }
+    }
+
+    // Gallery Functions
     function drawGallery(filter) {
+      currentFilter = filter;
       const box = document.getElementById("galleryList");
-      const rows = filter === "all" ? MEDIA_ITEMS : MEDIA_ITEMS.filter((x) => x.type === filter);
+      const rows = filter === "all" ? APP_STATE.media : APP_STATE.media.filter((x) => x.type === filter);
       box.innerHTML = rows
         .map(
           (item) => `
@@ -936,7 +1102,7 @@
               <img src="${item.src}" alt="${item.title}"
                    onload="this.nextElementSibling.style.display='none'"
                    onerror="this.style.display='none'" />
-              <span style="white-space:pre-line; padding:8px;">${item.fallback}</span>
+              <span style="padding:10px;">${item.title}</span>
             </div>
             <div class="g-info">
               <h3>${item.title}</h3>
@@ -949,60 +1115,75 @@
     }
 
     function setFilter(filter, btn) {
-      document.querySelectorAll(".chip").forEach((b) => b.classList.remove("active"));
+      btn.parentElement.querySelectorAll(".chip").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
       drawGallery(filter);
     }
 
-    async function loadExternalKnowledge() {
-      if (APP_CFG.KNOWLEDGE_JSON_URL) {
-        try {
-          const r = await fetch(APP_CFG.KNOWLEDGE_JSON_URL, { cache: "no-store" });
-          if (r.ok) {
-            const j = await r.json();
-            COMPANY_KNOWLEDGE = { ...COMPANY_KNOWLEDGE, ...j };
-          }
-        } catch {}
-      }
+    function renderAdminGalleryList() {
+      const container = document.getElementById("adminGalleryList");
+      container.innerHTML = APP_STATE.media
+        .map(
+          (m, idx) => `
+          <div class="enq-item" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div>
+              <h4>${m.title}</h4>
+              <p>${m.src}</p>
+            </div>
+            <button type="button" class="btn btn-danger btn-sm" onclick="removeGalleryItem(${idx})">Delete</button>
+          </div>
+        `
+        )
+        .join("");
+    }
 
-      if (APP_CFG.SUPABASE_URL && APP_CFG.SUPABASE_ANON_KEY && APP_CFG.KNOWLEDGE_TABLE) {
-        try {
-          const r = await fetch(`${APP_CFG.SUPABASE_URL}/rest/v1/${APP_CFG.KNOWLEDGE_TABLE}?select=topic,content`, {
-            headers: {
-              apikey: APP_CFG.SUPABASE_ANON_KEY,
-              Authorization: `Bearer ${APP_CFG.SUPABASE_ANON_KEY}`
-            }
-          });
-          if (r.ok) {
-            const rows = await r.json();
-            if (Array.isArray(rows) && rows.length) {
-              COMPANY_KNOWLEDGE.supabaseNotes = rows.map((x) => `${x.topic}: ${x.content}`).join("\n");
-            }
-          }
-        } catch {}
+    function addGalleryItem() {
+      const type = document.getElementById("newGalType").value;
+      const title = document.getElementById("newGalTitle").value.trim();
+      const src = document.getElementById("newGalSrc").value.trim();
+      const sub = document.getElementById("newGalSub").value.trim();
+      if (!title || !src) return;
+      APP_STATE.media.unshift({ type, title, src, sub });
+      document.getElementById("newGalTitle").value = "";
+      document.getElementById("newGalSrc").value = "";
+      document.getElementById("newGalSub").value = "";
+      saveAdminSettings();
+    }
+
+    function removeGalleryItem(index) {
+      APP_STATE.media.splice(index, 1);
+      saveAdminSettings();
+    }
+
+    // Admin Lock / Unlock & Sub-tabs
+    function unlockAdmin() {
+      const entered = document.getElementById("adminPinInput").value.trim();
+      const msg = document.getElementById("adminLockMsg");
+      if (entered === APP_STATE.adminPin) {
+        document.getElementById("adminLockCard").style.display = "none";
+        document.getElementById("adminPanel").style.display = "block";
+        msg.textContent = "";
+      } else {
+        msg.style.color = "#c0392b";
+        msg.textContent = "Incorrect PIN. Try again.";
       }
     }
 
-    function answerFromSavedKnowledge(q) {
-      const s = q.toLowerCase();
-      if (s.includes("size") || s.includes("dimension") || s.includes("inch") || s.includes("ಅಳತೆ") || s.includes("ಇಂಚು")) {
-        return COMPANY_KNOWLEDGE.brickSizes;
-      }
-      if (s.includes("benefit") || s.includes("cool") || s.includes("advantage") || s.includes("ಲಾಭ") || s.includes("ತಂಪು")) {
-        return COMPANY_KNOWLEDGE.benefits;
-      }
-      if (s.includes("labour") || s.includes("labor") || s.includes("mason") || s.includes("lintel") || s.includes("ಲೇಬರ್")) {
-        return COMPANY_KNOWLEDGE.labour;
-      }
-      if (s.includes("history") || s.includes("project") || s.includes("past") || s.includes("ಹಿಸ್ಟರಿ") || s.includes("ಪ್ರಾಜೆಕ್ಟ್")) {
-        return COMPANY_KNOWLEDGE.constructionHistory;
-      }
-      if (COMPANY_KNOWLEDGE.supabaseNotes) {
-        return COMPANY_KNOWLEDGE.supabaseNotes;
-      }
-      return `${COMPANY_KNOWLEDGE.brickSizes}\n\n${COMPANY_KNOWLEDGE.benefits}`;
+    function lockAdmin() {
+      document.getElementById("adminPanel").style.display = "none";
+      document.getElementById("adminLockCard").style.display = "block";
+      document.getElementById("adminPinInput").value = "";
     }
 
+    function switchAdminTab(paneId, btn) {
+      document.querySelectorAll(".adm-pane").forEach((p) => (p.style.display = "none"));
+      document.getElementById(paneId).style.display = "block";
+      btn.parentElement.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
+      btn.classList.add("active");
+      if (paneId === "adm-orders") loadSupabaseEnquiries();
+    }
+
+    // AI Chatbot Logic
     function getTimeNow() {
       return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
     }
@@ -1017,9 +1198,19 @@
       return d;
     }
 
-    function useSampleQuestion(text) {
-      document.getElementById("chatIn").value = text;
+    function useSampleQuestion(q) {
+      document.getElementById("chatIn").value = q;
       askBot();
+    }
+
+    function answerFromKnowledge(q) {
+      const s = q.toLowerCase();
+      const kb = APP_STATE.knowledge;
+      if (s.includes("size") || s.includes("dimension") || s.includes("inch") || s.includes("ಅಳತೆ")) return kb.brickSizes;
+      if (s.includes("benefit") || s.includes("cool") || s.includes("ಲಾಭ") || s.includes("ತಂಪು")) return kb.benefits;
+      if (s.includes("labour") || s.includes("labor") || s.includes("lintel") || s.includes("ಲೇಬರ್")) return kb.labour;
+      if (s.includes("history") || s.includes("project") || s.includes("ಹಿಸ್ಟರಿ")) return kb.constructionHistory;
+      return `${kb.brickSizes}\n\n${kb.benefits}`;
     }
 
     async function askBot() {
@@ -1029,96 +1220,56 @@
       addBubble(q, "user");
       inp.value = "";
 
-      if (!APP_CFG.GEMINI_API_KEY) {
-        addBubble(answerFromSavedKnowledge(q), "bot");
+      if (!KEYS.GEMINI_API_KEY) {
+        addBubble(answerFromKnowledge(q), "bot");
         return;
       }
 
-      const thinkingBubble = addBubble("Typing...", "bot");
-      const contextBlock = Object.entries(COMPANY_KNOWLEDGE)
-        .map(([k, v]) => `[${k}]\n${v}`)
-        .join("\n\n");
+      const thinking = addBubble("Typing...", "bot");
+      const kb = APP_STATE.knowledge;
+      const context = `Brick Sizes: ${kb.brickSizes}\nBenefits: ${kb.benefits}\nLabour: ${kb.labour}\nHistory: ${kb.constructionHistory}`;
 
       try {
         const res = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(APP_CFG.GEMINI_API_KEY)}`,
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(KEYS.GEMINI_API_KEY)}`,
           {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-              contents: [
-                {
-                  parts: [
-                    {
-                      text: `Answer strictly using the saved company knowledge below. Keep the answer clear and concise in the user's language:\n\nSAVED COMPANY KNOWLEDGE:\n${contextBlock}\n\nCUSTOMER QUESTION:\n${q}`
-                    }
-                  ]
-                }
-              ]
+              contents: [{ parts: [{ text: `Answer strictly using this company info:\n${context}\n\nQuestion: ${q}` }] }]
             })
           }
         );
         const data = await res.json();
-        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || answerFromSavedKnowledge(q);
-        thinkingBubble.innerHTML = `${reply.replace(/</g, "&lt;")}<span class="wa-time">${getTimeNow()}</span>`;
+        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || answerFromKnowledge(q);
+        thinking.innerHTML = `${reply.replace(/</g, "&lt;")}<span class="wa-time">${getTimeNow()}</span>`;
       } catch {
-        const fallback = answerFromSavedKnowledge(q);
-        thinkingBubble.innerHTML = `${fallback.replace(/</g, "&lt;")}<span class="wa-time">${getTimeNow()}</span>`;
+        thinking.innerHTML = `${answerFromKnowledge(q).replace(/</g, "&lt;")}<span class="wa-time">${getTimeNow()}</span>`;
       }
     }
 
-    // Interactive Map Picker (Karnataka default view)
-    let mapInstance = null;
-    let mapMarker = null;
-
+    // Map Picker Functions
     function initMapPicker() {
       if (typeof L === "undefined") return;
-      mapInstance = L.map("siteMap").setView([12.2958, 76.6394], 10);
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 19,
-        attribution: "&copy; OpenStreetMap"
-      }).addTo(mapInstance);
-
-      mapInstance.on("click", function (e) {
-        setPickedLocation(e.latlng.lat, e.latlng.lng);
-      });
+      mapInstance = L.map("siteMap").setView([12.7686, 75.2071], 10);
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 }).addTo(mapInstance);
+      mapInstance.on("click", (e) => setPickedLocation(e.latlng.lat, e.latlng.lng));
     }
 
     function setPickedLocation(lat, lng) {
-      const fixedLat = Number(lat).toFixed(6);
-      const fixedLng = Number(lng).toFixed(6);
-      const gMapsUrl = `https://maps.google.com/?q=${fixedLat},${fixedLng}`;
-
-      if (mapMarker) {
-        mapMarker.setLatLng([fixedLat, fixedLng]);
-      } else if (mapInstance) {
-        mapMarker = L.marker([fixedLat, fixedLng]).addTo(mapInstance);
-      }
-
-      if (mapInstance) {
-        mapInstance.setView([fixedLat, fixedLng], 15);
-      }
-
-      document.getElementById("cMapLink").value = gMapsUrl;
-      document.getElementById("mapCoordLabel").textContent = `Pinned Location: ${fixedLat}, ${fixedLng}`;
+      const fLat = Number(lat).toFixed(6);
+      const fLng = Number(lng).toFixed(6);
+      const url = `https://maps.google.com/?q=${fLat},${fLng}`;
+      if (mapMarker) mapMarker.setLatLng([fLat, fLng]);
+      else if (mapInstance) mapMarker = L.marker([fLat, fLng]).addTo(mapInstance);
+      if (mapInstance) mapInstance.setView([fLat, fLng], 15);
+      document.getElementById("cMapLink").value = url;
+      document.getElementById("mapCoordLabel").textContent = `Pinned: ${fLat}, ${fLng}`;
     }
 
     function useCurrentGPS() {
-      const label = document.getElementById("mapCoordLabel");
-      if (!navigator.geolocation) {
-        label.textContent = "GPS not supported on this browser. Tap on map instead.";
-        return;
-      }
-      label.textContent = "Fetching current GPS location...";
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          setPickedLocation(pos.coords.latitude, pos.coords.longitude);
-        },
-        () => {
-          label.textContent = "Location permission denied. Please tap directly on the map.";
-        },
-        { enableHighAccuracy: true, timeout: 10000 }
-      );
+      if (!navigator.geolocation) return;
+      navigator.geolocation.getCurrentPosition((pos) => setPickedLocation(pos.coords.latitude, pos.coords.longitude));
     }
 
     function sharePickedMapOnWhatsApp() {
@@ -1126,63 +1277,92 @@
       const pin = document.getElementById("cPin").value.trim() || "-";
       const name = document.getElementById("cName").value.trim() || "Customer";
       if (!mapUrl) {
-        alert("Please tap on the map or click 'My Current Location' first.");
+        alert("Tap on map or click 'My Current Location' first.");
         return;
       }
-      const msg = encodeURIComponent(
-        `Delivery Location for ${APP_CFG.COMPANY_NAME}\nName: ${name}\nPIN Code: ${pin}\nGoogle Maps: ${mapUrl}`
-      );
-      window.open(`https://wa.me/${APP_CFG.WHATSAPP_PHONE}?text=${msg}`, "_blank");
+      const txt = encodeURIComponent(`Delivery Location (${APP_STATE.companyName})\nName: ${name}\nPIN: ${pin}\nMap: ${mapUrl}`);
+      window.open(`https://wa.me/${APP_STATE.whatsappPhone}?text=${txt}`, "_blank");
     }
 
+    // Save Customer Enquiry & Load in Admin
     async function saveEnquiry(e) {
       e.preventDefault();
       const st = document.getElementById("cStatus");
       const name = document.getElementById("cName").value.trim();
       const phone = document.getElementById("cPhone").value.trim();
       const pin = document.getElementById("cPin").value.trim();
-      const orderType = document.getElementById("cType").value;
+      const type = document.getElementById("cType").value;
       const place = document.getElementById("cPlace").value.trim();
       const mapUrl = document.getElementById("cMapLink").value.trim();
       const notes = document.getElementById("cMsg").value.trim();
 
       const fullLocation = `${place}${pin ? " (PIN: " + pin + ")" : ""}${mapUrl ? " | Map: " + mapUrl : ""}`.trim();
-      const fullMessage = `[${orderType}] ${notes}`.trim();
+      const fullMessage = `[${type}] ${notes}`.trim();
 
-      if (!APP_CFG.SUPABASE_URL || !APP_CFG.SUPABASE_ANON_KEY) {
+      if (!KEYS.SUPABASE_URL || !KEYS.SUPABASE_ANON_KEY) {
         st.style.color = "#9a3b24";
-        st.textContent = "Add SUPABASE_URL & SUPABASE_ANON_KEY in APP_CFG, or click 'Send on WhatsApp'.";
+        st.textContent = "Supabase keys not set yet — click 'Send WhatsApp' to send immediately.";
         return;
       }
 
       st.style.color = "#5b2214";
-      st.textContent = "Saving order / enquiry...";
+      st.textContent = "Submitting...";
 
       try {
-        const res = await fetch(`${APP_CFG.SUPABASE_URL}/rest/v1/${APP_CFG.ENQUIRY_TABLE}`, {
+        const res = await fetch(`${KEYS.SUPABASE_URL}/rest/v1/${KEYS.ENQUIRY_TABLE}`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            apikey: APP_CFG.SUPABASE_ANON_KEY,
-            Authorization: `Bearer ${APP_CFG.SUPABASE_ANON_KEY}`,
+            apikey: KEYS.SUPABASE_ANON_KEY,
+            Authorization: `Bearer ${KEYS.SUPABASE_ANON_KEY}`,
             Prefer: "return=minimal"
           },
-          body: JSON.stringify({
-            name,
-            phone,
-            location: fullLocation,
-            message: fullMessage
-          })
+          body: JSON.stringify({ name, phone, location: fullLocation, message: fullMessage })
         });
         if (!res.ok) throw new Error();
         st.style.color = "#1ea952";
-        st.textContent = "Saved! Your order/enquiry is recorded.";
+        st.textContent = "Enquiry submitted successfully!";
         document.getElementById("contactForm").reset();
         document.getElementById("cMapLink").value = "";
-        document.getElementById("mapCoordLabel").textContent = "Tap anywhere on the map to pin exact delivery site.";
       } catch {
-        st.style.color = "#b8292f";
-        st.textContent = "Could not save to Supabase. Check URL, anon key, table columns, or RLS.";
+        st.style.color = "#c0392b";
+        st.textContent = "Save failed. Check Supabase configuration or use Send WhatsApp.";
+      }
+    }
+
+    async function loadSupabaseEnquiries() {
+      const box = document.getElementById("ordersList");
+      if (!KEYS.SUPABASE_URL || !KEYS.SUPABASE_ANON_KEY) {
+        box.innerHTML = "<p>Add SUPABASE_URL & SUPABASE_ANON_KEY in KEYS to view orders here.</p>";
+        return;
+      }
+      box.innerHTML = "<p>Loading orders...</p>";
+      try {
+        const res = await fetch(`${KEYS.SUPABASE_URL}/rest/v1/${KEYS.ENQUIRY_TABLE}?select=*&order=id.desc&limit=30`, {
+          headers: {
+            apikey: KEYS.SUPABASE_ANON_KEY,
+            Authorization: `Bearer ${KEYS.SUPABASE_ANON_KEY}`
+          }
+        });
+        const rows = await res.json();
+        if (!Array.isArray(rows) || !rows.length) {
+          box.innerHTML = "<p>No enquiries found yet.</p>";
+          return;
+        }
+        box.innerHTML = rows
+          .map(
+            (r) => `
+            <div class="enq-item">
+              <h4>${r.name || "Customer"} — ${r.phone || ""}</h4>
+              <p><strong>Location:</strong> ${r.location || "-"}</p>
+              <p><strong>Details:</strong> ${r.message || "-"}</p>
+              ${r.phone ? `<a class="btn btn-wa btn-sm" style="margin-top:6px;" target="_blank" href="https://wa.me/91${String(r.phone).replace(/\D/g, "").slice(-10)}">Reply on WhatsApp</a>` : ""}
+            </div>
+          `
+          )
+          .join("");
+      } catch {
+        box.innerHTML = "<p>Could not load orders. Check Supabase table SELECT policy.</p>";
       }
     }
 
@@ -1190,28 +1370,24 @@
       const name = document.getElementById("cName").value.trim() || "-";
       const phone = document.getElementById("cPhone").value.trim() || "-";
       const pin = document.getElementById("cPin").value.trim() || "-";
-      const orderType = document.getElementById("cType").value;
+      const type = document.getElementById("cType").value;
       const place = document.getElementById("cPlace").value.trim() || "-";
       const mapUrl = document.getElementById("cMapLink").value.trim() || "-";
       const msg = document.getElementById("cMsg").value.trim() || "-";
 
       const txt = encodeURIComponent(
-        `*${APP_CFG.COMPANY_NAME} — Order / Enquiry*\n` +
-        `Type: ${orderType}\n` +
-        `Name: ${name}\n` +
-        `Phone: ${phone}\n` +
-        `PIN Code: ${pin}\n` +
-        `Location: ${place}\n` +
-        `Map Pin: ${mapUrl}\n` +
-        `Details: ${msg}`
+        `*${APP_STATE.companyName} — Order / Enquiry*\nType: ${type}\nName: ${name}\nPhone: ${phone}\nPIN: ${pin}\nLocation: ${place}\nMap: ${mapUrl}\nDetails: ${msg}`
       );
-      window.open(`https://wa.me/${APP_CFG.WHATSAPP_PHONE}?text=${txt}`, "_blank");
+      window.open(`https://wa.me/${APP_STATE.whatsappPhone}?text=${txt}`, "_blank");
     }
 
-    applyCompanyDetails();
-    drawGallery("all");
-    loadExternalKnowledge();
-    initMapPicker();
+    function switchLang() {
+      alert("Use Admin → Company & Socials or AI Knowledge to enter text in Kannada or English!");
+    }
+
+    setupDynamicPWA();
+    renderAllUI();
+    syncSettingsFromCloud();
   </script>
 </body>
 </html>
