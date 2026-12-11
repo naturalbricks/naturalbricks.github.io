@@ -33,6 +33,7 @@
       background: var(--bg);
       color: var(--ink);
       height: 100dvh;
+      width: 100%;
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -56,6 +57,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      min-width: 0;
     }
 
     .app-logo {
@@ -114,11 +116,12 @@
       color: var(--accent-dark);
     }
 
-    /* Viewport with proper flex shrink so chat input never goes off-screen */
+    /* Viewport */
     .screen-viewport {
       flex: 1;
       min-height: 0;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       scroll-behavior: smooth;
       padding: 10px 10px 12px;
       display: flex;
@@ -190,7 +193,7 @@
       margin-bottom: 4px;
     }
 
-    /* Full-Screen WhatsApp Style Chat (Matches Admin Chat Layout) */
+    /* Full-Screen WhatsApp Style Chat */
     .wa-shell {
       border-radius: 18px;
       overflow: hidden;
@@ -201,6 +204,7 @@
       flex-direction: column;
       flex: 1;
       min-height: 0;
+      max-height: 100%;
     }
 
     .wa-top {
@@ -212,6 +216,7 @@
       justify-content: space-between;
       gap: 8px;
       flex-shrink: 0;
+      z-index: 2;
     }
 
     .wa-top-left {
@@ -266,26 +271,35 @@
       display: flex;
       gap: 8px;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       border-bottom: 1px solid #d4cdc3;
       flex-shrink: 0;
+      z-index: 2;
     }
 
     .q-chip {
       border: 1.5px solid var(--wa-header);
       background: #fff;
       color: var(--wa-header);
-      padding: 6px 12px;
+      padding: 7px 13px;
       border-radius: 999px;
-      font-size: 0.83rem;
+      font-size: 0.84rem;
       font-weight: 800;
       white-space: nowrap;
       cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .q-chip:active {
+      background: var(--wa-header);
+      color: #fff;
     }
 
     .wa-chat-body {
-      flex: 1;
+      flex: 1 1 auto;
       min-height: 0;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       padding: 12px;
       display: flex;
       flex-direction: column;
@@ -299,11 +313,12 @@
       max-width: 88%;
       padding: 11px 14px;
       border-radius: 16px;
-      font-size: 1.02rem;
+      font-size: 1rem;
       line-height: 1.48;
       box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
       white-space: pre-line;
       flex-shrink: 0;
+      word-break: break-word;
     }
 
     .wa-msg.bot,
@@ -365,15 +380,18 @@
       align-items: center;
       flex-shrink: 0;
       border-top: 1px solid #d9dfe4;
+      z-index: 3;
     }
 
     .wa-footer input {
       flex: 1;
-      border: none;
+      min-width: 0;
+      border: 1px solid #cfd6dc;
       border-radius: 999px;
       padding: 11px 15px;
       font-size: 0.96rem;
       background: #fff;
+      color: var(--ink);
     }
 
     .wa-send-btn {
@@ -412,9 +430,10 @@
     }
 
     .fullpage-wa-body {
-      flex: 1;
+      flex: 1 1 auto;
       min-height: 0;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       padding: 12px;
       display: flex;
       flex-direction: column;
@@ -1267,13 +1286,14 @@
     const ENQUIRY_TABLE = "whatsapp_enquiries";
     const SETTINGS_TABLE = "app_settings";
 
-    let APP_STATE = JSON.parse(localStorage.getItem("nmb_app_state_v10")) || structuredClone(DEFAULT_STATE);
-    let currentLang = "en";
+    let APP_STATE = JSON.parse(localStorage.getItem("nmb_app_state_v11")) || structuredClone(DEFAULT_STATE);
+    let currentLang = localStorage.getItem("nmb_lang_v11") || "en";
     let currentFilter = "all";
 
-    let ACTIVE_LEAD = JSON.parse(localStorage.getItem("nmb_lead_v10")) || null;
-    let humanModeActive = false;
-    let lastRenderedMsgId = 0;
+    let ACTIVE_LEAD = JSON.parse(localStorage.getItem("nmb_lead_v11")) || null;
+    let CHAT_HISTORY = JSON.parse(localStorage.getItem("nmb_chat_hist_v11")) || [];
+    let humanModeActive = JSON.parse(localStorage.getItem("nmb_human_mode_v11")) || false;
+    let lastRenderedMsgId = Number(localStorage.getItem("nmb_last_msg_id_v11") || 0);
     let selectedAdminSessionId = null;
     let lastKnownUnreadCount = 0;
     let isAdminUnlocked = false;
@@ -1298,6 +1318,18 @@
 
     function getGeminiKey() {
       return (APP_STATE.geminiKey || "").trim();
+    }
+
+    function saveChatHistoryLocal() {
+      localStorage.setItem("nmb_chat_hist_v11", JSON.stringify(CHAT_HISTORY.slice(-80)));
+    }
+
+    function scrollChatToBottom() {
+      const log = document.getElementById("chatLog");
+      if (!log) return;
+      requestAnimationFrame(() => {
+        log.scrollTop = log.scrollHeight;
+      });
     }
 
     async function requestBrowserNotificationPermission() {
@@ -1344,11 +1376,18 @@
         try { btnEl.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); } catch {}
       }
       const vp = document.getElementById("mainViewport");
-      if (vp) vp.scrollTo({ top: 0, behavior: "smooth" });
+      if (vp) vp.scrollTop = 0;
+
+      if (screenId === "scr-ai" && ACTIVE_LEAD) {
+        scrollChatToBottom();
+      }
     }
 
+    // Toggle language WITHOUT restarting / wiping existing chat history
     function setAppLanguage(lang) {
       currentLang = lang;
+      localStorage.setItem("nmb_lang_v11", lang);
+
       document.getElementById("btnLangEn").classList.toggle("active", lang === "en");
       document.getElementById("btnLangKn").classList.toggle("active", lang === "kn");
 
@@ -1372,7 +1411,9 @@
       updateHumanButtonLabel();
       renderPromptChips();
       renderCustomerRules();
-      if (ACTIVE_LEAD) renderChatWelcome();
+      if (ACTIVE_LEAD) {
+        renderSavedChatLog();
+      }
     }
 
     function updateHumanButtonLabel() {
@@ -1443,7 +1484,24 @@
         phone,
         location
       };
-      localStorage.setItem("nmb_lead_v10", JSON.stringify(ACTIVE_LEAD));
+      localStorage.setItem("nmb_lead_v11", JSON.stringify(ACTIVE_LEAD));
+
+      CHAT_HISTORY = [];
+      lastRenderedMsgId = 0;
+      localStorage.setItem("nmb_last_msg_id_v11", "0");
+
+      const welcomeText =
+        currentLang === "kn"
+          ? "ನಮಸ್ಕಾರ! Natural Mud Bricks & Hollow Block ವತಿಯಿಂದ ಸ್ವಾಗತ. 🙏\nನಿಮಗೆ ಹೇಗೆ ಸಹಾಯ ಮಾಡಲಿ? (ಇಟ್ಟಿಗೆ ಅಳತೆ, ದರ, ಸಾಗಣೆ ಅಥವಾ ಕಟ್ಟಡ ವಿವರಗಳಲ್ಲಿ ಯಾವುದು ಬೇಕು?)"
+          : "Welcome to Natural Mud Bricks & Hollow Block! 🙏\nHow can I help you? (Brick sizes, pricing, transport, or construction details?)";
+
+      CHAT_HISTORY.push({
+        text: welcomeText,
+        sender: "bot",
+        time: getTimeNow(),
+        showEscalate: false
+      });
+      saveChatHistoryLocal();
 
       document.getElementById("cName").value = name;
       document.getElementById("cPhone").value = phone;
@@ -1477,22 +1535,57 @@
       if (!ACTIVE_LEAD) return;
       document.getElementById("chatStartGate").style.display = "none";
       document.getElementById("chatActiveBox").style.display = "block";
-      renderChatWelcome();
+      updateHumanButtonLabel();
+      renderSavedChatLog();
       pollCustomerMessages();
     }
 
-    function renderChatWelcome() {
+    function renderSavedChatLog() {
       const log = document.getElementById("chatLog");
-      const text =
-        currentLang === "kn"
-          ? "ನಮಸ್ಕಾರ! Natural Mud Bricks & Hollow Block ವತಿಯಿಂದ ಸ್ವಾಗತ. 🙏\nನಿಮಗೆ ಹೇಗೆ ಸಹಾಯ ಮಾಡಲಿ? (ಇಟ್ಟಿಗೆ ಅಳತೆ, ದರ, ಸಾಗಣೆ ಅಥವಾ ಕಟ್ಟಡ ವಿವರಗಳಲ್ಲಿ ಯಾವುದು ಬೇಕು?)"
-          : "Welcome to Natural Mud Bricks & Hollow Block! 🙏\nHow can I help you? (Brick sizes, pricing, transport, or construction details?)";
-      log.innerHTML = `<div class="wa-msg bot"><span class="sender-tag">🤖 AI Assistant</span>${escapeHtml(text)}<span class="wa-time">${getTimeNow()}</span></div>`;
+      if (!log) return;
+      log.innerHTML = "";
+      CHAT_HISTORY.forEach((m) => {
+        renderBubbleElement(m.text, m.sender, m.time, Boolean(m.showEscalate));
+      });
+      scrollChatToBottom();
+    }
+
+    function renderBubbleElement(text, sender, timeStr, showEscalateBtn) {
+      const log = document.getElementById("chatLog");
+      const d = document.createElement("div");
+      const cls = sender === "user" ? "user" : sender === "admin" ? "admin" : "bot";
+      d.className = `wa-msg ${cls}`;
+
+      const badge =
+        sender === "admin"
+          ? `<span class="sender-tag">👤 Team Reply</span>`
+          : sender === "bot"
+          ? `<span class="sender-tag">🤖 AI Assistant</span>`
+          : "";
+
+      const escalateHtml =
+        sender === "bot" && showEscalateBtn && !humanModeActive
+          ? `<br><button type="button" class="not-satisfied-btn" onclick="toggleHumanSupport()">👤 Talk to Human</button>`
+          : "";
+
+      d.innerHTML = `${badge}${escapeHtml(text)}${escalateHtml}<span class="wa-time">${escapeHtml(timeStr)}</span>`;
+      log.appendChild(d);
+      return d;
+    }
+
+    function addCustomerBubble(text, sender, showEscalateBtn = true) {
+      const timeStr = getTimeNow();
+      CHAT_HISTORY.push({ text, sender, time: timeStr, showEscalate: showEscalateBtn });
+      saveChatHistoryLocal();
+      const el = renderBubbleElement(text, sender, timeStr, showEscalateBtn);
+      scrollChatToBottom();
+      return el;
     }
 
     async function toggleHumanSupport() {
       if (!ACTIVE_LEAD) return;
       humanModeActive = !humanModeActive;
+      localStorage.setItem("nmb_human_mode_v11", JSON.stringify(humanModeActive));
       updateHumanButtonLabel();
 
       if (humanModeActive) {
@@ -1500,7 +1593,7 @@
           currentLang === "kn"
             ? "ನೇರ ಮಾತುಕತೆ (Human Chat) ಆಯ್ಕೆಯಾಗಿದೆ. ನಿಮ್ಮ ಸಂದೇಶ ಬರೆಯಿರಿ."
             : "Human Chat selected. Type your message below.";
-        appendChatBubble(notice, "admin", false);
+        addCustomerBubble(notice, "admin", false);
 
         await ensureSessionExists(true, true);
         await persistChatMessage(
@@ -1513,7 +1606,7 @@
           currentLang === "kn"
             ? "Human Chat ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ — ಮತ್ತೆ AI Assistant ಸಕ್ರಿಯವಾಗಿದೆ."
             : "Human Chat deselected — AI Assistant is active again.";
-        appendChatBubble(backNotice, "bot", false);
+        addCustomerBubble(backNotice, "bot", false);
         await ensureSessionExists(false, false);
       }
     }
@@ -1544,30 +1637,6 @@
       return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
     }
 
-    function appendChatBubble(text, sender, showEscalateBtn = true) {
-      const log = document.getElementById("chatLog");
-      const d = document.createElement("div");
-      const cls = sender === "user" ? "user" : sender === "admin" ? "admin" : "bot";
-      d.className = `wa-msg ${cls}`;
-
-      const badge =
-        sender === "admin"
-          ? `<span class="sender-tag">👤 Team Reply</span>`
-          : sender === "bot"
-          ? `<span class="sender-tag">🤖 AI Assistant</span>`
-          : "";
-
-      const escalateHtml =
-        sender === "bot" && showEscalateBtn && !humanModeActive
-          ? `<br><button type="button" class="not-satisfied-btn" onclick="toggleHumanSupport()">👤 Talk to Human</button>`
-          : "";
-
-      d.innerHTML = `${badge}${escapeHtml(text)}${escalateHtml}<span class="wa-time">${getTimeNow()}</span>`;
-      log.appendChild(d);
-      log.scrollTop = log.scrollHeight;
-      return d;
-    }
-
     function hasKannadaScript(str) {
       return /[\u0C80-\u0CFF]/.test(str);
     }
@@ -1586,16 +1655,15 @@
       const row = (APP_STATE.aiRows || []).find((r) => r.id === id);
       if (!row) return;
       const qText = row.question || row.title;
-      appendChatBubble(qText, "user", false);
+      addCustomerBubble(qText, "user", false);
       persistChatMessage(ACTIVE_LEAD.id, "customer", qText);
 
       if (humanModeActive) return;
 
-      appendChatBubble(row.answer, "bot", true);
+      addCustomerBubble(row.answer, "bot", true);
       persistChatMessage(ACTIVE_LEAD.id, "ai", row.answer);
     }
 
-    // Never return Brick Size for "hi" or unrelated text
     function matchBestSavedRow(query) {
       const isKn = hasKannadaScript(query) || currentLang === "kn";
       if (isGreetingOnly(query)) {
@@ -1629,14 +1697,13 @@
       if (!q) return;
       inp.value = "";
 
-      appendChatBubble(q, "user", false);
+      addCustomerBubble(q, "user", false);
 
-      // Human Chat mode: NO AI reply at all
       if (humanModeActive) {
         await ensureSessionExists(true, true);
         const saved = await persistChatMessage(ACTIVE_LEAD.id, "customer", q);
         if (!saved && (!getSupabaseUrl() || !getSupabaseKey())) {
-          appendChatBubble(
+          addCustomerBubble(
             currentLang === "kn"
               ? "ಸೂಚನೆ: Admin → Company Settings ನಲ್ಲಿ Supabase URL ಮತ್ತು Anon Key ಹಾಕಿದರೆ ಮಾತ್ರ Admin Live Chat ಗೆ ಮೆಸೇಜ್ ತಲುಪುತ್ತದೆ."
               : "Note: Add Supabase URL & Anon Key in Admin → Company Settings so messages reach Admin Live Chat.",
@@ -1653,7 +1720,7 @@
       const isKn = hasKannadaScript(q) || currentLang === "kn";
       if (isGreetingOnly(q)) {
         const greetReply = matchBestSavedRow(q);
-        appendChatBubble(greetReply, "bot", true);
+        addCustomerBubble(greetReply, "bot", true);
         await persistChatMessage(ACTIVE_LEAD.id, "ai", greetReply);
         return;
       }
@@ -1661,12 +1728,14 @@
       const geminiKey = getGeminiKey();
       if (!geminiKey) {
         const ans = matchBestSavedRow(q);
-        appendChatBubble(ans, "bot", true);
+        addCustomerBubble(ans, "bot", true);
         await persistChatMessage(ACTIVE_LEAD.id, "ai", ans);
         return;
       }
 
-      const thinking = appendChatBubble(isKn ? "ಉತ್ತರ ಬರುತ್ತಿದೆ..." : "Typing...", "bot", false);
+      const thinking = renderBubbleElement(isKn ? "ಉತ್ತರ ಬರುತ್ತಿದೆ..." : "Typing...", "bot", getTimeNow(), false);
+      scrollChatToBottom();
+
       const context = (APP_STATE.aiRows || [])
         .map((r) => `Topic: ${r.title}\nQuestion: ${r.question}\nAnswer: ${r.answer}`)
         .join("\n\n");
@@ -1686,12 +1755,12 @@
         const data = await res.json();
         const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || matchBestSavedRow(q);
         thinking.remove();
-        appendChatBubble(reply, "bot", true);
+        addCustomerBubble(reply, "bot", true);
         await persistChatMessage(ACTIVE_LEAD.id, "ai", reply);
       } catch {
         const fb = matchBestSavedRow(q);
         thinking.remove();
-        appendChatBubble(fb, "bot", true);
+        addCustomerBubble(fb, "bot", true);
         await persistChatMessage(ACTIVE_LEAD.id, "ai", fb);
       }
     }
@@ -1709,8 +1778,9 @@
           const msgs = await res.json();
           msgs.forEach((m) => {
             lastRenderedMsgId = Math.max(lastRenderedMsgId, m.id);
+            localStorage.setItem("nmb_last_msg_id_v11", String(lastRenderedMsgId));
             if (m.sender === "admin") {
-              appendChatBubble(m.message, "admin", false);
+              addCustomerBubble(m.message, "admin", false);
               playNotificationBeep();
             }
           });
@@ -2175,7 +2245,7 @@
           const rows = await res.json();
           if (rows.length && rows[0].data) {
             APP_STATE = { ...DEFAULT_STATE, ...rows[0].data };
-            localStorage.setItem("nmb_app_state_v10", JSON.stringify(APP_STATE));
+            localStorage.setItem("nmb_app_state_v11", JSON.stringify(APP_STATE));
             renderAllUI();
           }
         }
@@ -2199,7 +2269,7 @@
         APP_STATE.adminPin = document.getElementById("setNewPin").value.trim() || APP_STATE.adminPin;
       }
 
-      localStorage.setItem("nmb_app_state_v10", JSON.stringify(APP_STATE));
+      localStorage.setItem("nmb_app_state_v11", JSON.stringify(APP_STATE));
       renderAllUI();
 
       const msgEl = document.getElementById(msgElementId);
@@ -2430,7 +2500,7 @@
     }, 3000);
 
     renderAllUI();
-    setAppLanguage("en");
+    setAppLanguage(currentLang);
     syncSettingsFromCloud();
     if (ACTIVE_LEAD) showChatWindow();
   </script>
