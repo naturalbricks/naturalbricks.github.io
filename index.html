@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#4a1c0f" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧱</text></svg>" />
   <title>Natural Mud Bricks &amp; Hollow Block</title>
   <style>
     :root {
@@ -911,17 +912,17 @@
         </div>
       </section>
 
-      <!-- 5. COMPANY PROFILE (NO SOCIAL LINKS HERE) -->
+      <!-- 5. COMPANY PROFILE -->
       <section id="scr-company" class="tab-screen">
         <div class="card">
           <h2 class="sec-title">Company Profile, GST &amp; Bank Details</h2>
           <p class="sec-sub">Official company details and banking information.</p>
           <ul class="detail-list">
             <li><strong>Company:</strong> <span id="dispCompName">Natural Mud Bricks &amp; Hollow Block</span></li>
-            <li><strong>Phone / WhatsApp:</strong> <a href="tel:+919999999999" id="dispPhone">+91 99999 99999</a></li>
+            <li><strong>Phone / WhatsApp:</strong> <a href="tel:+919535535003" id="dispPhone">+91 95355 35003 / +91 96639 52146</a></li>
             <li><strong>Email ID:</strong> <a href="mailto:admin@naturalbrick.site.je" id="dispEmail">admin@naturalbrick.site.je</a></li>
             <li><strong>Website:</strong> <a href="https://naturalbricks.github.io/" target="_blank" id="dispWeb">https://naturalbricks.github.io/</a></li>
-            <li><strong>Address:</strong> <span id="dispAddr">Natural Mud Bricks Unit, Karnataka, India</span></li>
+            <li><strong>Address:</strong> <span id="dispAddr">Ishwaramangala, Puttur, Dakshina Kannada, Karnataka, India</span></li>
             <li><strong>GST Number:</strong> <span id="dispGst">-</span></li>
             <li><strong>Bank Account Details:</strong> <span id="dispBank" style="white-space:pre-line;">-</span></li>
           </ul>
@@ -1038,7 +1039,7 @@
 
               <div class="field">
                 <label>Gemini AI API Key</label>
-                <input type="password" id="setGeminiKey" placeholder="AIzaSy..." />
+                <input type="password" id="setGeminiKey" placeholder="AIzaSy... or AQ...." />
               </div>
 
               <div class="field">
@@ -1335,7 +1336,21 @@
     const KNOWLEDGE_TABLE = "business_knowledge";
     const SETTINGS_TABLE = "app_settings";
 
-    let APP_STATE = JSON.parse(localStorage.getItem("nmb_app_state_v12")) || structuredClone(DEFAULT_STATE);
+    function loadInitialState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem("nmb_app_state_v12"));
+        if (saved && typeof saved === "object") {
+          const merged = { ...structuredClone(DEFAULT_STATE), ...saved };
+          if (!Array.isArray(merged.aiRows) || !merged.aiRows.length) {
+            merged.aiRows = structuredClone(DEFAULT_STATE.aiRows);
+          }
+          return merged;
+        }
+      } catch {}
+      return structuredClone(DEFAULT_STATE);
+    }
+
+    let APP_STATE = loadInitialState();
     let currentLang = localStorage.getItem("nmb_lang_v12") || "en";
     let currentFilter = "all";
 
@@ -1388,7 +1403,6 @@
       const sbUrl = getSupabaseUrl();
       const sbKey = getSupabaseKey();
 
-      // 1. Try Supabase business_knowledge first
       if (sbUrl && sbKey) {
         try {
           const res = await fetch(
@@ -1413,7 +1427,6 @@
         } catch {}
       }
 
-      // 2. Fallback to GitHub knowledge.json
       const jsonUrl = (APP_STATE.knowledgeJsonUrl || "./knowledge.json").trim();
       if (jsonUrl) {
         try {
@@ -1427,7 +1440,6 @@
         } catch {}
       }
 
-      // 3. Fallback to local DEFAULT_STATE / aiRows
       cachedMasterKnowledge = (APP_STATE.aiRows || [])
         .map((r) => `Topic: ${r.title}\nQuestion: ${r.question}\nAnswer: ${r.answer}`)
         .join("\n\n");
@@ -1800,7 +1812,6 @@
       return greetings.includes(clean);
     }
 
-    // Quick local brick estimate helper when user enters dimensions like 30x40 or 20x30
     function tryLocalDimensionEstimate(query, isKn) {
       const dimMatch = query.match(/(\d{2,3})\s*[*xX×]\s*(\d{2,3})/);
       if (!dimMatch) return null;
@@ -1809,8 +1820,8 @@
       if (!a || !b) return null;
 
       const perimeterFt = 2 * (a + b);
-      const grossWallSqFt = perimeterFt * 10; // assuming 10 ft wall height
-      const netWallSqFt = Math.round(grossWallSqFt * 0.82); // ~18% deduction for doors/windows
+      const grossWallSqFt = perimeterFt * 10;
+      const netWallSqFt = Math.round(grossWallSqFt * 0.82);
       const approxBricks = Math.round(netWallSqFt * 2.25);
 
       if (isKn) {
@@ -1867,17 +1878,23 @@
       const dimEst = tryLocalDimensionEstimate(query, isKn);
       if (dimEst) return dimEst;
 
-      const qLower = query.toLowerCase();
-      const rows = APP_STATE.aiRows || [];
+      const qLower = query.toLowerCase().trim();
+      const rows = Array.isArray(APP_STATE.aiRows) && APP_STATE.aiRows.length ? APP_STATE.aiRows : DEFAULT_STATE.aiRows;
       const langRows = rows.filter((r) => (isKn ? r.lang === "kn" : r.lang === "en") || r.lang === "both");
-      const pool = langRows.length ? langRows : rows;
+      const searchOrder = [...langRows, ...rows.filter((r) => !langRows.includes(r))];
 
-      const words = qLower.split(/\s+/).filter((w) => w.length > 2);
-      for (const r of pool) {
-        const hay = `${r.title} ${r.question} ${r.answer}`.toLowerCase();
-        if (words.some((w) => hay.includes(w))) {
-          return r.answer;
+      const words = qLower.split(/[\s,?.!।]+/).filter((w) => w.length >= 2);
+
+      for (const r of searchOrder) {
+        const hay = `${r.title || ""} ${r.question || ""} ${r.answer || ""}`.toLowerCase();
+        if (hay.includes(qLower) || words.some((w) => hay.includes(w))) {
+          return r.answer || r.question || r.title;
         }
+      }
+
+      const fallbackRow = searchOrder.find((r) => r.answer);
+      if (fallbackRow) {
+        return fallbackRow.answer;
       }
 
       return isKn
@@ -1954,6 +1971,9 @@
       const thinking = renderBubbleElement(isKn ? "ಉತ್ತರ ಬರುತ್ತಿದೆ..." : "Typing...", "bot", getTimeNow(), false);
       scrollChatToBottom();
 
+      const customizerContext = (APP_STATE.aiRows || [])
+        .map((r) => `Topic: ${r.title}\nQuestion: ${r.question}\nAnswer: ${r.answer}`)
+        .join("\n\n");
       const masterContext = await loadMasterKnowledgeFromSources();
       const langRule = isKn ? "Reply strictly in Kannada script." : "Reply strictly in English.";
 
@@ -1970,10 +1990,10 @@
               contents: [{
                 parts: [{
                   text:
-                    `You are the AI assistant for Natural Mud Bricks & Hollow Block. Use the saved knowledge below to answer accurately. ` +
+                    `You are the AI assistant for Natural Mud Bricks & Hollow Block. Use the AI Customizer Q&A and Saved Knowledge below to answer accurately. ` +
                     `If the user gives a house size or plan, calculate an approximate brick estimate and mention current rates (8\"x6\"x11\" ~18kg ₹39, 6\"x6\"x11\" ~13kg ₹34), asking them to speak directly to confirm final rate and book 1 week in advance. ` +
                     `Mention 9535535003 for bricks & brick-laying labour (when foundation is ready) and 6360357627 ONLY for full construction.\n\n` +
-                    `SAVED KNOWLEDGE:\n${masterContext}\n\n${langRule}\n\nMessage: ${q}`
+                    `AI CUSTOMIZER Q&A:\n${customizerContext}\n\nMASTER KNOWLEDGE:\n${masterContext}\n\n${langRule}\n\nMessage: ${q}`
                 }]
               }]
             })
@@ -2480,7 +2500,7 @@
       document.querySelectorAll("#aiRowsContainer .kb-row-card").forEach((c, i) => {
         next.push({ id: c.dataset.rowId || "row_" + i, title: c.querySelector(".ai-in-title").value.trim(), lang: c.querySelector(".ai-in-lang").value, question: c.querySelector(".ai-in-q").value.trim(), answer: c.querySelector(".ai-in-a").value.trim() });
       });
-      APP_STATE.aiRows = next;
+      APP_STATE.aiRows = next.length ? next : structuredClone(DEFAULT_STATE.aiRows);
       cachedMasterKnowledge = "";
       saveAllState("admAiMsg");
     }
@@ -2496,7 +2516,11 @@
         if (res.ok) {
           const rows = await res.json();
           if (rows.length && rows[0].data) {
-            APP_STATE = { ...DEFAULT_STATE, ...rows[0].data };
+            const cloudData = rows[0].data;
+            APP_STATE = { ...structuredClone(DEFAULT_STATE), ...cloudData };
+            if (!Array.isArray(APP_STATE.aiRows) || !APP_STATE.aiRows.length) {
+              APP_STATE.aiRows = structuredClone(DEFAULT_STATE.aiRows);
+            }
             localStorage.setItem("nmb_app_state_v12", JSON.stringify(APP_STATE));
             cachedMasterKnowledge = "";
             renderAllUI(!isAdminUnlocked);
