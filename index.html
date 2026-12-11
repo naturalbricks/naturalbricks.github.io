@@ -114,17 +114,25 @@
       color: var(--accent-dark);
     }
 
+    /* Viewport with proper flex shrink so chat input never goes off-screen */
     .screen-viewport {
       flex: 1;
+      min-height: 0;
       overflow-y: auto;
       scroll-behavior: smooth;
-      padding: 10px 10px 18px;
+      padding: 10px 10px 12px;
+      display: flex;
+      flex-direction: column;
     }
 
     .container {
+      width: 100%;
       max-width: 1000px;
       margin: 0 auto;
-      height: 100%;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
     }
 
     .tab-screen {
@@ -133,7 +141,10 @@
     }
 
     .tab-screen.active {
-      display: block;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
     }
 
     @keyframes fadeSlide {
@@ -179,7 +190,7 @@
       margin-bottom: 4px;
     }
 
-    /* Full-Screen WhatsApp Style Chat */
+    /* Full-Screen WhatsApp Style Chat (Matches Admin Chat Layout) */
     .wa-shell {
       border-radius: 18px;
       overflow: hidden;
@@ -188,8 +199,8 @@
       background: var(--wa-bg);
       display: flex;
       flex-direction: column;
-      height: calc(100dvh - 135px);
-      min-height: 410px;
+      flex: 1;
+      min-height: 0;
     }
 
     .wa-top {
@@ -273,6 +284,7 @@
 
     .wa-chat-body {
       flex: 1;
+      min-height: 0;
       overflow-y: auto;
       padding: 12px;
       display: flex;
@@ -291,6 +303,7 @@
       line-height: 1.48;
       box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
       white-space: pre-line;
+      flex-shrink: 0;
     }
 
     .wa-msg.bot,
@@ -351,6 +364,7 @@
       gap: 8px;
       align-items: center;
       flex-shrink: 0;
+      border-top: 1px solid #d9dfe4;
     }
 
     .wa-footer input {
@@ -383,7 +397,7 @@
       background: var(--wa-bg);
       display: flex;
       flex-direction: column;
-      height: calc(100dvh - 195px);
+      height: calc(100dvh - 205px);
       min-height: 360px;
     }
 
@@ -399,6 +413,7 @@
 
     .fullpage-wa-body {
       flex: 1;
+      min-height: 0;
       overflow-y: auto;
       padding: 12px;
       display: flex;
@@ -1252,11 +1267,11 @@
     const ENQUIRY_TABLE = "whatsapp_enquiries";
     const SETTINGS_TABLE = "app_settings";
 
-    let APP_STATE = JSON.parse(localStorage.getItem("nmb_app_state_v9")) || structuredClone(DEFAULT_STATE);
+    let APP_STATE = JSON.parse(localStorage.getItem("nmb_app_state_v10")) || structuredClone(DEFAULT_STATE);
     let currentLang = "en";
     let currentFilter = "all";
 
-    let ACTIVE_LEAD = JSON.parse(localStorage.getItem("nmb_lead_v9")) || null;
+    let ACTIVE_LEAD = JSON.parse(localStorage.getItem("nmb_lead_v10")) || null;
     let humanModeActive = false;
     let lastRenderedMsgId = 0;
     let selectedAdminSessionId = null;
@@ -1366,9 +1381,13 @@
       if (humanModeActive) {
         pill.classList.add("active-human");
         pill.textContent = currentLang === "kn" ? "🟢 Human (ಆನ್ — AI ಗೆ ಹಿಂತಿರುಗಿ)" : "🟢 Human ON (Switch to AI)";
+        document.getElementById("chatOnlineSub").textContent =
+          currentLang === "kn" ? "● Human Chat ಸಕ್ರಿಯ" : "● Human Chat Active";
       } else {
         pill.classList.remove("active-human");
         pill.textContent = currentLang === "kn" ? "👤 Talk to Human" : "👤 Talk to Human";
+        document.getElementById("chatOnlineSub").textContent =
+          currentLang === "kn" ? "● ಆನ್‌ಲೈನ್" : "● Online";
       }
     }
 
@@ -1424,7 +1443,7 @@
         phone,
         location
       };
-      localStorage.setItem("nmb_lead_v9", JSON.stringify(ACTIVE_LEAD));
+      localStorage.setItem("nmb_lead_v10", JSON.stringify(ACTIVE_LEAD));
 
       document.getElementById("cName").value = name;
       document.getElementById("cPhone").value = phone;
@@ -1553,6 +1572,15 @@
       return /[\u0C80-\u0CFF]/.test(str);
     }
 
+    function isGreetingOnly(query) {
+      const clean = query.trim().toLowerCase().replace(/[!?.।,]+$/g, "");
+      const greetings = [
+        "hi", "hii", "hiii", "hello", "hey", "namaskara", "namaste", "gm", "good morning", "good evening",
+        "ನಮಸ್ಕಾರ", "ನಮಸ್ತೆ", "ಹಾಯ್", "ಹಲೋ"
+      ];
+      return greetings.includes(clean);
+    }
+
     function askByRowId(id) {
       if (!ACTIVE_LEAD) return;
       const row = (APP_STATE.aiRows || []).find((r) => r.id === id);
@@ -1560,23 +1588,38 @@
       const qText = row.question || row.title;
       appendChatBubble(qText, "user", false);
       persistChatMessage(ACTIVE_LEAD.id, "customer", qText);
+
+      if (humanModeActive) return;
+
       appendChatBubble(row.answer, "bot", true);
       persistChatMessage(ACTIVE_LEAD.id, "ai", row.answer);
     }
 
+    // Never return Brick Size for "hi" or unrelated text
     function matchBestSavedRow(query) {
       const isKn = hasKannadaScript(query) || currentLang === "kn";
+      if (isGreetingOnly(query)) {
+        return isKn
+          ? "ನಮಸ್ಕಾರ! ನಿಮಗೆ ಹೇಗೆ ಸಹಾಯ ಮಾಡಲಿ? (ಇಟ್ಟಿಗೆ ಅಳತೆ, ಪ್ರಯೋಜನಗಳು ಅಥವಾ ಲೇಬರ್ ಬಗ್ಗೆ ಕೇಳಿ.)"
+          : "How can I help you? (Ask about brick sizes, benefits, or labour details.)";
+      }
+
       const qLower = query.toLowerCase();
       const rows = APP_STATE.aiRows || [];
       const langRows = rows.filter((r) => (isKn ? r.lang === "kn" : r.lang === "en") || r.lang === "both");
       const pool = langRows.length ? langRows : rows;
 
+      const words = qLower.split(/\s+/).filter((w) => w.length > 2);
       for (const r of pool) {
         const hay = `${r.title} ${r.question} ${r.answer}`.toLowerCase();
-        const words = qLower.split(/\s+/).filter((w) => w.length > 2);
-        if (words.some((w) => hay.includes(w))) return r.answer;
+        if (words.some((w) => hay.includes(w))) {
+          return r.answer;
+        }
       }
-      return pool[0]?.answer || (isKn ? "ನಿಮಗೆ ಹೇಗೆ ಸಹಾಯ ಮಾಡಲಿ? ದಯವಿಟ್ಟು ವಿವರವಾಗಿ ಕೇಳಿ." : "How can I help you? Please share your question.");
+
+      return isKn
+        ? "ನಿಮಗೆ ಹೇಗೆ ಸಹಾಯ ಮಾಡಲಿ? ದಯವಿಟ್ಟು ಪ್ರಶ್ನೆ ಬಟನ್ ಒತ್ತಿ ಅಥವಾ Talk to Human ಬಳಸಿ."
+        : "How can I help you? Tap a topic button above or click Talk to Human.";
     }
 
     async function handleCustomerSend() {
@@ -1588,6 +1631,7 @@
 
       appendChatBubble(q, "user", false);
 
+      // Human Chat mode: NO AI reply at all
       if (humanModeActive) {
         await ensureSessionExists(true, true);
         const saved = await persistChatMessage(ACTIVE_LEAD.id, "customer", q);
@@ -1596,7 +1640,7 @@
             currentLang === "kn"
               ? "ಸೂಚನೆ: Admin → Company Settings ನಲ್ಲಿ Supabase URL ಮತ್ತು Anon Key ಹಾಕಿದರೆ ಮಾತ್ರ Admin Live Chat ಗೆ ಮೆಸೇಜ್ ತಲುಪುತ್ತದೆ."
               : "Note: Add Supabase URL & Anon Key in Admin → Company Settings so messages reach Admin Live Chat.",
-            "bot",
+            "admin",
             false
           );
         }
@@ -1607,8 +1651,14 @@
       await persistChatMessage(ACTIVE_LEAD.id, "customer", q);
 
       const isKn = hasKannadaScript(q) || currentLang === "kn";
-      const geminiKey = getGeminiKey();
+      if (isGreetingOnly(q)) {
+        const greetReply = matchBestSavedRow(q);
+        appendChatBubble(greetReply, "bot", true);
+        await persistChatMessage(ACTIVE_LEAD.id, "ai", greetReply);
+        return;
+      }
 
+      const geminiKey = getGeminiKey();
       if (!geminiKey) {
         const ans = matchBestSavedRow(q);
         appendChatBubble(ans, "bot", true);
@@ -1629,7 +1679,7 @@
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-              contents: [{ parts: [{ text: `Answer using saved info for Natural Mud Bricks & Hollow Block:\n${context}\n\n${langRule}\n\nQuestion: ${q}` }] }]
+              contents: [{ parts: [{ text: `Answer only if relevant to the saved info for Natural Mud Bricks & Hollow Block. For simple greetings like hi/hello, just ask how you can help.\n\nSAVED INFO:\n${context}\n\n${langRule}\n\nMessage: ${q}` }] }]
             })
           }
         );
@@ -1668,7 +1718,7 @@
       } catch {}
     }
 
-    // Admin Notifications & Full-Page WhatsApp Chat with Phone, Name & Location
+    // Admin Notifications & Full-Page WhatsApp Chat
     async function checkAdminNotifications() {
       const sbUrl = getSupabaseUrl();
       const sbKey = getSupabaseKey();
@@ -2125,7 +2175,7 @@
           const rows = await res.json();
           if (rows.length && rows[0].data) {
             APP_STATE = { ...DEFAULT_STATE, ...rows[0].data };
-            localStorage.setItem("nmb_app_state_v9", JSON.stringify(APP_STATE));
+            localStorage.setItem("nmb_app_state_v10", JSON.stringify(APP_STATE));
             renderAllUI();
           }
         }
@@ -2149,7 +2199,7 @@
         APP_STATE.adminPin = document.getElementById("setNewPin").value.trim() || APP_STATE.adminPin;
       }
 
-      localStorage.setItem("nmb_app_state_v9", JSON.stringify(APP_STATE));
+      localStorage.setItem("nmb_app_state_v10", JSON.stringify(APP_STATE));
       renderAllUI();
 
       const msgEl = document.getElementById(msgElementId);
