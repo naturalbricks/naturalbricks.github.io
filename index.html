@@ -42,7 +42,7 @@
     .appbar {
       background: linear-gradient(135deg, var(--accent-dark), var(--accent));
       color: #fff;
-      padding: 11px 14px;
+      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -59,13 +59,13 @@
     }
 
     .app-logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
       background: rgba(255, 255, 255, 0.2);
       display: grid;
       place-items: center;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       overflow: hidden;
       flex-shrink: 0;
     }
@@ -77,14 +77,14 @@
     }
 
     .appbar h1 {
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 900;
       line-height: 1.2;
     }
 
     .appbar small {
       display: block;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       opacity: 0.92;
       font-weight: 600;
     }
@@ -118,17 +118,18 @@
       flex: 1;
       overflow-y: auto;
       scroll-behavior: smooth;
-      padding: 13px 13px 26px;
+      padding: 10px 10px 18px;
     }
 
     .container {
-      max-width: 980px;
+      max-width: 1000px;
       margin: 0 auto;
+      height: 100%;
     }
 
     .tab-screen {
       display: none;
-      animation: fadeSlide 0.16s ease;
+      animation: fadeSlide 0.15s ease;
     }
 
     .tab-screen.active {
@@ -136,7 +137,7 @@
     }
 
     @keyframes fadeSlide {
-      from { opacity: 0.45; transform: translateY(5px); }
+      from { opacity: 0.45; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -144,75 +145,81 @@
       background: var(--surface);
       border: 1.5px solid var(--line);
       border-radius: var(--radius);
-      padding: 18px;
+      padding: 16px;
       box-shadow: 0 8px 22px rgba(91, 34, 20, 0.06);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .sec-title {
-      font-size: 1.24rem;
+      font-size: 1.2rem;
       font-weight: 900;
       color: var(--accent-dark);
       margin-bottom: 4px;
     }
 
     .sec-sub {
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: var(--muted);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
-    /* Required Gate Before Chat Starts */
+    /* Pre-Chat Lead Gate */
     .gate-card {
       background: #ffffff;
       border: 2px solid var(--wa-header);
       border-radius: 20px;
-      padding: 20px;
+      padding: 18px;
       box-shadow: 0 12px 26px rgba(7, 94, 84, 0.12);
     }
 
     .gate-card h2 {
       color: var(--wa-header);
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 900;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
-    /* WhatsApp Style Chat */
+    /* Full-Screen WhatsApp Style Chat */
     .wa-shell {
-      border-radius: 20px;
+      border-radius: 18px;
       overflow: hidden;
       border: 1.5px solid #cbd5d0;
       box-shadow: 0 12px 26px rgba(7, 94, 84, 0.14);
       background: var(--wa-bg);
+      display: flex;
+      flex-direction: column;
+      height: calc(100dvh - 135px);
+      min-height: 410px;
     }
 
     .wa-top {
       background: var(--wa-header);
       color: #fff;
-      padding: 11px 14px;
+      padding: 10px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-shrink: 0;
     }
 
     .wa-top-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
+      min-width: 0;
     }
 
     .wa-avatar {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       background: #25d366;
       color: #075e54;
       font-weight: 900;
       display: grid;
       place-items: center;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       overflow: hidden;
       flex-shrink: 0;
     }
@@ -229,10 +236,11 @@
       color: #1a1100;
       padding: 6px 11px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 900;
       cursor: pointer;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .human-pill.active-human {
@@ -243,31 +251,30 @@
 
     .wa-chips {
       background: #e3ddd4;
-      padding: 9px 10px;
+      padding: 8px 10px;
       display: flex;
       gap: 8px;
       overflow-x: auto;
       border-bottom: 1px solid #d4cdc3;
+      flex-shrink: 0;
     }
 
     .q-chip {
       border: 1.5px solid var(--wa-header);
       background: #fff;
       color: var(--wa-header);
-      padding: 7px 13px;
+      padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       font-weight: 800;
       white-space: nowrap;
       cursor: pointer;
     }
 
     .wa-chat-body {
-      height: calc(100dvh - 335px);
-      min-height: 260px;
-      max-height: 450px;
+      flex: 1;
       overflow-y: auto;
-      padding: 14px 12px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -280,7 +287,7 @@
       max-width: 88%;
       padding: 11px 14px;
       border-radius: 16px;
-      font-size: 1.03rem;
+      font-size: 1.02rem;
       line-height: 1.48;
       box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
       white-space: pre-line;
@@ -323,7 +330,7 @@
       color: #7c4200;
       padding: 5px 10px;
       border-radius: 8px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 900;
       cursor: pointer;
     }
@@ -339,24 +346,25 @@
 
     .wa-footer {
       background: #f0f2f5;
-      padding: 9px 10px;
+      padding: 8px 10px;
       display: flex;
       gap: 8px;
       align-items: center;
+      flex-shrink: 0;
     }
 
     .wa-footer input {
       flex: 1;
       border: none;
       border-radius: 999px;
-      padding: 12px 15px;
-      font-size: 0.98rem;
+      padding: 11px 15px;
+      font-size: 0.96rem;
       background: #fff;
     }
 
     .wa-send-btn {
-      width: 46px;
-      height: 46px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       border: none;
       background: var(--wa-header);
@@ -375,14 +383,14 @@
       background: var(--wa-bg);
       display: flex;
       flex-direction: column;
-      height: calc(100dvh - 185px);
-      min-height: 390px;
+      height: calc(100dvh - 195px);
+      min-height: 360px;
     }
 
     .fullpage-wa-body {
       flex: 1;
       overflow-y: auto;
-      padding: 14px 12px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -398,15 +406,16 @@
       padding: 8px 10px;
       background: #e3ddd4;
       border-bottom: 1px solid #d4cdc3;
+      flex-shrink: 0;
     }
 
     .sess-chip {
       border: 1.5px solid var(--wa-header);
       background: #fff;
       color: #111b21;
-      padding: 7px 12px;
+      padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 800;
       white-space: nowrap;
       cursor: pointer;
@@ -423,16 +432,16 @@
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .chip {
       border: 1.5px solid var(--line);
       background: #fff;
       color: var(--ink);
-      padding: 7px 14px;
+      padding: 7px 13px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 800;
       cursor: pointer;
     }
@@ -671,26 +680,27 @@
   <main class="screen-viewport" id="mainViewport">
     <div class="container">
 
-      <!-- 1. AI ASSISTANT & DIRECT HUMAN CHAT (STARTS ONLY AFTER NAME, MOBILE & LOCATION) -->
+      <!-- 1. AI ASSISTANT & DIRECT HUMAN CHAT -->
       <section id="scr-ai" class="tab-screen active">
         <div class="gate-card" id="chatStartGate">
           <h2 id="gateHeading">Start Chat</h2>
           <p class="sec-sub" id="gateSubText">Enter your Name, Mobile Number, and Location to start chatting.</p>
-          <form onsubmit="beginChatSession(event)">
+          <div>
             <div class="field">
               <label for="reqName">Name *</label>
-              <input type="text" id="reqName" required placeholder="Your name" />
+              <input type="text" id="reqName" placeholder="Your name" />
             </div>
             <div class="field">
               <label for="reqPhone">Mobile Number *</label>
-              <input type="tel" id="reqPhone" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" />
+              <input type="tel" id="reqPhone" placeholder="Mobile number" />
             </div>
             <div class="field">
               <label for="reqLocation">Location *</label>
-              <input type="text" id="reqLocation" required placeholder="Village / City / Area" />
+              <input type="text" id="reqLocation" placeholder="Village / City / Area" />
             </div>
-            <button type="submit" class="btn btn-wa" style="width:100%;">Start Chat</button>
-          </form>
+            <button type="button" class="btn btn-wa" style="width:100%;" onclick="beginChatSession()">Start Chat</button>
+            <div class="feedback" id="gateStatus"></div>
+          </div>
         </div>
 
         <div class="wa-shell" id="chatActiveBox" style="display:none;">
@@ -698,11 +708,11 @@
             <div class="wa-top-left">
               <div class="wa-avatar" id="chatAvatarBox">🧱</div>
               <div>
-                <div style="font-size:1.02rem; font-weight:900;" id="chatHeaderTitle">Natural Mud Bricks &amp; Hollow Block</div>
-                <div style="font-size:0.75rem; color:#b9f6ca; font-weight:700;" id="chatOnlineSub">● Online</div>
+                <div style="font-size:1rem; font-weight:900;" id="chatHeaderTitle">Natural Mud Bricks &amp; Hollow Block</div>
+                <div style="font-size:0.73rem; color:#b9f6ca; font-weight:700;" id="chatOnlineSub">● Online</div>
               </div>
             </div>
-            <button type="button" class="human-pill" id="humanSwitchBtn" onclick="requestHumanSupport()">
+            <button type="button" class="human-pill" id="humanSwitchBtn" onclick="toggleHumanSupport()">
               👤 Talk to Human
             </button>
           </div>
@@ -746,14 +756,14 @@
               </div>
               <div class="field">
                 <label for="cPhone">Phone / WhatsApp *</label>
-                <input type="tel" id="cPhone" required placeholder="10-digit number" />
+                <input type="tel" id="cPhone" required placeholder="Mobile number" />
               </div>
             </div>
 
             <div class="grid-2">
               <div class="field">
                 <label for="cPin">PIN Code *</label>
-                <input type="text" id="cPin" required maxlength="6" pattern="[0-9]{6}" placeholder="e.g. 574201" />
+                <input type="text" id="cPin" required maxlength="6" placeholder="e.g. 574201" />
               </div>
               <div class="field">
                 <label for="cType">Enquiry Type *</label>
@@ -846,13 +856,13 @@
         </div>
       </section>
 
-      <!-- 7. ADMIN DASHBOARD (PASSWORD ONLY, NO DEFAULT PASSWORD SHOWN, LOGIN BUTTON, FULL-PAGE WHATSAPP LIVE CHAT) -->
+      <!-- 7. ADMIN DASHBOARD -->
       <section id="scr-admin" class="tab-screen">
         <div class="card" id="adminLockCard">
           <h2 class="sec-title">Admin</h2>
           <div class="field" style="margin-top:12px;">
             <label for="adminPinInput">Password</label>
-            <input type="password" id="adminPinInput" placeholder="Enter password" onkeydown="if(event.key==='Enter') unlockAdmin()" />
+            <input type="password" id="adminPinInput" placeholder="Password" onkeydown="if(event.key==='Enter') unlockAdmin()" />
           </div>
           <button type="button" class="btn btn-dark" style="width:100%;" onclick="unlockAdmin()">Login</button>
           <div class="feedback" id="adminLockMsg"></div>
@@ -875,7 +885,7 @@
                 💬 Live Chat <span class="badge-dot" id="adminChatTabBadge" style="display:none;">0</span>
               </button>
               <button type="button" class="chip" onclick="switchAdminTab('adm-orders', this)">Enquiries</button>
-              <button type="button" class="chip" onclick="switchAdminTab('adm-company', this)">Company &amp; AI Key</button>
+              <button type="button" class="chip" onclick="switchAdminTab('adm-company', this)">Company Settings</button>
               <button type="button" class="chip" onclick="switchAdminTab('adm-socials', this)">Social Links</button>
               <button type="button" class="chip" onclick="switchAdminTab('adm-roles', this)">Role Contacts</button>
               <button type="button" class="chip" onclick="switchAdminTab('adm-rules', this)">Buyer Guide</button>
@@ -890,8 +900,8 @@
                   <div class="wa-top-left">
                     <div class="wa-avatar">👤</div>
                     <div>
-                      <div style="font-size:1.02rem; font-weight:900;" id="adminLiveChatHeader">Live Customer Chat</div>
-                      <div style="font-size:0.74rem; color:#b9f6ca; font-weight:700;" id="adminLiveChatSub">Select a customer below</div>
+                      <div style="font-size:1rem; font-weight:900;" id="adminLiveChatHeader">Live Customer Chat</div>
+                      <div style="font-size:0.72rem; color:#b9f6ca; font-weight:700;" id="adminLiveChatSub">Select a customer below</div>
                     </div>
                   </div>
                   <div style="display:flex; gap:6px;">
@@ -923,8 +933,19 @@
               <div id="ordersList"></div>
             </div>
 
-            <!-- Sub-tab 3: Company, Logo, Gemini Key, GST & Bank -->
+            <!-- Sub-tab 3: Company Settings (Includes Supabase URL, Supabase Anon Key, Gemini Key, Logo, GST & Bank) -->
             <div id="adm-company" class="adm-pane" style="display:none;">
+              <div class="grid-2">
+                <div class="field">
+                  <label>Supabase URL</label>
+                  <input type="text" id="setSupabaseUrl" placeholder="https://xxxx.supabase.co" />
+                </div>
+                <div class="field">
+                  <label>Supabase Anon Key</label>
+                  <input type="password" id="setSupabaseKey" placeholder="eyJhbGciOi..." />
+                </div>
+              </div>
+
               <div class="field">
                 <label>Gemini AI API Key</label>
                 <input type="password" id="setGeminiKey" placeholder="AIzaSy..." />
@@ -993,7 +1014,7 @@
               </div>
 
               <button type="button" class="btn btn-accent" style="width:100%;" onclick="saveAllState('admSaveMsg')">
-                Save Settings
+                Save Company Settings
               </button>
               <div class="feedback" id="admSaveMsg"></div>
             </div>
@@ -1108,16 +1129,10 @@
   </nav>
 
   <script>
-    const KEYS = {
-      SUPABASE_URL: "",
-      SUPABASE_ANON_KEY: "",
-      ENQUIRY_TABLE: "whatsapp_enquiries",
-      SETTINGS_TABLE: "app_settings",
-      GEMINI_API_KEY: ""
-    };
-
     const DEFAULT_STATE = {
       adminPin: "1234",
+      supabaseUrl: "",
+      supabaseAnonKey: "",
       geminiKey: "",
       logoDataUrl: "",
       companyName: "Natural Mud Bricks & Hollow Block",
@@ -1216,23 +1231,34 @@
       media: [
         { type: "projects", title: "Project 01 — Courtyard Residence", sub: "Completed mud brick residential wall", src: "assets/images/image_b33e7a.jpg" },
         { type: "gallery", title: "Gallery 01 — Interlock Bricks", sub: "Uniform compressed mud interlock blocks", src: "assets/images/image_b345da.jpg" },
-        { type="projects", title: "Project 02 — Compound Wall", sub: "Natural mud block boundary wall", src: "assets/images/project2.jpg" }
+        { type: "projects", title: "Project 02 — Compound Wall", sub: "Natural mud block boundary wall", src: "assets/images/project2.jpg" }
       ]
     };
 
-    let APP_STATE = JSON.parse(localStorage.getItem("nmb_app_state_v7")) || structuredClone(DEFAULT_STATE);
+    const ENQUIRY_TABLE = "whatsapp_enquiries";
+    const SETTINGS_TABLE = "app_settings";
+
+    let APP_STATE = JSON.parse(localStorage.getItem("nmb_app_state_v8")) || structuredClone(DEFAULT_STATE);
     let currentLang = "en";
     let currentFilter = "all";
 
-    let ACTIVE_LEAD = JSON.parse(localStorage.getItem("nmb_lead_v7")) || null;
+    let ACTIVE_LEAD = JSON.parse(localStorage.getItem("nmb_lead_v8")) || null;
     let humanModeActive = false;
     let lastRenderedMsgId = 0;
     let selectedAdminSessionId = null;
     let lastKnownUnreadCount = 0;
     let isAdminUnlocked = false;
 
+    function getSupabaseUrl() {
+      return (APP_STATE.supabaseUrl || "").trim().replace(/\/+$/, "");
+    }
+
+    function getSupabaseKey() {
+      return (APP_STATE.supabaseAnonKey || "").trim();
+    }
+
     function getGeminiKey() {
-      return (KEYS.GEMINI_API_KEY || APP_STATE.geminiKey || "").trim();
+      return (APP_STATE.geminiKey || "").trim();
     }
 
     async function requestBrowserNotificationPermission() {
@@ -1297,25 +1323,46 @@
       document.getElementById("chatIn").placeholder =
         lang === "kn" ? "ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಇಲ್ಲಿ ಟೈಪ್ ಮಾಡಿ..." : "Type your message...";
 
+      updateHumanButtonLabel();
       renderPromptChips();
       renderCustomerRules();
       if (ACTIVE_LEAD) renderChatWelcome();
     }
 
-    // Start Chat ONLY after Name, Mobile Number, and Location are filled
-    async function beginChatSession(e) {
-      e.preventDefault();
+    function updateHumanButtonLabel() {
+      const pill = document.getElementById("humanSwitchBtn");
+      if (!pill) return;
+      if (humanModeActive) {
+        pill.classList.add("active-human");
+        pill.textContent = currentLang === "kn" ? "🟢 Human (ಆನ್ — AI ಗೆ ಹಿಂತಿರುಗಿ)" : "🟢 Human ON (Switch to AI)";
+      } else {
+        pill.classList.remove("active-human");
+        pill.textContent = currentLang === "kn" ? "👤 Talk to Human" : "👤 Talk to Human";
+      }
+    }
+
+    async function beginChatSession() {
       const name = document.getElementById("reqName").value.trim();
       const phone = document.getElementById("reqPhone").value.trim();
       const location = document.getElementById("reqLocation").value.trim();
+      const st = document.getElementById("gateStatus");
 
+      if (!name || !phone || !location) {
+        st.style.color = "#c0392b";
+        st.textContent = currentLang === "kn"
+          ? "ದಯವಿಟ್ಟು ಹೆಸರು, ಮೊಬೈಲ್ ನಂಬರ್ ಮತ್ತು ಸ್ಥಳವನ್ನು ಭರ್ತಿ ಮಾಡಿ."
+          : "Please fill Name, Mobile Number, and Location.";
+        return;
+      }
+
+      st.textContent = "";
       ACTIVE_LEAD = {
-        id: "chat_" + phone + "_" + Date.now(),
+        id: "chat_" + phone.replace(/\D/g, "") + "_" + Date.now(),
         name,
         phone,
         location
       };
-      localStorage.setItem("nmb_lead_v7", JSON.stringify(ACTIVE_LEAD));
+      localStorage.setItem("nmb_lead_v8", JSON.stringify(ACTIVE_LEAD));
 
       document.getElementById("cName").value = name;
       document.getElementById("cPhone").value = phone;
@@ -1323,14 +1370,16 @@
 
       showChatWindow();
 
-      if (KEYS.SUPABASE_URL && KEYS.SUPABASE_ANON_KEY) {
+      const sbUrl = getSupabaseUrl();
+      const sbKey = getSupabaseKey();
+      if (sbUrl && sbKey) {
         try {
-          await fetch(`${KEYS.SUPABASE_URL}/rest/v1/chat_sessions`, {
+          await fetch(`${sbUrl}/rest/v1/chat_sessions`, {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
-              apikey: KEYS.SUPABASE_ANON_KEY,
-              Authorization: `Bearer ${KEYS.SUPABASE_ANON_KEY}`,
+              apikey: sbKey,
+              Authorization: `Bearer ${sbKey}`,
               Prefer: "resolution=merge-duplicates"
             },
             body: JSON.stringify({
@@ -1344,12 +1393,12 @@
             })
           });
 
-          await fetch(`${KEYS.SUPABASE_URL}/rest/v1/${KEYS.ENQUIRY_TABLE}`, {
+          await fetch(`${sbUrl}/rest/v1/${ENQUIRY_TABLE}`, {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
-              apikey: KEYS.SUPABASE_ANON_KEY,
-              Authorization: `Bearer ${KEYS.SUPABASE_ANON_KEY}`,
+              apikey: sbKey,
+              Authorization: `Bearer ${sbKey}`,
               Prefer: "return=minimal"
             },
             body: JSON.stringify({
@@ -1375,50 +1424,75 @@
       const log = document.getElementById("chatLog");
       const text =
         currentLang === "kn"
-          ? "ನಮಸ್ಕಾರ! Natural Mud Bricks & Hollow Block ವತಿಯಿಂದ ಸ್ವಾಗತ. 🙏\nನಿಮಗೆ ಹೇಗೆ ಸಹಾಯ ಮಾಡಲಿ? (ಇಟ್ಟಿಗೆ ಅಳತೆ, ದರ, ಸಾಗಣೆ ಅಥವಾ ಕಟ್ಟಡ ವಿವರಗಳ ಕುರಿತು ಕೇಳಬಹುದು.)"
-          : "Welcome to Natural Mud Bricks & Hollow Block! 🙏\nHow can I help you? (Ask about brick sizes, pricing, transport, or construction details.)";
+          ? "ನಮಸ್ಕಾರ! Natural Mud Bricks & Hollow Block ವತಿಯಿಂದ ಸ್ವಾಗತ. 🙏\nನಿಮಗೆ ಹೇಗೆ ಸಹಾಯ ಮಾಡಲಿ? (ಇಟ್ಟಿಗೆ ಅಳತೆ, ದರ, ಸಾಗಣೆ ಅಥವಾ ಕಟ್ಟಡ ವಿವರಗಳಲ್ಲಿ ಯಾವುದು ಬೇಕು?)"
+          : "Welcome to Natural Mud Bricks & Hollow Block! 🙏\nHow can I help you? (Brick sizes, pricing, transport, or construction details?)";
       log.innerHTML = `<div class="wa-msg bot"><span class="sender-tag">🤖 AI Assistant</span>${text}<span class="wa-time">${getTimeNow()}</span></div>`;
     }
 
-    async function requestHumanSupport() {
+    // Select & Deselect Human Mode
+    async function toggleHumanSupport() {
       if (!ACTIVE_LEAD) return;
-      humanModeActive = true;
-      const pill = document.getElementById("humanSwitchBtn");
-      pill.classList.add("active-human");
-      pill.textContent = "🟢 Human Chat Active";
+      humanModeActive = !humanModeActive;
+      updateHumanButtonLabel();
 
-      const notice =
-        currentLang === "kn"
-          ? "ನೇರ ಮಾತುಕತೆಗಾಗಿ ನಿಮ್ಮ ಮನವಿಯನ್ನು ಕಳುಹಿಸಲಾಗಿದೆ. ದಯವಿಟ್ಟು ನಿಮ್ಮ ಸಂದೇಶ ಬರೆಯಿರಿ."
-          : "Connected to human support. Please type your message below.";
+      const sbUrl = getSupabaseUrl();
+      const sbKey = getSupabaseKey();
 
-      appendChatBubble(notice, "admin", false);
+      if (humanModeActive) {
+        const notice =
+          currentLang === "kn"
+            ? "ನೇರ ಮಾತುಕತೆ (Human Chat) ಆಯ್ಕೆಯಾಗಿದೆ. ನಿಮ್ಮ ಸಂದೇಶ ಬರೆಯಿರಿ."
+            : "Human Chat selected. Type your message below.";
+        appendChatBubble(notice, "admin", false);
 
-      if (KEYS.SUPABASE_URL && KEYS.SUPABASE_ANON_KEY) {
-        try {
-          await fetch(`${KEYS.SUPABASE_URL}/rest/v1/chat_sessions?id=eq.${encodeURIComponent(ACTIVE_LEAD.id)}`, {
-            method: "PATCH",
-            headers: {
-              "Content-Type": "application/json",
-              apikey: KEYS.SUPABASE_ANON_KEY,
-              Authorization: `Bearer ${KEYS.SUPABASE_ANON_KEY}`
-            },
-            body: JSON.stringify({ needs_human: true, unread_admin: 1, updated_at: new Date().toISOString() })
-          });
-          await persistChatMessage(ACTIVE_LEAD.id, "customer", "🔔 [Customer requested Human Chat]");
-        } catch {}
+        if (sbUrl && sbKey) {
+          try {
+            await fetch(`${sbUrl}/rest/v1/chat_sessions?id=eq.${encodeURIComponent(ACTIVE_LEAD.id)}`, {
+              method: "PATCH",
+              headers: {
+                "Content-Type": "application/json",
+                apikey: sbKey,
+                Authorization: `Bearer ${sbKey}`
+              },
+              body: JSON.stringify({ needs_human: true, unread_admin: 1, updated_at: new Date().toISOString() })
+            });
+            await persistChatMessage(ACTIVE_LEAD.id, "customer", "🔔 [Customer selected Human Chat]");
+          } catch {}
+        }
+      } else {
+        const backNotice =
+          currentLang === "kn"
+            ? "Human Chat ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ — ಮತ್ತೆ AI Assistant ಸಕ್ರಿಯವಾಗಿದೆ."
+            : "Human Chat deselected — AI Assistant is active again.";
+        appendChatBubble(backNotice, "bot", false);
+
+        if (sbUrl && sbKey) {
+          try {
+            await fetch(`${sbUrl}/rest/v1/chat_sessions?id=eq.${encodeURIComponent(ACTIVE_LEAD.id)}`, {
+              method: "PATCH",
+              headers: {
+                "Content-Type": "application/json",
+                apikey: sbKey,
+                Authorization: `Bearer ${sbKey}`
+              },
+              body: JSON.stringify({ needs_human: false, updated_at: new Date().toISOString() })
+            });
+          } catch {}
+        }
       }
     }
 
     async function persistChatMessage(sessionId, sender, message) {
-      if (!KEYS.SUPABASE_URL || !KEYS.SUPABASE_ANON_KEY || !sessionId) return;
+      const sbUrl = getSupabaseUrl();
+      const sbKey = getSupabaseKey();
+      if (!sbUrl || !sbKey || !sessionId) return;
       try {
-        await fetch(`${KEYS.SUPABASE_URL}/rest/v1/chat_messages`, {
+        await fetch(`${sbUrl}/rest/v1/chat_messages`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            apikey: KEYS.SUPABASE_ANON_KEY,
-            Authorization: `Bearer ${KEYS.SUPABASE_ANON_KEY}`,
+            apikey: sbKey,
+            Authorization: `Bearer ${sbKey}`,
             Prefer: "return=minimal"
           },
           body: JSON.stringify({ session_id: sessionId, sender, message })
@@ -1445,7 +1519,7 @@
 
       const escalateHtml =
         sender === "bot" && showEscalateBtn && !humanModeActive
-          ? `<br><button type="button" class="not-satisfied-btn" onclick="requestHumanSupport()">👤 Talk to Human</button>`
+          ? `<br><button type="button" class="not-satisfied-btn" onclick="toggleHumanSupport()">👤 Talk to Human</button>`
           : "";
 
       d.innerHTML = `${badge}${text.replace(/</g, "&lt;")}${escalateHtml}<span class="wa-time">${getTimeNow()}</span>`;
@@ -1494,14 +1568,17 @@
       appendChatBubble(q, "user", false);
       await persistChatMessage(ACTIVE_LEAD.id, "customer", q);
 
+      const sbUrl = getSupabaseUrl();
+      const sbKey = getSupabaseKey();
+
       if (humanModeActive) {
-        if (KEYS.SUPABASE_URL && KEYS.SUPABASE_ANON_KEY) {
-          fetch(`${KEYS.SUPABASE_URL}/rest/v1/chat_sessions?id=eq.${encodeURIComponent(ACTIVE_LEAD.id)}`, {
+        if (sbUrl && sbKey) {
+          fetch(`${sbUrl}/rest/v1/chat_sessions?id=eq.${encodeURIComponent(ACTIVE_LEAD.id)}`, {
             method: "PATCH",
             headers: {
               "Content-Type": "application/json",
-              apikey: KEYS.SUPABASE_ANON_KEY,
-              Authorization: `Bearer ${KEYS.SUPABASE_ANON_KEY}`
+              apikey: sbKey,
+              Authorization: `Bearer ${sbKey}`
             },
             body: JSON.stringify({ needs_human: true, unread_admin: 1, updated_at: new Date().toISOString() })
           }).catch(() => {});
@@ -1550,11 +1627,13 @@
     }
 
     async function pollCustomerMessages() {
-      if (!ACTIVE_LEAD || !KEYS.SUPABASE_URL || !KEYS.SUPABASE_ANON_KEY) return;
+      const sbUrl = getSupabaseUrl();
+      const sbKey = getSupabaseKey();
+      if (!ACTIVE_LEAD || !sbUrl || !sbKey) return;
       try {
         const res = await fetch(
-          `${KEYS.SUPABASE_URL}/rest/v1/chat_messages?session_id=eq.${encodeURIComponent(ACTIVE_LEAD.id)}&id=gt.${lastRenderedMsgId}&order=id.asc`,
-          { headers: { apikey: KEYS.SUPABASE_ANON_KEY, Authorization: `Bearer ${KEYS.SUPABASE_ANON_KEY}` } }
+          `${sbUrl}/rest/v1/chat_messages?session_id=eq.${encodeURIComponent(ACTIVE_LEAD.id)}&id=gt.${lastRenderedMsgId}&order=id.asc`,
+          { headers: { apikey: sbKey, Authorization: `Bearer ${sbKey}` } }
         );
         if (res.ok) {
           const msgs = await res.json();
@@ -1571,11 +1650,13 @@
 
     // Admin Notifications & Full-Page WhatsApp Chat
     async function checkAdminNotifications() {
-      if (!KEYS.SUPABASE_URL || !KEYS.SUPABASE_ANON_KEY) return;
+      const sbUrl = getSupabaseUrl();
+      const sbKey = getSupabaseKey();
+      if (!sbUrl || !sbKey) return;
       try {
         const res = await fetch(
-          `${KEYS.SUPABASE_URL}/rest/v1/chat_sessions?unread_admin=gt.0&select=id,customer_name,customer_phone,unread_admin`,
-          { headers: { apikey: KEYS.SUPABASE_ANON_KEY, Authorization: `Bearer ${KEYS.SUPABASE_ANON_KEY}` } }
+          `${sbUrl}/rest/v1/chat_sessions?unread_admin=gt.0&select=id,customer_name,customer_phone,unread_admin`,
+          { headers: { apikey: sbKey, Authorization: `Bearer ${sbKey}` } }
         );
         if (res.ok) {
           const rows = await res.json();
@@ -1605,14 +1686,16 @@
 
     async function loadAdminChatSessions() {
       const strip = document.getElementById("adminSessionsStrip");
-      if (!KEYS.SUPABASE_URL || !KEYS.SUPABASE_ANON_KEY) {
-        strip.innerHTML = "<span style='font-size:0.82rem;'>Configure Supabase keys to load live customer chats.</span>";
+      const sbUrl = getSupabaseUrl();
+      const sbKey = getSupabaseKey();
+      if (!sbUrl || !sbKey) {
+        strip.innerHTML = "<span style='font-size:0.82rem;'>Enter Supabase URL &amp; Anon Key in Company Settings.</span>";
         return;
       }
       try {
         const res = await fetch(
-          `${KEYS.SUPABASE_URL}/rest/v1/chat_sessions?select=*&order=updated_at.desc&limit=25`,
-          { headers: { apikey: KEYS.SUPABASE_ANON_KEY, Authorization: `Bearer ${KEYS.SUPABASE_ANON_KEY}` } }
+          `${sbUrl}/rest/v1/chat_sessions?select=*&order=updated_at.desc&limit=25`,
+          { headers: { apikey: sbKey, Authorization: `Bearer ${sbKey}` } }
         );
         const sessions = await res.json();
         if (!Array.isArray(sessions) || !sessions.length) {
@@ -1648,32 +1731,35 @@
       const digits = String(custPhone).replace(/\D/g, "").slice(-10);
       document.getElementById("adminChatWaLink").href = `https://wa.me/91${digits}`;
 
-      document.querySelectorAll(".sess-chip").forEach((ch) => ch.classList.remove("active"));
-      loadAdminChatSessions();
-
-      try {
-        await fetch(`${KEYS.SUPABASE_URL}/rest/v1/chat_sessions?id=eq.${encodeURIComponent(sessionId)}`, {
-          method: "PATCH",
-          headers: {
-            "Content-Type": "application/json",
-            apikey: KEYS.SUPABASE_ANON_KEY,
-            Authorization: `Bearer ${KEYS.SUPABASE_ANON_KEY}`
-          },
-          body: JSON.stringify({ unread_admin: 0 })
-        });
-        checkAdminNotifications();
-      } catch {}
+      const sbUrl = getSupabaseUrl();
+      const sbKey = getSupabaseKey();
+      if (sbUrl && sbKey) {
+        try {
+          await fetch(`${sbUrl}/rest/v1/chat_sessions?id=eq.${encodeURIComponent(sessionId)}`, {
+            method: "PATCH",
+            headers: {
+              "Content-Type": "application/json",
+              apikey: sbKey,
+              Authorization: `Bearer ${sbKey}`
+            },
+            body: JSON.stringify({ unread_admin: 0 })
+          });
+          checkAdminNotifications();
+        } catch {}
+      }
 
       await refreshAdminChatMessages();
     }
 
     async function refreshAdminChatMessages() {
-      if (!selectedAdminSessionId || !KEYS.SUPABASE_URL || !KEYS.SUPABASE_ANON_KEY) return;
+      const sbUrl = getSupabaseUrl();
+      const sbKey = getSupabaseKey();
+      if (!selectedAdminSessionId || !sbUrl || !sbKey) return;
       const box = document.getElementById("adminChatMessages");
       try {
         const res = await fetch(
-          `${KEYS.SUPABASE_URL}/rest/v1/chat_messages?session_id=eq.${encodeURIComponent(selectedAdminSessionId)}&order=id.asc`,
-          { headers: { apikey: KEYS.SUPABASE_ANON_KEY, Authorization: `Bearer ${KEYS.SUPABASE_ANON_KEY}` } }
+          `${sbUrl}/rest/v1/chat_messages?session_id=eq.${encodeURIComponent(selectedAdminSessionId)}&order=id.asc`,
+          { headers: { apikey: sbKey, Authorization: `Bearer ${sbKey}` } }
         );
         const msgs = await res.json();
         box.innerHTML = (msgs || [])
@@ -1806,6 +1892,8 @@
     }
 
     function fillAdminInputs() {
+      document.getElementById("setSupabaseUrl").value = APP_STATE.supabaseUrl || "";
+      document.getElementById("setSupabaseKey").value = APP_STATE.supabaseAnonKey || "";
       document.getElementById("setGeminiKey").value = APP_STATE.geminiKey || "";
       document.getElementById("setCompName").value = APP_STATE.companyName;
       document.getElementById("setTagline").value = APP_STATE.tagline;
@@ -1972,16 +2060,18 @@
     }
 
     async function syncSettingsFromCloud() {
-      if (!KEYS.SUPABASE_URL || !KEYS.SUPABASE_ANON_KEY) return;
+      const sbUrl = getSupabaseUrl();
+      const sbKey = getSupabaseKey();
+      if (!sbUrl || !sbKey) return;
       try {
-        const res = await fetch(`${KEYS.SUPABASE_URL}/rest/v1/${KEYS.SETTINGS_TABLE}?id=eq.main&select=data`, {
-          headers: { apikey: KEYS.SUPABASE_ANON_KEY, Authorization: `Bearer ${KEYS.SUPABASE_ANON_KEY}` }
+        const res = await fetch(`${sbUrl}/rest/v1/${SETTINGS_TABLE}?id=eq.main&select=data`, {
+          headers: { apikey: sbKey, Authorization: `Bearer ${sbKey}` }
         });
         if (res.ok) {
           const rows = await res.json();
           if (rows.length && rows[0].data) {
             APP_STATE = { ...DEFAULT_STATE, ...rows[0].data };
-            localStorage.setItem("nmb_app_state_v7", JSON.stringify(APP_STATE));
+            localStorage.setItem("nmb_app_state_v8", JSON.stringify(APP_STATE));
             renderAllUI();
           }
         }
@@ -1990,6 +2080,8 @@
 
     async function saveAllState(msgElementId = "admSaveMsg") {
       if (msgElementId === "admSaveMsg") {
+        APP_STATE.supabaseUrl = document.getElementById("setSupabaseUrl").value.trim();
+        APP_STATE.supabaseAnonKey = document.getElementById("setSupabaseKey").value.trim();
         APP_STATE.geminiKey = document.getElementById("setGeminiKey").value.trim();
         APP_STATE.companyName = document.getElementById("setCompName").value.trim() || APP_STATE.companyName;
         APP_STATE.tagline = document.getElementById("setTagline").value.trim();
@@ -2003,21 +2095,23 @@
         APP_STATE.adminPin = document.getElementById("setNewPin").value.trim() || APP_STATE.adminPin;
       }
 
-      localStorage.setItem("nmb_app_state_v7", JSON.stringify(APP_STATE));
+      localStorage.setItem("nmb_app_state_v8", JSON.stringify(APP_STATE));
       renderAllUI();
 
       const msgEl = document.getElementById(msgElementId);
       msgEl.style.color = "#1ea952";
       msgEl.textContent = "Saved!";
 
-      if (KEYS.SUPABASE_URL && KEYS.SUPABASE_ANON_KEY) {
+      const sbUrl = getSupabaseUrl();
+      const sbKey = getSupabaseKey();
+      if (sbUrl && sbKey) {
         try {
-          await fetch(`${KEYS.SUPABASE_URL}/rest/v1/${KEYS.SETTINGS_TABLE}`, {
+          await fetch(`${sbUrl}/rest/v1/${SETTINGS_TABLE}`, {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
-              apikey: KEYS.SUPABASE_ANON_KEY,
-              Authorization: `Bearer ${KEYS.SUPABASE_ANON_KEY}`,
+              apikey: sbKey,
+              Authorization: `Bearer ${sbKey}`,
               Prefer: "resolution=merge-duplicates"
             },
             body: JSON.stringify({ id: "main", data: APP_STATE })
@@ -2144,9 +2238,11 @@
       const fullLocation = `${place}${pin ? " (PIN: " + pin + ")" : ""}${mapUrl ? " | GPS: " + mapUrl : ""}`.trim();
       const fullMessage = `[${type}] ${notes}`.trim();
 
-      if (!KEYS.SUPABASE_URL || !KEYS.SUPABASE_ANON_KEY) {
+      const sbUrl = getSupabaseUrl();
+      const sbKey = getSupabaseKey();
+      if (!sbUrl || !sbKey) {
         st.style.color = "#9a3b24";
-        st.textContent = "Supabase keys not set yet — use Send WhatsApp.";
+        st.textContent = "Add Supabase URL & Anon Key in Admin → Company Settings, or use Send WhatsApp.";
         return;
       }
 
@@ -2154,12 +2250,12 @@
       st.textContent = "Submitting...";
 
       try {
-        const res = await fetch(`${KEYS.SUPABASE_URL}/rest/v1/${KEYS.ENQUIRY_TABLE}`, {
+        const res = await fetch(`${sbUrl}/rest/v1/${ENQUIRY_TABLE}`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            apikey: KEYS.SUPABASE_ANON_KEY,
-            Authorization: `Bearer ${KEYS.SUPABASE_ANON_KEY}`,
+            apikey: sbKey,
+            Authorization: `Bearer ${sbKey}`,
             Prefer: "return=minimal"
           },
           body: JSON.stringify({ name, phone, location: fullLocation, message: fullMessage })
@@ -2177,14 +2273,16 @@
 
     async function loadSupabaseEnquiries() {
       const box = document.getElementById("ordersList");
-      if (!KEYS.SUPABASE_URL || !KEYS.SUPABASE_ANON_KEY) {
-        box.innerHTML = "<p>Add Supabase keys to view enquiries.</p>";
+      const sbUrl = getSupabaseUrl();
+      const sbKey = getSupabaseKey();
+      if (!sbUrl || !sbKey) {
+        box.innerHTML = "<p>Add Supabase URL &amp; Anon Key in Admin → Company Settings.</p>";
         return;
       }
       box.innerHTML = "<p>Loading...</p>";
       try {
-        const res = await fetch(`${KEYS.SUPABASE_URL}/rest/v1/${KEYS.ENQUIRY_TABLE}?select=*&order=id.desc&limit=30`, {
-          headers: { apikey: KEYS.SUPABASE_ANON_KEY, Authorization: `Bearer ${KEYS.SUPABASE_ANON_KEY}` }
+        const res = await fetch(`${sbUrl}/rest/v1/${ENQUIRY_TABLE}?select=*&order=id.desc&limit=30`, {
+          headers: { apikey: sbKey, Authorization: `Bearer ${sbKey}` }
         });
         const rows = await res.json();
         box.innerHTML = (rows || [])
@@ -2212,7 +2310,7 @@
       const msg = document.getElementById("cMsg").value.trim() || "-";
 
       const txt = encodeURIComponent(
-        `*${APP_STATE.companyName} — Enquiry*\nType: ${type}\nName: ${name}\nPhone: ${phone}\nPIN: ${pin}\nLocation: ${place}\nGPS: ${mapUrl}\nDetails: ${msg}`
+        `*${APP_STATE.companyName} — Enquiry*\nType: ${type}\nName: ${name}\nPhone: ${phone}\nPIN: ${pin}\nLocation: ${place}\nGPS Location: ${mapUrl}\nDetails: ${msg}`
       );
       window.open(`https://wa.me/${APP_STATE.whatsappPhone}?text=${txt}`, "_blank");
     }
