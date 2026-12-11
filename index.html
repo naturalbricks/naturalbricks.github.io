@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#5b2214" />
+  <meta name="theme-color" content="#4a1c0f" />
   <title>Natural Mud Bricks &amp; Hollow Block</title>
   <style>
     :root {
       --bg: #f6f1eb;
       --surface: #ffffff;
-      --ink: #221713;
-      --muted: #66564e;
-      --accent: #9a3b24;
-      --accent-dark: #5b2214;
-      --wa: #1ea952;
+      --ink: #111111;
+      --muted: #38302c;
+      --accent: #7a311b;
+      --accent-dark: #4a1c0f;
+      --wa: #1b8a44;
       --wa-header: #075e54;
       --wa-bg: #efeae2;
       --wa-out: #d9fdd3;
-      --line: #e4d6c8;
+      --line: #dfd0c0;
       --radius: 18px;
     }
 
@@ -37,18 +37,19 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      font-size: 16px;
     }
 
     /* Top AppBar */
     .appbar {
       background: linear-gradient(135deg, var(--accent-dark), var(--accent));
       color: #fff;
-      padding: 10px 14px;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      box-shadow: 0 4px 14px rgba(91, 34, 20, 0.22);
+      box-shadow: 0 4px 16px rgba(74, 28, 15, 0.24);
       z-index: 30;
       flex-shrink: 0;
     }
@@ -56,18 +57,18 @@
     .appbar-title {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       min-width: 0;
     }
 
     .app-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      background: rgba(255, 255, 255, 0.2);
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.18);
       display: grid;
       place-items: center;
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       overflow: hidden;
       flex-shrink: 0;
     }
@@ -79,22 +80,23 @@
     }
 
     .appbar h1 {
-      font-size: 1rem;
+      font-size: 1.08rem;
       font-weight: 900;
       line-height: 1.2;
+      letter-spacing: -0.01em;
     }
 
     .appbar small {
       display: block;
-      font-size: 0.7rem;
+      font-size: 0.76rem;
       opacity: 0.92;
       font-weight: 600;
     }
 
     .lang-switch {
       display: inline-flex;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1.5px solid rgba(255, 255, 255, 0.6);
+      background: rgba(255, 255, 255, 0.15);
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
       border-radius: 999px;
       padding: 2px;
       flex-shrink: 0;
@@ -104,9 +106,9 @@
       border: none;
       background: transparent;
       color: #fff;
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 800;
       cursor: pointer;
     }
@@ -123,14 +125,14 @@
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       scroll-behavior: smooth;
-      padding: 10px 10px 12px;
+      padding: 12px 12px 16px;
       display: flex;
       flex-direction: column;
     }
 
     .container {
       width: 100%;
-      max-width: 1000px;
+      max-width: 1020px;
       margin: 0 auto;
       flex: 1;
       min-height: 0;
@@ -140,7 +142,7 @@
 
     .tab-screen {
       display: none;
-      animation: fadeSlide 0.15s ease;
+      animation: fadeSlide 0.16s ease;
     }
 
     .tab-screen.active {
@@ -159,46 +161,48 @@
       background: var(--surface);
       border: 1.5px solid var(--line);
       border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: 0 8px 22px rgba(91, 34, 20, 0.06);
-      margin-bottom: 12px;
+      padding: 20px;
+      box-shadow: 0 10px 26px rgba(74, 28, 15, 0.07);
+      margin-bottom: 14px;
     }
 
     .sec-title {
-      font-size: 1.2rem;
+      font-size: 1.42rem;
       font-weight: 900;
       color: var(--accent-dark);
-      margin-bottom: 4px;
+      margin-bottom: 6px;
+      letter-spacing: -0.015em;
     }
 
     .sec-sub {
-      font-size: 0.85rem;
+      font-size: 0.96rem;
       color: var(--muted);
-      margin-bottom: 12px;
+      margin-bottom: 16px;
+      font-weight: 500;
     }
 
     /* Pre-Chat Lead Gate */
     .gate-card {
       background: #ffffff;
-      border: 2px solid var(--wa-header);
+      border: 2px solid var(--accent-dark);
       border-radius: 20px;
-      padding: 18px;
-      box-shadow: 0 12px 26px rgba(7, 94, 84, 0.12);
+      padding: 22px;
+      box-shadow: 0 12px 28px rgba(74, 28, 15, 0.1);
     }
 
     .gate-card h2 {
-      color: var(--wa-header);
-      font-size: 1.18rem;
+      color: var(--accent-dark);
+      font-size: 1.32rem;
       font-weight: 900;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     /* Full-Screen WhatsApp Style Chat */
     .wa-shell {
       border-radius: 18px;
       overflow: hidden;
-      border: 1.5px solid #cbd5d0;
-      box-shadow: 0 12px 26px rgba(7, 94, 84, 0.14);
+      border: 1.5px solid #c9d2cd;
+      box-shadow: 0 12px 28px rgba(7, 94, 84, 0.14);
       background: var(--wa-bg);
       display: flex;
       flex-direction: column;
@@ -211,7 +215,7 @@
     .wa-top {
       background: var(--wa-header);
       color: #fff;
-      padding: 10px 12px;
+      padding: 11px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -223,20 +227,20 @@
     .wa-top-left {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
       min-width: 0;
     }
 
     .wa-avatar {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
-      background: #25d366;
-      color: #075e54;
+      background: var(--wa);
+      color: #fff;
       font-weight: 900;
       display: grid;
       place-items: center;
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       overflow: hidden;
       flex-shrink: 0;
     }
@@ -249,11 +253,11 @@
 
     .human-pill {
       border: 1.5px solid #fff;
-      background: #ff9800;
-      color: #1a1100;
-      padding: 6px 11px;
+      background: var(--accent-dark);
+      color: #fff;
+      padding: 7px 13px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.8rem;
       font-weight: 900;
       cursor: pointer;
       white-space: nowrap;
@@ -261,14 +265,14 @@
     }
 
     .human-pill.active-human {
-      background: #25d366;
-      color: #063b1c;
-      border-color: #25d366;
+      background: var(--wa);
+      color: #fff;
+      border-color: #fff;
     }
 
     .wa-chips {
       background: #e3ddd4;
-      padding: 8px 10px;
+      padding: 9px 10px;
       display: flex;
       gap: 8px;
       overflow-x: auto;
@@ -279,12 +283,12 @@
     }
 
     .q-chip {
-      border: 1.5px solid var(--wa-header);
+      border: 1.5px solid var(--accent-dark);
       background: #fff;
-      color: var(--wa-header);
-      padding: 7px 13px;
+      color: var(--ink);
+      padding: 7px 14px;
       border-radius: 999px;
-      font-size: 0.84rem;
+      font-size: 0.88rem;
       font-weight: 800;
       white-space: nowrap;
       cursor: pointer;
@@ -292,7 +296,7 @@
     }
 
     .q-chip:active {
-      background: var(--wa-header);
+      background: var(--accent-dark);
       color: #fff;
     }
 
@@ -301,10 +305,10 @@
       min-height: 0;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      padding: 12px;
+      padding: 14px 12px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 11px;
       background-color: #efeae2;
       background-image: radial-gradient(rgba(7, 94, 84, 0.08) 1px, transparent 1px);
       background-size: 16px 16px;
@@ -312,10 +316,10 @@
 
     .wa-msg {
       max-width: 88%;
-      padding: 11px 14px;
+      padding: 12px 15px;
       border-radius: 16px;
-      font-size: 1rem;
-      line-height: 1.48;
+      font-size: 1.04rem;
+      line-height: 1.5;
       box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
       white-space: pre-line;
       flex-shrink: 0;
@@ -325,19 +329,19 @@
     .wa-msg.bot,
     .wa-msg.admin {
       background: #fff;
-      color: #111b21;
+      color: var(--ink);
       align-self: flex-start;
       border-top-left-radius: 4px;
       font-weight: 800;
     }
 
     .wa-msg.admin {
-      border-left: 4px solid #ff9800;
+      border-left: 4px solid var(--accent-dark);
     }
 
     .wa-msg.user {
       background: var(--wa-out);
-      color: #111b21;
+      color: var(--ink);
       align-self: flex-end;
       border-top-right-radius: 4px;
       font-weight: 600;
@@ -345,21 +349,21 @@
 
     .sender-tag {
       display: block;
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 900;
-      color: var(--wa-header);
-      margin-bottom: 2px;
+      color: var(--accent-dark);
+      margin-bottom: 3px;
     }
 
     .not-satisfied-btn {
       display: inline-block;
       margin-top: 8px;
-      background: #fff3e0;
-      border: 1.5px solid #ff9800;
-      color: #7c4200;
-      padding: 5px 10px;
+      background: var(--bg);
+      border: 1.5px solid var(--accent-dark);
+      color: var(--accent-dark);
+      padding: 6px 11px;
       border-radius: 8px;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 900;
       cursor: pointer;
     }
@@ -367,15 +371,15 @@
     .wa-time {
       display: block;
       text-align: right;
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 600;
-      color: #667781;
-      margin-top: 3px;
+      color: var(--muted);
+      margin-top: 4px;
     }
 
     .wa-footer {
       background: #f0f2f5;
-      padding: 8px 10px;
+      padding: 9px 10px;
       display: flex;
       gap: 8px;
       align-items: center;
@@ -389,20 +393,20 @@
       min-width: 0;
       border: 1px solid #cfd6dc;
       border-radius: 999px;
-      padding: 11px 15px;
-      font-size: 0.96rem;
+      padding: 12px 16px;
+      font-size: 1rem;
       background: #fff;
       color: var(--ink);
     }
 
     .wa-send-btn {
-      width: 44px;
-      height: 44px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
       border: none;
       background: var(--wa-header);
       color: #fff;
-      font-size: 1.15rem;
+      font-size: 1.18rem;
       font-weight: 900;
       cursor: pointer;
       flex-shrink: 0;
@@ -421,12 +425,12 @@
     }
 
     .lead-summary-banner {
-      background: #fff8e7;
-      border-bottom: 1.5px solid #e6cfa0;
-      padding: 8px 12px;
-      font-size: 0.84rem;
+      background: var(--bg);
+      border-bottom: 1.5px solid var(--line);
+      padding: 9px 12px;
+      font-size: 0.88rem;
       font-weight: 800;
-      color: #3b2307;
+      color: var(--ink);
       flex-shrink: 0;
     }
 
@@ -457,10 +461,10 @@
     .sess-chip {
       border: 1.5px solid var(--wa-header);
       background: #fff;
-      color: #111b21;
+      color: var(--ink);
       padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 800;
       white-space: nowrap;
       cursor: pointer;
@@ -477,30 +481,31 @@
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .chip {
       border: 1.5px solid var(--line);
       background: #fff;
       color: var(--ink);
-      padding: 7px 13px;
+      padding: 8px 15px;
       border-radius: 999px;
-      font-size: 0.84rem;
+      font-size: 0.9rem;
       font-weight: 800;
       cursor: pointer;
     }
 
     .chip.active {
-      background: var(--accent);
+      background: var(--accent-dark);
       color: #fff;
-      border-color: var(--accent);
+      border-color: var(--accent-dark);
     }
 
+    /* Projects & Gallery - Screen-fit Premium Cards */
     .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
     }
 
     .g-card {
@@ -508,10 +513,12 @@
       border-radius: 16px;
       overflow: hidden;
       background: #fff;
+      box-shadow: 0 6px 18px rgba(74, 28, 15, 0.06);
     }
 
     .g-media {
-      height: 170px;
+      width: 100%;
+      aspect-ratio: 16 / 10;
       background: linear-gradient(135deg, var(--accent-dark), var(--accent));
       color: #fff;
       display: flex;
@@ -519,7 +526,7 @@
       justify-content: center;
       text-align: center;
       font-weight: 800;
-      font-size: 0.9rem;
+      font-size: 1rem;
       overflow: hidden;
     }
 
@@ -527,56 +534,76 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
     }
 
-    .g-info { padding: 12px; }
-    .g-info h3 { font-size: 1rem; font-weight: 800; color: var(--accent-dark); }
-    .g-info p { font-size: 0.84rem; color: var(--muted); }
+    .g-info {
+      padding: 15px 16px;
+    }
 
-    .rules-list { display: flex; flex-direction: column; gap: 11px; }
+    .g-info h3 {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+
+    .g-info p {
+      font-size: 0.96rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .rules-list { display: flex; flex-direction: column; gap: 12px; }
     .rule-box {
-      background: #fcf7f2;
-      border: 1.5px solid var(--accent);
+      background: #fcf9f6;
+      border: 1.5px solid var(--accent-dark);
       border-radius: 14px;
-      padding: 14px 15px;
+      padding: 16px;
     }
-    .rule-box h4 { font-size: 1.04rem; font-weight: 900; color: var(--accent-dark); margin-bottom: 5px; }
-    .rule-box p { font-size: 1rem; font-weight: 800; color: #1f1410; white-space: pre-line; }
+    .rule-box h4 { font-size: 1.12rem; font-weight: 900; color: var(--accent-dark); margin-bottom: 6px; }
+    .rule-box p { font-size: 1.04rem; font-weight: 800; color: var(--ink); white-space: pre-line; line-height: 1.5; }
 
+    /* Contact Role Cards */
     .role-card {
-      background: #fcf8f4;
+      background: #fcf9f6;
       border: 1.5px solid var(--line);
-      border-radius: 14px;
-      padding: 13px 14px;
+      border-radius: 15px;
+      padding: 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
     .role-badge {
       display: inline-block;
-      background: var(--accent);
+      background: var(--accent-dark);
       color: #fff;
-      font-size: 0.76rem;
+      font-size: 0.82rem;
       font-weight: 900;
-      padding: 3px 9px;
+      padding: 4px 11px;
       border-radius: 999px;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
-    .role-phone { font-size: 1.02rem; font-weight: 900; color: var(--accent-dark); }
+    .role-phone {
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: var(--ink);
+      margin-top: 2px;
+    }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .field { margin-bottom: 11px; }
-    label { display: block; font-size: 0.85rem; font-weight: 800; margin-bottom: 4px; }
+    .field { margin-bottom: 12px; }
+    label { display: block; font-size: 0.92rem; font-weight: 800; margin-bottom: 5px; color: var(--ink); }
 
     input, select, textarea {
       width: 100%;
-      padding: 11px 12px;
+      padding: 12px 13px;
       border: 1.5px solid var(--line);
       border-radius: 12px;
-      font-size: 0.95rem;
+      font-size: 1rem;
       font-family: inherit;
       background: #fff;
       color: var(--ink);
@@ -591,63 +618,86 @@
       border-radius: 12px;
       padding: 12px 16px;
       font-weight: 800;
-      font-size: 0.92rem;
+      font-size: 0.96rem;
       cursor: pointer;
       text-decoration: none;
     }
-    .btn-sm { padding: 7px 11px; font-size: 0.8rem; border-radius: 9px; }
+    .btn-sm { padding: 8px 13px; font-size: 0.86rem; border-radius: 10px; }
     .btn-accent { background: var(--accent); color: #fff; }
     .btn-dark { background: var(--accent-dark); color: #fff; }
     .btn-wa { background: var(--wa); color: #fff; }
-    .btn-danger { background: #c0392b; color: #fff; }
+    .btn-danger { background: var(--accent-dark); color: #fff; }
 
-    .detail-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 0.92rem; }
+    /* Company Details List - Larger, Crisp Black Text */
+    .detail-list { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 1.04rem; }
     .detail-list li {
-      background: #fcf8f4;
-      border: 1px solid var(--line);
-      border-radius: 11px;
-      padding: 10px 12px;
+      background: #fcf9f6;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 13px 15px;
       font-weight: 600;
+      color: var(--ink);
       word-break: break-word;
+      line-height: 1.5;
     }
-    .detail-list a { color: var(--accent-dark); text-decoration: none; font-weight: 800; }
+    .detail-list strong {
+      color: var(--accent-dark);
+      font-weight: 900;
+    }
+    .detail-list a {
+      color: var(--ink);
+      text-decoration: underline;
+      font-weight: 800;
+    }
 
-    .social-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    /* Uniform Same-Size Brown Social Media Grid (Contact Page Only) */
+    .social-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
     .soc-btn {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 6px;
-      padding: 10px 15px;
-      border-radius: 11px;
-      font-size: 0.88rem;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.96rem;
       font-weight: 800;
       text-decoration: none;
       color: #fff;
       background: var(--accent-dark);
+      border: 1.5px solid var(--accent-dark);
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(74, 28, 15, 0.14);
     }
 
     .loc-share-card {
       background: #f2fbf5;
-      border: 1.5px solid #bce6cb;
+      border: 1.5px solid #b5dfc4;
       border-radius: 14px;
-      padding: 12px;
+      padding: 13px;
     }
     .loc-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
 
     .kb-row-card, .enq-item {
-      background: #fcf8f4;
+      background: #fcf9f6;
       border: 1.5px solid var(--line);
       border-radius: 14px;
-      padding: 13px;
-      margin-bottom: 11px;
+      padding: 14px;
+      margin-bottom: 12px;
     }
     .kb-row-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-    .feedback { margin-top: 8px; font-size: 0.88rem; font-weight: 800; min-height: 18px; }
+    .feedback { margin-top: 8px; font-size: 0.92rem; font-weight: 800; min-height: 18px; color: var(--ink); }
 
     .badge-dot {
-      background: #e53935;
+      background: var(--wa);
       color: #fff;
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       font-weight: 900;
       padding: 1px 6px;
       border-radius: 999px;
@@ -665,7 +715,7 @@
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
       padding: 7px 10px;
-      box-shadow: 0 -6px 18px rgba(34, 23, 19, 0.08);
+      box-shadow: 0 -6px 18px rgba(74, 28, 15, 0.08);
       z-index: 40;
       flex-shrink: 0;
     }
@@ -679,25 +729,26 @@
       align-items: center;
       justify-content: center;
       gap: 3px;
-      min-width: 78px;
+      min-width: 80px;
       flex-shrink: 0;
       padding: 7px 10px;
       border-radius: 13px;
-      color: var(--muted);
-      font-size: 0.76rem;
+      color: var(--ink);
+      font-size: 0.78rem;
       font-weight: 800;
       white-space: nowrap;
       cursor: pointer;
     }
     .nav-item .nav-ico { font-size: 1.2rem; line-height: 1; }
     .nav-item.active {
-      background: rgba(154, 59, 36, 0.12);
-      border-color: rgba(154, 59, 36, 0.25);
-      color: var(--accent);
+      background: rgba(74, 28, 15, 0.1);
+      border-color: rgba(74, 28, 15, 0.28);
+      color: var(--accent-dark);
     }
 
     @media (min-width: 781px) {
       .bottom-nav { justify-content: center; }
+      .social-row { grid-template-columns: repeat(4, 1fr); }
     }
     @media (max-width: 780px) {
       .grid-2, .gallery-grid { grid-template-columns: 1fr; }
@@ -753,8 +804,8 @@
             <div class="wa-top-left">
               <div class="wa-avatar" id="chatAvatarBox">🧱</div>
               <div>
-                <div style="font-size:1rem; font-weight:900;" id="chatHeaderTitle">Natural Mud Bricks &amp; Hollow Block</div>
-                <div style="font-size:0.73rem; color:#b9f6ca; font-weight:700;" id="chatOnlineSub">● Online</div>
+                <div style="font-size:1.02rem; font-weight:900;" id="chatHeaderTitle">Natural Mud Bricks &amp; Hollow Block</div>
+                <div style="font-size:0.75rem; color:#d9fdd3; font-weight:700;" id="chatOnlineSub">● Online</div>
               </div>
             </div>
             <button type="button" class="human-pill" id="humanSwitchBtn" onclick="toggleHumanSupport()">
@@ -827,7 +878,7 @@
             <div class="field">
               <label>Delivery Location (GPS)</label>
               <div class="loc-share-card">
-                <div id="locStatusText" style="font-size:0.86rem; font-weight:800; color:#075e54;">
+                <div id="locStatusText" style="font-size:0.9rem; font-weight:800; color:#075e54;">
                   📍 Tap below to attach or share your live current location
                 </div>
                 <input type="hidden" id="cMapLink" value="" />
@@ -866,10 +917,11 @@
         </div>
       </section>
 
-      <!-- 5. COMPANY PROFILE -->
+      <!-- 5. COMPANY PROFILE (NO SOCIAL LINKS HERE) -->
       <section id="scr-company" class="tab-screen">
         <div class="card">
           <h2 class="sec-title">Company Profile, GST &amp; Bank Details</h2>
+          <p class="sec-sub">Official company details and banking information.</p>
           <ul class="detail-list">
             <li><strong>Company:</strong> <span id="dispCompName">Natural Mud Bricks &amp; Hollow Block</span></li>
             <li><strong>Phone / WhatsApp:</strong> <a href="tel:+919999999999" id="dispPhone">+91 99999 99999</a></li>
@@ -879,23 +931,18 @@
             <li><strong>GST Number:</strong> <span id="dispGst">-</span></li>
             <li><strong>Bank Account Details:</strong> <span id="dispBank" style="white-space:pre-line;">-</span></li>
           </ul>
-
-          <div style="margin-top:14px;">
-            <strong style="font-size:0.92rem; color:var(--accent-dark);">Our Social Media Pages:</strong>
-            <div class="social-row" id="companySocialLinks"></div>
-          </div>
         </div>
       </section>
 
-      <!-- 6. CONTACT TEAM -->
+      <!-- 6. CONTACT TEAM & UNIFORM BROWN SOCIAL LINKS -->
       <section id="scr-contact" class="tab-screen">
         <div class="card">
           <h2 class="sec-title">Contact Team &amp; Direct Support</h2>
           <p class="sec-sub">Call or WhatsApp our team directly by role.</p>
           <div id="roleContactsList"></div>
 
-          <div style="margin-top:16px; border-top:1.5px solid var(--line); padding-top:12px;">
-            <strong style="font-size:0.92rem; color:var(--accent-dark);">Social Media Links:</strong>
+          <div style="margin-top:20px; border-top:1.5px solid var(--line); padding-top:16px;">
+            <strong style="font-size:1.05rem; color:var(--accent-dark);">Social Media Links</strong>
             <div class="social-row" id="contactSocialLinks"></div>
           </div>
         </div>
@@ -946,7 +993,7 @@
                     <div class="wa-avatar">👤</div>
                     <div>
                       <div style="font-size:1rem; font-weight:900;" id="adminLiveChatHeader">Live Customer Chat</div>
-                      <div style="font-size:0.74rem; color:#b9f6ca; font-weight:700;" id="adminLiveChatSub">Select a customer below</div>
+                      <div style="font-size:0.74rem; color:#d9fdd3; font-weight:700;" id="adminLiveChatSub">Select a customer below</div>
                     </div>
                   </div>
                   <div style="display:flex; gap:6px;">
@@ -1384,7 +1431,6 @@
       }
     }
 
-    // Toggle language WITHOUT restarting / wiping existing chat history
     function setAppLanguage(lang) {
       currentLang = lang;
       localStorage.setItem("nmb_lang_v11", lang);
@@ -1471,7 +1517,7 @@
       const st = document.getElementById("gateStatus");
 
       if (!name || !phone || !location) {
-        st.style.color = "#c0392b";
+        st.style.color = "#4a1c0f";
         st.textContent = currentLang === "kn"
           ? "ದಯವಿಟ್ಟು ಹೆಸರು, ಮೊಬೈಲ್ ನಂಬರ್ ಮತ್ತು ಸ್ಥಳವನ್ನು ಭರ್ತಿ ಮಾಡಿ."
           : "Please fill Name, Mobile Number, and Location.";
@@ -1866,7 +1912,7 @@
             (s) => `
             <button type="button" class="sess-chip ${selectedAdminSessionId === s.id ? "active" : ""}"
                     onclick="selectAdminSessionById('${escapeHtml(s.id)}')">
-              ${s.unread_admin > 0 ? "🔴 " : ""}${s.needs_human ? "👤 " : ""}${escapeHtml(s.customer_name)} • ${escapeHtml(s.customer_phone)}
+              ${s.unread_admin > 0 ? "🟢 " : ""}${s.needs_human ? "👤 " : ""}${escapeHtml(s.customer_name)} • ${escapeHtml(s.customer_phone)}
             </button>
           `
           )
@@ -1957,7 +2003,7 @@
       if (ok) await refreshAdminChatMessages();
     }
 
-    // Social Links, Roles, Rules, AI & Gallery Renderers
+    // Social Links (Contact Page Only, Uniform Theme Brown)
     function getSocialIcon(platform) {
       const p = (platform || "").toLowerCase();
       if (p.includes("whatsapp")) return "💬";
@@ -1966,20 +2012,12 @@
       if (p.includes("you")) return "▶️";
       return "🔗";
     }
-    function getSocialColor(platform) {
-      const p = (platform || "").toLowerCase();
-      if (p.includes("whatsapp")) return "#1ea952";
-      if (p.includes("insta")) return "#c13584";
-      if (p.includes("face")) return "#1877f2";
-      if (p.includes("you")) return "#ff0000";
-      return "#5b2214";
-    }
     function renderSocialLinkButtons() {
       const html = (APP_STATE.socialLinks || [])
-        .map((s) => `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener" class="soc-btn" style="background:${getSocialColor(s.platform)};">${getSocialIcon(s.platform)} ${escapeHtml(s.title)}</a>`)
+        .map((s) => `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener" class="soc-btn">${getSocialIcon(s.platform)} ${escapeHtml(s.title)}</a>`)
         .join("");
-      document.getElementById("companySocialLinks").innerHTML = html;
-      document.getElementById("contactSocialLinks").innerHTML = html;
+      const contBox = document.getElementById("contactSocialLinks");
+      if (contBox) contBox.innerHTML = html;
     }
 
     function renderLogos() {
@@ -2013,7 +2051,7 @@
             <div class="role-card">
               <div>
                 <span class="role-badge">${escapeHtml(item.role || "Team")}</span>
-                <div style="font-weight:800; font-size:0.98rem;">${escapeHtml(item.name || "")}</div>
+                <div style="font-weight:800; font-size:1.06rem; color:var(--ink);">${escapeHtml(item.name || "")}</div>
                 <div class="role-phone">${escapeHtml(item.phone || "")}</div>
               </div>
               <div style="display:flex; gap:8px;">
@@ -2274,7 +2312,7 @@
       renderAllUI();
 
       const msgEl = document.getElementById(msgElementId);
-      msgEl.style.color = "#1ea952";
+      msgEl.style.color = "#1b8a44";
       msgEl.textContent = "Saved!";
 
       const sbUrl = getSupabaseUrl();
@@ -2353,7 +2391,7 @@
         await loadAdminChatSessions();
         if (selectedAdminSessionId) await refreshAdminChatMessages();
       } else {
-        msg.style.color = "#c0392b";
+        msg.style.color = "#4a1c0f";
         msg.textContent = "Invalid password.";
       }
     }
@@ -2417,12 +2455,12 @@
       const sbUrl = getSupabaseUrl();
       const sbKey = getSupabaseKey();
       if (!sbUrl || !sbKey) {
-        st.style.color = "#9a3b24";
+        st.style.color = "#7a311b";
         st.textContent = "Add Supabase URL & Anon Key in Admin → Company Settings, or use Send WhatsApp.";
         return;
       }
 
-      st.style.color = "#5b2214";
+      st.style.color = "#4a1c0f";
       st.textContent = "Submitting...";
 
       try {
@@ -2437,12 +2475,12 @@
           body: JSON.stringify({ name, phone, location: fullLocation, message: fullMessage })
         });
         if (!res.ok) throw new Error();
-        st.style.color = "#1ea952";
+        st.style.color = "#1b8a44";
         st.textContent = "Submitted!";
         document.getElementById("enquiryForm").reset();
         document.getElementById("cMapLink").value = "";
       } catch {
-        st.style.color = "#c0392b";
+        st.style.color = "#4a1c0f";
         st.textContent = "Failed to save.";
       }
     }
