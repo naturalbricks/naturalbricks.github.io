@@ -1853,21 +1853,14 @@
 
       if (isKn) {
         return (
-          `ಅಂದಾಜು ಲೆಕ್ಕಾಚಾರ (${a}×${b} ಅಳತೆ ಆಧರಿಸಿ, ಸುಮಾರು 10 ಅಡಿ ಗೋಡೆ ಎತ್ತರ ಮತ್ತು ಬಾಗಿಲು/ಕಿಟಕಿ ಕಡಿತದ ನಂತರ):\n` +
-          `• ಅಂದಾಜು ಗೋಡೆ ವಿಸ್ತೀರ್ಣ: ~${netWallSqFt} sq.ft\n` +
-          `• ಅಂದಾಜು ಬೇಕಾಗುವ ಇಟ್ಟಿಗೆಗಳು: ~${approxBricks} ಇಟ್ಟಿಗೆಗಳು (8\"×6\"×11\" ₹39 ಅಥವಾ 6\"×6\"×11\" ₹34 — ಇವು ಈಗಿನ ದರಗಳು, ನೇರವಾಗಿ ಮಾತನಾಡಿ rate confirm ಮಾಡಿಕೊಳ್ಳಿ)\n` +
-          `• ವಿಶೇಷತೆ: 1,000 ಇಟ್ಟಿಗೆಗೆ 1 ಬ್ಯಾಗ್ ಸಿಮೆಂಟ್ ಸಾಕು, ಪ್ಲಾಸ್ಟರಿಂಗ್ ಇಲ್ಲದೆ ಡೈರೆಕ್ಟ್ ಪೇಂಟ್ ಮಾಡಬಹುದು, 35 ಟನ್ ಪ್ರೆಸ್ (22\" ಮೋಲ್ಡ್‌ನಿಂದ 11\"), ನೀರಿನಲ್ಲಿ ಕರಗುವುದಿಲ್ಲ, ಇರುವೆ ತೂತು ಮಾಡುವುದಿಲ್ಲ, ಮನೆ ಒಳಗೆ ತಂಪು, ಎಲೆಕ್ಟ್ರಿಕ್ ಚಿಪ್ಪಿಂಗ್ ಮತ್ತು ಗಟ್ಟಿ ಭೂಮಿಯಲ್ಲಿ ಕಾಲಮ್ ಇಲ್ಲದೆ G+1 ಕಟ್ಟಬಹುದು.\n` +
-          `• 1 ವಾರ ಮುಂಚೆ ಬುಕಿಂಗ್ ಮಾಡಬೇಕು. ಫೌಂಡೇಶನ್ ಮಾಡಿಕೊಟ್ಟರೆ ಬ್ರಿಕ್ ಲೇಯಿಂಗ್ ಲೇಬರ್ ಕಳುಹಿಸಿಕೊಡುತ್ತೇವೆ.\n` +
-          `• ಬ್ರಿಕ್ಸ್ ಮತ್ತು ಬ್ರಿಕ್ ಲೇಯಿಂಗ್‌ಗೆ: 9535535003 | ಫುಲ್ ಕನ್‌ಸ್ಟ್ರಕ್ಷನ್ ಇಂಜಿನಿಯರ್‌ಗೆ ಮಾತ್ರ: 6360357627.`
+          `${a}×${b} ಅಳತೆಗೆ ಅಂದಾಜು ~${approxBricks} ಇಟ್ಟಿಗೆಗಳು ಬೇಕಾಗುತ್ತವೆ (~${netWallSqFt} sq.ft ಗೋಡೆ ವಿಸ್ತೀರ್ಣ).\n` +
+          `ದರ: 8\" ₹39 | 6\" ₹34 (ಅಂತಿಮ ದರಕ್ಕೆ 9535535003 ಕರೆ ಮಾಡಿ).`
         );
       }
 
       return (
-        `Approximate Estimate (for ${a}×${b} dimensions, ~10 ft wall height, deducting openings):\n` +
-        `• Approx. Net Wall Area: ~${netWallSqFt} sq.ft\n` +
-        `• Approx. Bricks Needed: ~${approxBricks} bricks (8\"×6\"×11\" ~18 kg @ ₹39 or 6\"×6\"×11\" ~13 kg @ ₹34 — current indicative rates; confirm final rate directly and book 1 week in advance).\n` +
-        `• Key Benefits: 35-ton compression (22\" mold pressed to 11\"), no plastering needed (direct paint), 1 bag cement per 1,000 bricks, water resistant, ant-proof, naturally cool interior, electric chipping supported, and G+1 without columns on firm soil.\n` +
-        `• Bricks & brick-laying labour (if foundation is ready): 9535535003 | Full construction Engineer ONLY: 6360357627.`
+        `For ${a}×${b}, you will need approx. ~${approxBricks} bricks (~${netWallSqFt} sq.ft net wall area).\n` +
+        `Indicative rates: 8\" ₹39 | 6\" ₹34 (call 9535535003 to confirm final rate).`
       );
     }
 
@@ -2018,19 +2011,27 @@
             "X-goog-api-key": geminiKey
           },
           body: JSON.stringify({
-            contents: [{
+            system_instruction: {
               parts: [{
                 text:
                   `You are the AI assistant for Natural Mud Bricks & Hollow Block.\n` +
                   `STRICT RULES:\n` +
-                  `1. Answer ONLY the exact question the customer asked. Keep replies short, direct, and natural (2-4 lines max unless they ask for a detailed list or house estimate).\n` +
-                  `2. Do NOT dump all company details, benefits, rates, or phone numbers if the customer did not ask for them.\n` +
-                  `3. Mention prices (8\" ₹39, 6\" ₹34 + confirm final rate directly) ONLY if they ask about price/rate/cost or house estimate.\n` +
-                  `4. Mention 9535535003 ONLY if they ask for contact, booking, bricks, or brick-laying labour. Mention Engineer 6360357627 ONLY if they ask about full construction.\n` +
-                  `5. If they give a house size or plan, give only the approximate brick estimate clearly.\n\n` +
-                  `AI CUSTOMIZER Q&A:\n${customizerContext}\n\nMASTER KNOWLEDGE:\n${masterContext}\n\n${langRule}\n\nMessage: ${q}`
+                  `1. Answer ONLY the exact question asked. Keep every reply very short, direct, and natural (maximum 2-3 short lines).\n` +
+                  `2. NEVER dump extra company details, benefits, rates, or phone numbers unless the customer specifically asks for them.\n` +
+                  `3. Mention prices (8\" ₹39, 6\" ₹34 + confirm final rate directly) ONLY if asked about price/rate/cost or house estimate.\n` +
+                  `4. Mention 9535535003 ONLY if asked for contact, booking, bricks, or brick-laying labour. Mention Engineer 6360357627 ONLY if asked about full construction.\n` +
+                  `5. ${langRule}\n\n` +
+                  `AI CUSTOMIZER Q&A:\n${customizerContext}\n\nMASTER KNOWLEDGE:\n${masterContext}`
               }]
-            }]
+            },
+            contents: [{
+              role: "user",
+              parts: [{ text: q }]
+            }],
+            generationConfig: {
+              maxOutputTokens: 160,
+              temperature: 0.3
+            }
           })
         });
         const data = await res.json();
